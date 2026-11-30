@@ -1,4 +1,4 @@
-# Where the solver learns piece sizes (core v139)
+# Where the solver learns piece sizes (core v141, V1.0.60)
 
 Every fact about the size of a piece goes through one of three places. A new clue or rule that bounds sizes should add itself to
 one of them, not write its own size logic. All three write into the tile sizes, which every other step reads.
@@ -38,12 +38,20 @@ is rolled back rolls them back too (`snapshot`).
 | Size Separation / Mingle | touching pieces differ in size / shape | relation domains (written back to `need` / `capOf` / `tSet`) |
 | Bricky / Loopy | a single tile at some corners would break the rule: at least 2 | `pieceInfo` (depends on the edges round the tile) |
 | Wally | nothing on sizes (paths) | – |
-| Closed-in areas | a piece is at most its area; the area counts the pieces | closed-area counts, reach cap (groups on size-comparing walls), Match (the common size divides every area) |
+| Closed-in areas | a piece is at most its area; the area counts the pieces | closed-area counts, reach cap (v140: every group of 2+ tiles when a rule reads maximums), Match (the common size divides every area) |
 
-## Still open
+## Step names
 
-* The reach cap ("a group can only become as big as the tiles it can still reach") is worked out only for groups on
-  size-comparing walls (`relEdges`). Doing it for every group feeds Heterogeneous, Match and the tile sizes everywhere, but costs a
-  walk per group per pass.
-* A palisade's group bound (the tiles its open sides must take, counted across the group) adds nothing to pal-link, which decides
-  those sides first.
+A size bound that a clue sets is remembered per pass (`needSrc`, v141, like `relRaised` for the size-comparing walls), so forced
+growth and reach name the clue that asks for the tiles: "Compass: the piece has to go this way" (`cmp-wrap`), "Compass: reach"
+(`cmp-reach`), "Roses: reach" (`rose-reach`), rather than the plain "Forced growth" / "Reach".
+
+## Done in V1.0.60, and what is left
+
+* Done: the clue size table (v137), compass maximums (v136) and group minimums (v138), roses by distance (v139), Match reading
+  every tile's range (v136 / v137), the reach cap for every group of 2+ tiles when Match, Heterogeneous or Size Separation / Mingle
+  read maximums (v140; before, only for groups on size-comparing walls), the step names (v141).
+* Not needed: a palisade's group bound (the tiles its open sides must take, counted across the group) adds nothing to pal-link,
+  which decides those sides first; watchtowers and Wally say nothing on sizes beyond their links.
+* Not size, but found on the way: the "Compass" step has no text for a wall (`STEP_INFO.compass[2]` is null), so a compass wall
+  shows the link text. It needs a new text, through the rewrite list.

@@ -2,7 +2,7 @@
 
 Versions: V1.0.1, V1.0.2, ... for each change; V1.1 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.0.59.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.0.60.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,27 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.0.60
+
+What each clue says about the size of its piece is now gathered in one place, clue by clue (cores v136 to v141, the full list in
+`dev/build/size_sources.md`):
+
+* **The clue size table** (v137): every tile keeps the smallest and largest piece its clue allows. Palisades (k open sides: at least
+  k + 1 tiles; a 4: one tile; a 3 whose open sides only lead to 3s: at most 2) and compasses (their exact minimum, and now their
+  maximum from the board, v136) are written there once, and every step that reads sizes sees them.
+* **Match** (v136, v137): every piece has the same size, so any tile's size range, or a clue anywhere (a palisade 0 means every piece
+  has at least 5 tiles), narrows the common size.
+* **Compass groups** (v138): once the group holds tiles, the tiles still missing north and south (and west and east) are all new
+  tiles, so the piece needs at least that many more.
+* **Roses** (v139): a group with a rose that still lacks a type needs the tiles of its shortest way to a rose of that type.
+* **The reach cap** (v140): a group can only become as big as the tiles it can still reach; this now feeds Match, Heterogeneous and
+  Size Separation for every group (it was only for groups on size-comparing walls).
+* The steps say which clue asks for the tiles (v141): "Compass: the piece has to go this way" and "Roses: reach" rather than the
+  plain forced growth / reach.
+
+On the 1,225 campaign puzzles: all unique, no edge decided wrongly, 47 fewer edges left for the final search (Zone1/0227 is now
+solved by the rules alone), 78 more edges decided at once, 772 s instead of 798 s.
 
 ## V1.0.59
 
@@ -572,7 +593,7 @@ The solver has been run on the 1,225 base game puzzles: it took under 10 min to 
 
 | Path | What |
 |---|---|
-| `glimmith_solver_V1.0.59.html` | The whole application (editor, solver, importer) in one file. |
+| `glimmith_solver_V1.0.60.html` | The whole application (editor, solver, importer) in one file. |
 | `dev/reference/solver-core.v103.js` | The solver core as a Node module, used by the tests and tools: the same code as in the page (four comment lines differ). |
 | `dev/reference/import-core.js` | The puzzle-file reader, same code as in the page. |
 | `dev/tests/solver/`, `dev/fuzz/` | Solver tests and fuzzers. The fuzzers compare the solver with an independent brute force (`oracle.js`) on small boards. |

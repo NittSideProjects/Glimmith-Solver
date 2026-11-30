@@ -7,7 +7,7 @@ steps fire first: on the campaign about 165 edges went from "Compass: the piece 
 v141 keeps, per pass, the source of each group's need when a clue set it (needSrc, the same idea as relRaised for the size-comparing
 walls since v26):
     pieceInfo returns src = 'compass' when the compass group bound (v138) is the final need;
-    roseDistNeed (v139) sets roseTag('reach') for the groups it raises.
+    roseDistNeed (v139) sets roseTag('reach') for the groups whose need it is (also when an earlier pass kept it in the tile sizes).
 forced growth then tags 'cmp-wrap' for a compass need; a reach failure tags 'cmp-reach' / the rose tag. Same deductions as v140,
 only the names.
 Usage: python3 patch_core141.py <in.js> <out.js> [indent]"""
@@ -48,13 +48,18 @@ def patch(src, ind):
     src = rep(src, ad("""  function roseDistNeed(need, capOf){
 """), ad("""  function roseDistNeed(need, capOf, needSrc){
 """), 'sig')
-    src = rep(src, ad("""        need.set(rep, lb);
+    src = rep(src, ad("""      if(lb > need.get(rep)){
+        if(lb > capOf.get(rep)){ why = roseTag('reach'); markAt(why, mem); return false; }
+        need.set(rep, lb);
       }
     }
     return true;
   }
-"""), ad("""        need.set(rep, lb); if(needSrc) needSrc.set(rep, roseTag('reach'));
+"""), ad("""      if(lb > need.get(rep)){
+        if(lb > capOf.get(rep)){ why = roseTag('reach'); markAt(why, mem); return false; }
+        need.set(rep, lb);
       }
+      if(needSrc && lb > mem.length && lb === need.get(rep)) needSrc.set(rep, roseTag('reach'));   // v141: the rose distance is the need (also when an earlier pass kept it in the tile sizes)
     }
     return true;
   }

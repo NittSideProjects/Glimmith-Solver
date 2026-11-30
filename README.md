@@ -20,6 +20,9 @@ is sent anywhere.
   author's Divergence (19x19, Loopy and palisades) that step decides 216 edges, and the solve takes about half the time.
 * **Compass walls** have their own explanation: before, a wall decided by a compass showed the sentence written for a link.
 
+On the 1,225 campaign puzzles: all unique, no edge decided wrongly; "Loopy: palisade colours" decides 694 edges in the 16 puzzles
+with Loopy and palisades, 78 more edges are decided at once, 680 s instead of 759 s (`dev/results/corpus_run_v142.*`).
+
 ## V1.0.60
 
 What each clue says about the size of its piece is now gathered in one place, clue by clue (cores v136 to v141, the full list in

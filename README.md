@@ -31,7 +31,7 @@ What each clue says about the size of its piece is now gathered in one place, cl
   plain forced growth / reach.
 
 On the 1,225 campaign puzzles: all unique, no edge decided wrongly, 47 fewer edges left for the final search (Zone1/0227 is now
-solved by the rules alone), 78 more edges decided at once, 772 s instead of 798 s.
+solved by the rules alone), 78 more edges decided at once, 759 s instead of 798 s (`dev/results/corpus_run_v141.*`).
 
 ## V1.0.59
 

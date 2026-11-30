@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 185 to write, 0 to check again, 31 notes, 104 to put on the page. Done: 11.
+Left here: 188 to write, 0 to check again, 25 notes, 110 to put on the page. Done: 11.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -39,7 +39,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1180
 - what: text · #stepsViewer · In the step-by-step view (opens with "Show the step-by-step reasoning" after a solve).
 - now: Name steps by logic
-- new: [where]
+- new: [good name, but I don't understand what that check does, seems to change nothing]
 
 ### T1136
 - what: text · #stepsCasesBtn · In the step-by-step view (opens with "Show the step-by-step reasoning" after a solve).
@@ -309,7 +309,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0613
 - what: message · STEP_INFO › euler-count · Title or explanation of a step in the step-by-step view.
 - now: Few pieces are allowed, and that limits the walls: every wall end on the outline and every corner where walls branch costs one, and the walls already placed use the whole budget. A wall here would cost one more, so the two tiles are in one piece.
-- new: [explain]
+- new: This board has no holes, we can know the total amount of walls near border is exactly 2*(amount of pieces - 1). Putting a wall here would go over that total so it must be a link. This logic is a bit math heavy but it is similar to maze generation, where N cell need N-1 passages.
 
 ### T0614
 - what: message · STEP_INFO › colour-count · Title or explanation of a step in the step-by-step view.
@@ -324,12 +324,12 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0616
 - what: message · STEP_INFO › match-iso · Title or explanation of a step in the step-by-step view.
 - now: Match: equal pieces
-- new: [explain]
+- new: Exactly two pieces
 
 ### T0617
 - what: message · STEP_INFO › match-iso · Title or explanation of a step in the step-by-step view.
 - now: Every piece has the same shape, so a wall inside one piece has its copy in the other.
-- new: [explain]
+- new: There is exactly two way to place this piece, with one being the other turned or flipped. trying both we can know this edge state is forced.
 
 ### T0618
 - what: message · STEP_INFO › match-place · Title or explanation of a step in the step-by-step view.
@@ -584,12 +584,12 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0668
 - what: message · STEP_INFO › pal-two · Title or explanation of a step in the step-by-step view.
 - now: Palisade: only two pieces
-- new: [seems useless/redundant with the color count rule]
+- new: Exactly two pieces
 
 ### T0669
 - what: message · STEP_INFO › pal-two · Title or explanation of a step in the step-by-step view.
 - now: Only two pieces can exist, so every wall has the same two pieces on its sides. Counting the walls around the tiles with that in mind leaves one choice for this edge.
-- new: [seems useless/redundant with the color count rule]
+- new: There are exactly two pieces, this allows the palisade to have way more impact since now the other side of walls must be the other piece. With that in mind we only have one choice for this edge [make a new one for wally]
 
 ### T0670
 - what: message · STEP_INFO › wally-wall · Title or explanation of a step in the step-by-step view.
@@ -634,22 +634,22 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0678
 - what: message · STEP_INFO › wally-line · Title or explanation of a step in the step-by-step view.
 - now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line ends here, so this edge is a wall.
-- new: [this needs change, this doesn't need wally to check]
+- new: [remove this version, add the one without Wally to the rewrite]
 
 ### T0679
 - what: message · STEP_INFO › wally-line · Title or explanation of a step in the step-by-step view.
 - now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line goes on through this edge, so the two tiles are in one piece.
-- new: [this needs change, this doesn't need wally to check]
+- new: [remove this version, add the one without Wally to the rewrite]
 
 ### T0680
 - what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
 - now: Gemini: lines of the same length
-- new: [no explaination?]
+- new: [remove this version, add the one without Wally to the rewrite]
 
 ### T0681
 - what: message · STEP_INFO › wally-two · Title or explanation of a step in the step-by-step view.
 - now: Wally: only two pieces
-- new: [no explaination?]
+- new: Exactly two pieces [need a description of : We know there is exactly two pieces, this means any wall has the other shape on the other side. This severely reduces possibilities and forces this edge state]
 
 ### T0682
 - what: message · STEP_INFO › pal-size · Title or explanation of a step in the step-by-step view.
@@ -674,12 +674,12 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0685
 - what: message · STEP_INFO › bri-pinch · Title or explanation of a step in the step-by-step view.
 - now: Bricky: tiles that touch at a corner
-- new: [explain]
+- new: Corner only is not allowed
 
 ### T0686
 - what: message · STEP_INFO › bri-pinch · Title or explanation of a step in the step-by-step view.
 - now: Two tiles that meet only at a corner are in one piece, so one of the other two tiles at that corner joins them.
-- new: [explain]
+- new: When a shape is known to share two tiles that are diagonally touching, we know it must also have one of the other 2 of that corner (otherwise bricky)
 
 ### T0687
 - what: message · STEP_INFO › bri-vertex · Title or explanation of a step in the step-by-step view.
@@ -731,6 +731,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: With Loopy the tiles get two colours: a wall changes the colour and an open edge keeps it. The chain of decided edges between these two tiles shows whether they have the same colour.
 - new: Loopy puzzle are always 2 colorable, we can use this to always wall of different colors, and merge similar ones.
 
+### T1238
+- what: message · STEP_INFO › loo-pal · Title or explanation of a step in the step-by-step view.
+- now: Loopy: palisade colours
+- new: 
+
+### T1239
+- what: message · STEP_INFO › loo-pal · Title or explanation of a step in the step-by-step view.
+- now: With Loopy the tiles get two colours: a wall changes the colour and an open edge keeps it. A palisade tells which of its sides are walls, so it also tells the colours of the tiles round it: across a straight 2 they have the same colour, across a corner 2 different colours. Following the palisades and the decided edges, these two tiles are known to have the same colour (one piece) or different colours (a wall).
+- new: 
+
 ### T0696
 - what: message · STEP_INFO › tower-wall · Title or explanation of a step in the step-by-step view.
 - now: Watchtower
@@ -754,6 +764,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0700
 - what: message · STEP_INFO › tower-wrap · Title or explanation of a step in the step-by-step view.
 - now: Pieces stay on one side of a watchtower corner: none wraps around it.
+- new: 
+
+### T1240
+- what: message · STEP_INFO › compass · Title or explanation of a step in the step-by-step view.
+- now: Joined, these two groups would leave the compass no way to have its numbers (too many tiles on one side, or a piece bigger than the compass allows), so there is a wall between them.
 - new: 
 
 ### T0701

@@ -2,7 +2,7 @@
 
 The puzzle list at the top of the Puzzle Grid panel, its buttons, the Fast import box, the import report and the messages an import or export can show.
 
-Left here: 0 to write, 0 to check again, 10 notes, 3 to put on the page. Done: 108.
+Left here: 0 to write, 0 to check again, 7 notes, 4 to put on the page. Done: 110.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -54,12 +54,12 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0025
 - what: tooltip · #fastFoldersBtn · Button that only shows once Fast import has remembered a folder. Tooltip: shows when you hover over it.
 - now: Choose or forget the folder Fast import reads
-- new: [where]
+- new: Choose your fast import folder
 
 ### T0026
 - what: text · #fastFoldersBtn · Button that only shows once Fast import has remembered a folder.
 - now: Folder…
-- new: [where]
+- new: =
 
 ### T0027
 - what: tooltip · #exportBtn · Tooltip: shows when you hover over it.
@@ -159,7 +159,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0044
 - what: text · #fastForgetBtn · In the Fast import box, which opens the first time you click Fast import, or with Folders….
 - now: Forget folder
-- new: [where]
+- new: =
 
 ### T0045
 - what: text · #importLogSummary · Under the puzzle list, after an import.
@@ -454,7 +454,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0819
 - what: message · showAssumedRules · Built by the page while it runs, so it only shows in some situations.
 - now: {1} puzzles name a custom rule in their description, so we assumed they use it and turned it on:
-- new: [duplicatedwith0818?]
+- new: [Use the same as T0818 but plural]
 
 ### T0820
 - what: message · importFiles · Built by the page while it runs, so it only shows in some situations.
@@ -524,7 +524,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0834
 - what: message · fastRender · Built by the page while it runs, so it only shows in some situations.
 - now: Your browser can't remember folders (Chrome and Edge can): after the setup below, it asks for the Glimmith puzzles folder each time.
-- new: [where]
+- new: [remove]
 
 ### T0835
 - what: message · fastRun · Built by the page while it runs, so it only shows in some situations.
@@ -554,7 +554,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0838
 - what: message · attachFastImport › text · Built by the page while it runs, so it only shows in some situations.
 - now: The folder holds no puzzle files.
-- new: [duplicatewithT0837]
+- new: [use the same wording as T0837]
 
 ### T0839
 - what: message · normalizeState › error · Built by the page while it runs, so it only shows in some situations.

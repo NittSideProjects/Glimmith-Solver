@@ -41,7 +41,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
     for(let i = 1; i < n && !seen; i++){ $('stepsNext').click(); await sleep(5); if(/Wally \+ Gemini/.test($('stepsCapTitle').textContent)){ seen = true; if(process.env.SHOW) console.log(i, $('stepsCapTitle').textContent, '|', $('stepsViewer').textContent.slice(0, 600)); } }
     check('step viewer shows "Wally + Gemini: lines of the same length"', seen);
   } else console.log('(no step viewer after Cancel: step text checked in the table only)');
-  check('step text for wally-line in the page', fs.readFileSync(file, 'utf8').includes("'wally-line': ['Wally + Gemini: lines of the same length'"));
+  check('step text for the Gemini line step in the page', fs.readFileSync(file, 'utf8').includes('"gemini-line": ["Gemini: lines of the same length"'));
   check('no script errors', errors.length === 0, errors);
   console.log(`wallyline V1.0.1 UI: ${pass} passed, ${fail} failed `);
   process.exit(fail ? 1 : 0);

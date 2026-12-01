@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 113 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 13.
+Left here: 106 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 13.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -297,7 +297,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - new: 
 
 ### T0367
-- what: message · WHY_TEXT › wally-line · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- what: message · WHY_TEXT › gemini-line · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the two pieces of a gemini wall have the same straight lines: this line can only end with a length its twin can have
 - new: 
 
@@ -401,16 +401,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: no piece can have an allowed size
 - new: 
 
-### T0385
-- what: message · WHY_TEXT › mingle-area-link · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two neighbouring tiles must have the same size, so they must be one piece
-- new: 
-
-### T0386
-- what: message · WHY_TEXT › mingle-area-merge · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two groups that cannot have the same size are forced into one piece
-- new: 
-
 ### T0387
 - what: message · WHY_TEXT › mingle-area-parity · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: with two sizes only, the neighbouring pieces cannot alternate
@@ -434,16 +424,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0390
 - what: message · WHY_TEXT › mingle-shape-none · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: no piece can have an allowed shape
-- new: 
-
-### T0391
-- what: message · WHY_TEXT › mingle-shape-link · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two neighbouring tiles must have the same shape, so they must be one piece
-- new: 
-
-### T0392
-- what: message · WHY_TEXT › mingle-shape-merge · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two groups that cannot have the same shape are forced into one piece
 - new: 
 
 ### T0393
@@ -491,11 +471,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: two pieces must each join two parts, and the parts lie round the free area in the order A, B, A, B: the links would cross
 - new: 
 
-### T0400
-- what: message · WHY_TEXT › pair-apart · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the tile joining that group leads to a contradiction, so they are different pieces
-- new: 
-
 ### T0401
 - what: message · WHY_TEXT › pair-join · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the two groups as different pieces lead to a contradiction, so they are one piece
@@ -504,16 +479,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0402
 - what: message · WHY_TEXT › mismatch-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: there are not enough different shapes to cover the board
-- new: 
-
-### T0403
-- what: message · WHY_TEXT › mismatch-stamp · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two polyominoes of the same shape must be one piece, because no two pieces may share a shape
-- new: 
-
-### T0404
-- what: message · WHY_TEXT › mismatch-link · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two groups that can only be the same shape must be one piece, because no two pieces may share a shape
 - new: 
 
 ### T1017

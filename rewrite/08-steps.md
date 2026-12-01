@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 188 to write, 0 to check again, 25 notes, 110 to put on the page. Done: 11.
+Left here: 179 to write, 0 to check again, 25 notes, 113 to put on the page. Done: 12.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -626,24 +626,19 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: With Wally every piece is a path with two ends. All the ends are known already, so this tile is a middle tile: it has two ways on and takes both.
 - new: [remove/replace with explanation above]
 
-### T0677
-- what: message · STEP_INFO › wally-line · Title or explanation of a step in the step-by-step view.
-- now: Wally + Gemini: lines of the same length
-- new: [this needs change, this doesn't need wally to check]
+### T0680
+- what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
+- now: Gemini: lines of the same length
+- new: [remove this version, add the one without Wally to the rewrite]
 
 ### T0678
-- what: message · STEP_INFO › wally-line · Title or explanation of a step in the step-by-step view.
+- what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
 - now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line ends here, so this edge is a wall.
 - new: [remove this version, add the one without Wally to the rewrite]
 
 ### T0679
-- what: message · STEP_INFO › wally-line · Title or explanation of a step in the step-by-step view.
-- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line goes on through this edge, so the two tiles are in one piece.
-- new: [remove this version, add the one without Wally to the rewrite]
-
-### T0680
 - what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
-- now: Gemini: lines of the same length
+- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line goes on through this edge, so the two tiles are in one piece.
 - new: [remove this version, add the one without Wally to the rewrite]
 
 ### T0681
@@ -734,27 +729,27 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1238
 - what: message · STEP_INFO › loo-pal · Title or explanation of a step in the step-by-step view.
 - now: Loopy: palisade colours
-- new: 
+- new: Two piece in group
 
 ### T1239
 - what: message · STEP_INFO › loo-pal · Title or explanation of a step in the step-by-step view.
 - now: With Loopy the tiles get two colours: a wall changes the colour and an open edge keeps it. A palisade tells which of its sides are walls, so it also tells the colours of the tiles round it: across a straight 2 they have the same colour, across a corner 2 different colours. Following the palisades and the decided edges, these two tiles are known to have the same colour (one piece) or different colours (a wall).
-- new: 
+- new: [use T0669]
 
 ### T0696
 - what: message · STEP_INFO › tower-wall · Title or explanation of a step in the step-by-step view.
 - now: Watchtower
-- new: 
+- new: =
 
 ### T0697
 - what: message · STEP_INFO › tower-wall · Title or explanation of a step in the step-by-step view.
 - now: The number on the watchtower at this corner is how many walls meet there (a 4 needs four walls, a 2 exactly two). This edge has to be one of them, so it is a wall.
-- new: 
+- new: This edge is next to a watchtower, and we know from the watchtower digit that it must be a wall
 
 ### T0698
 - what: message · STEP_INFO › tower-link · Title or explanation of a step in the step-by-step view.
 - now: The number on the watchtower at this corner is how many walls meet there (a 1 joins all the tiles around its corner). This edge has to be open, so the two tiles are in one piece.
-- new: 
+- new: This edge is next to a watchtower, and we know from the watchtower digit that it must be a link
 
 ### T0699
 - what: message · STEP_INFO › tower-wrap · Title or explanation of a step in the step-by-step view.
@@ -956,16 +951,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: Putting this tile in the compass piece breaks a rule, so it belongs to another piece.
 - new: 
 
-### T0736
-- what: message · STEP_INFO › hetero-size · Title or explanation of a step in the step-by-step view.
-- now: Heterogeneous: a size is used once
-- new: 
-
-### T0912
-- what: message · STEP_INFO › hetero-size · Title or explanation of a step in the step-by-step view.
-- now: With Heterogeneous each size is used once, and a finished piece already has this size.
-- new: 
-
 ### T0901
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: Two clues, two pieces
@@ -974,16 +959,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0913
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: The solver tried these two clues in one piece, and the rules could not all be met that way. So they are in different pieces, with a wall between their groups.
-- new: 
-
-### T0903
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Two groups, two pieces
-- new: 
-
-### T0914
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The solver tried these two groups as one piece, and the rules could not all be met that way. So they are different pieces, with a wall between them.
 - new: 
 
 ### T1175

@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 0 to write, 0 to check again, 13 notes, 1 to put on the page. Done: 257.
+Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 267.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -716,10 +716,25 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: When every piece is a rectangle, compasses are way more restricted since wrapping around is irrelevant. Knowing this, this edge is forced.
 - new: When every piece is a rectangle, compass are way more restricted since wrapping around is irrelevant. Knowing this, this edge is forced.
 
-### T0722
+### T1247
 - what: message · STEP_INFO › gemini-place · Title or explanation of a step in the step-by-step view.
-- now: The solver listed every piece each side of the wall can still become. Across a Gemini wall both sides have the same shape, so each side keeps only the shapes the other side can have too (across a Delta wall, a side left with one shape takes that shape away from the other). The shapes left for this side all agree on this edge.
-- new: The solver just blindly tried all placement for the piece across that Gemini wall, all of them need this link [ make 3 more, one with delta and link, one with Gemini and wall, one with delta and wall]
+- now: The solver just blindly tried all placements for the piece across that Gemini wall, all of them need this wall.
+- new: 
+
+### T1248
+- what: message · STEP_INFO › gemini-place · Title or explanation of a step in the step-by-step view.
+- now: The solver just blindly tried all placements for the piece across that Gemini wall, all of them need this link.
+- new: 
+
+### T1249
+- what: message · STEP_INFO › delta-place · Title or explanation of a step in the step-by-step view.
+- now: The solver just blindly tried all placements for the piece across that Delta wall, all of them need this wall.
+- new: 
+
+### T1250
+- what: message · STEP_INFO › delta-place · Title or explanation of a step in the step-by-step view.
+- now: The solver just blindly tried all placements for the piece across that Delta wall, all of them need this link.
+- new: 
 
 ### T0723
 - what: message · STEP_INFO › region-merge · Title or explanation of a step in the step-by-step view.
@@ -851,15 +866,10 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: Touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.
 - new: =
 
-### T0929
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Heterogeneous: a place for the piece
-- new: [seems redundant? No piece can be the same size anyway]
-
 ### T0930
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: With Heterogeneous, touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.
-- new: [seems redundant? No piece can be the same size anyway]
+- now: The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.
+- new: [use the same way as other tried every placement]
 
 ### T0932
 - what: message · Built by the page while it runs, so it only shows in some situations.
@@ -911,16 +921,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: There are exactly two shapes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.
 - new: There are exactly two shape possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.
 
-### T0943
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Heterogeneous: never three walls at a corner
-- new: [seems redundant, if two size are possible whole puzzle is two pieces]
-
-### T0944
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Only two sizes are possible and with Heterogeneous touching pieces have different sizes, so three pieces never meet at one corner: a corner never has exactly three walls. The walls already at this corner leave one choice.
-- new: [seems redundant, if two size are possible whole puzzle is two pieces]
-
 ### T0945
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: Some of these shapes are known to be the same piece and some are known to be different pieces, so these edges must follow.
@@ -949,11 +949,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0950
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.
-- new: [I think I already wrote this?]
-
-### T0951
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.
 - new: [I think I already wrote this?]
 
 ### T0952
@@ -1061,25 +1056,10 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: Sadly this puzzle stumped the solver so everything is done by an exhaustive search. Or it’s small enough it assumed it would be the fastest.
 - new: Sadly this puzzle stumped the solver so everything is done by an exhaustive search. Or it’s small enough it assumed it would be the fastest
 
-### T0746
-- what: message · meta · Built by the page while it runs, so it only shows in some situations.
-- now: same-piece link
-- new: [where?]
-
-### T0747
-- what: message · meta · Built by the page while it runs, so it only shows in some situations.
-- now: same-piece links
-- new: [where?]
-
 ### T0748
 - what: message · meta · Built by the page while it runs, so it only shows in some situations.
-- now: edge already inside a joined group
-- new: [where?]
-
-### T0749
-- what: message · meta · Built by the page while it runs, so it only shows in some situations.
-- now: edges already inside a joined group
-- new: [where?]
+- now: already same piece
+- new: already same piece
 
 ### T0883
 - what: message · what · Built by the page while it runs, so it only shows in some situations.
@@ -1178,8 +1158,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0758
 - what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.
-- now: Checked by trying the other way
-- new: Far link
+- now: Checked by contradiction of the other way
+- new: checked by contradiction of the other way
 
 ### T0765
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
@@ -1344,19 +1324,19 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0790
 - what: message · replayDeductionTrace · Built by the page while it runs, so it only shows in some situations.
 - now: Replaying the solver’s reasoning…
-- new: [where]
+- new: =
 
 ### T0791
 - what: message · replayDeductionTrace · Built by the page while it runs, so it only shows in some situations.
 - now: Replaying the solver’s reasoning… {1} of {2} edges decided
-- new: [where]
+- new: =
 
 ### T0792
 - what: message · replayDeductionTrace · Built by the page while it runs, so it only shows in some situations.
 - now: Cancelled.
-- new: [where]
+- new: =
 
 ### T0793
 - what: message · replayDeductionTrace · Built by the page while it runs, so it only shows in some situations.
 - now: The replay stopped early: {1}
-- new: [where]
+- new: =

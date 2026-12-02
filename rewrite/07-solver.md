@@ -98,7 +98,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0511
 - what: message · updateSlowNote · Built by the page while it runs, so it only shows in some situations.
-- now: It's been {1} s — this might take longer than expected. The search keeps going until it is finished; you may stop it early with Cancel. Please contact nittneuk on discord to tell him about this puzzle
+- now: It's been {1} s. This might take longer than expected. The search keeps going until it is finished; you may stop it early with Cancel. Please contact nittneuk on discord to tell him about this puzzle
 - new: It's been {1} s — this might take longer than expected. The search keeps going until it is finished; you may stop it early with Cancel. Please contact nittneuk on discord to tell him about this puzzle
 
 ### T0512

@@ -18,7 +18,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   const doc = window.document, $ = id => doc.getElementById(id);
   const raw = () => JSON.parse($('debugJson').textContent), walls = () => Object.fromEntries(raw().puzzle.walls);
   const move = (x, y) => $('puzzleSvg').dispatchEvent(new window.MouseEvent('pointermove', { clientX:x, clientY:y, bubbles:true }));
-  const key = k => window.dispatchEvent(new window.KeyboardEvent('keydown', { key:k, bubbles:true, cancelable:true }));
+  const key = k => { window.dispatchEvent(new window.KeyboardEvent('keydown', { key:k, bubbles:true, cancelable:true })); window.dispatchEvent(new window.KeyboardEvent('keyup', { key:k, bubbles:true })); };   // a press (V1.0.66: L held is a drag until keyup)
   let CS = 42; const seamV = (c, r) => move((c+1)*CS + 0.5, r*CS + CS/2);
   const resize = async (w, h) => { $('puzzleW').value = w; $('puzzleH').value = h; $('puzzleW').dispatchEvent(new window.Event('input')); await sleep(30); };
   const addRule = v => { const s = $('ruleType'); s.value = v; s.dispatchEvent(new window.Event('change')); };

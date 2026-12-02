@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 0 to write, 0 to check again, 4 notes, 3 to put on the page. Done: 101.
+Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -151,11 +151,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: tiles that must share a piece will contain a banned shape
 - new: tiles that must share a piece will contain a banned shape
 
-### T0348
-- what: message · WHY_TEXT › solitude-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with Solitude every piece holds exactly one symbol, and the symbols on the grid do not allow that
-- new: [where? Should be covered by T0349 and T0998]
-
 ### T0349
 - what: message · WHY_TEXT › solitude-pair · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: two symbols end up in one piece, but Solitude only allows one symbol per piece
@@ -169,7 +164,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0999
 - what: message · WHY_TEXT › solitude-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a region closed in by walls does not hold one symbol per piece
-- new: [seems covered by T0349 and T0998]
+- new: =
 
 ### T0350
 - what: message · WHY_TEXT › area-hall · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -389,7 +384,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0395
 - what: message · WHY_TEXT › match-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: every piece must have the same size, and no size works for the whole board
-- new: Trivial case of size separation with a single size
+- new: =
 
 ### T0396
 - what: message · WHY_TEXT › match-fit · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -398,8 +393,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T1015
 - what: message · WHY_TEXT › match-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a region closed in by walls holds exactly one piece
-- new: There isn’t a single shape that fits every group of tile known in a closed region
+- now: there isn't a single size that satisfies an area closed in by walls while keeping match
+- new: There isn't a single size that satisfies an area closed in by walls while keeping match
 
 ### T0397
 - what: message · WHY_TEXT › match-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -443,8 +438,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0406
 - what: message · WHY_TEXT › mismatch-pair · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: pieces that must all differ have fewer shapes between them than there are pieces
-- new: pieces that must all differ don't have enough pieces to satisfy them all
+- now: pieces that must all differ don't have enough shapes to satisfy them all
+- new: pieces that must all differ don't have enough shapes to satisfy them all
 
 ### T0407
 - what: message · WHY_TEXT › match-mismatch · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -539,9 +534,9 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0420
 - what: message · deduceSolve › reason · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: contradictory walls
-- new: [where]
+- new: [keep as is, tho if I understood correctly this is a fail safe anyway]
 
 ### T1023
 - what: message · deduceSolve › reason · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a deduction contradicted an earlier one{1}
-- new: [where]
+- now: The solver hit a contradiction with an earlier deduction{1}
+- new: The solver hit a contradiction with an earlier deduction{1}

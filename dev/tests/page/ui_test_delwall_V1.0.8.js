@@ -34,7 +34,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const syms = () => ({ roses: Object.fromEntries(raw().puzzle.roses), polys: Object.fromEntries(raw().puzzle.polyominoes), areas: Object.fromEntries(raw().puzzle.areaNumbers) });
 
   const move = (x, y) => $('puzzleSvg').dispatchEvent(new window.MouseEvent('pointermove', { clientX:x, clientY:y, bubbles:true }));
-  const key = k => window.dispatchEvent(new window.KeyboardEvent('keydown', { key:k, bubbles:true, cancelable:true }));
+  const key = k => { window.dispatchEvent(new window.KeyboardEvent('keydown', { key:k, bubbles:true, cancelable:true })); window.dispatchEvent(new window.KeyboardEvent('keyup', { key:k, bubbles:true })); };   // a press (V1.0.66: L held is a drag until keyup)
   const CS = 42;                                    // 10x10 grid -> 42px cells
   const seamV = (c, r) => move((c+1)*CS + 0.5, r*CS + CS/2);
   const seamH = (c, r) => move(c*CS + CS/2, (r+1)*CS + 0.5);

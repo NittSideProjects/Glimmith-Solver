@@ -1,0 +1,13 @@
+{
+ "_": "V1.0.66: the IDs the applied rewrites keep (dev/tools/rewrites/clean.js argv[6]); retired: the general Gemini / Delta text (now four texts), the Heterogeneous corner step (gone), the Solitude count reason (split), the old Heterogeneous placement title (merged with \"Tried every placement\")",
+ "pins": [
+  ["T1015", "there isn't a single size that satisfies an area closed in by walls while keeping match"],
+  ["T0406", "pieces that must all differ don't have enough shapes to satisfy them all"],
+  ["T0748", "already same piece"],
+  ["T1023", "The solver hit a contradiction with an earlier deduction{1}"],
+  ["T0930", "The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution."],
+  ["T0758", "Checked by contradiction of the other way"],
+  ["T0511", "It's been {1} s. This might take longer than expected. The search keeps going until it is finished; you may stop it early with Cancel. Please contact nittneuk on discord to tell him about this puzzle"]
+ ],
+ "retire": ["T0722", "T0943", "T0944", "T0348", "T0929", "T0746", "T0747", "T0749"]
+}

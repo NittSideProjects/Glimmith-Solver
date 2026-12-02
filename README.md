@@ -2,7 +2,7 @@
 
 Versions: V1.0.1, V1.0.2, ... for each change; V1.1 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.0.65.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.0.66.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,22 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.0.66
+
+The last 21 cards of the rewrite list, in the author's words (`dev/build/rewrites_V1.0.66.json`, `typos_V1.0.66.json`): the rewrite is
+now done (`node dev/tools/rewrites/repo.js status rewrite`: nothing left). Core v145 (`dev/build/patch_core145.py`):
+- Gemini / Delta placements are named for the wall that decided them (`delta-place` next to `gemini-place`), so each gets his wall
+  and link texts.
+- The Heterogeneous "never three walls at a corner" step goes: with two possible sizes there are at most two pieces, and the
+  two-piece logic already covers corners (400 random Heterogeneous boards: the same results and deductions with and without it).
+- The Solitude count reason is split into his two texts (two symbols in one piece / a piece with no symbol).
+
+Page: "Checked by contradiction of the other way" on steps proved by trying the other value; a full stop for the dash in the slow
+search notice. Holding L now places links like a wall drag (puzzle links and solve-mark links): the first spot is toggled as before,
+then every wall spot the pointer passes gets the same (only empty spots, or only links when removing), and key repeat no longer
+makes it flicker (`dev/tests/page/browser_test_linkdrag_V1.0.66.js`, Chromium). The time line no longer counts a final search when
+the edge-by-edge stage had already decided every edge (it said "0.02s being the final search" when none ran).
 
 ## V1.0.65
 
@@ -637,7 +653,7 @@ The solver has been run on the 1,225 base game puzzles: it took under 10 min to 
 
 | Path | What |
 |---|---|
-| `glimmith_solver_V1.0.65.html` | The whole application (editor, solver, importer) in one file. |
+| `glimmith_solver_V1.0.66.html` | The whole application (editor, solver, importer) in one file. |
 | `dev/reference/solver-core.v103.js` | The solver core as a Node module, used by the tests and tools: the same code as in the page (four comment lines differ). |
 | `dev/reference/import-core.js` | The puzzle-file reader, same code as in the page. |
 | `dev/tests/solver/`, `dev/fuzz/` | Solver tests and fuzzers. The fuzzers compare the solver with an independent brute force (`oracle.js`) on small boards. |

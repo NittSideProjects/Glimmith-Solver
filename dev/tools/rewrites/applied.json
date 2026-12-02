@@ -1551,5 +1551,83 @@
    "T0819",
    "{1} puzzles say a custom rule in their description, so we assumed they use it and turned it on:"
   ]
+ ],
+ "V1_0_66": [
+  [
+   "T1015",
+   "there isn't a single size that satisfies an area closed in by walls while keeping match"
+  ],
+  [
+   "T0406",
+   "pieces that must all differ don't have enough shapes to satisfy them all"
+  ],
+  [
+   "T0748",
+   "already same piece"
+  ],
+  [
+   "T1023",
+   "The solver hit a contradiction with an earlier deduction{1}"
+  ],
+  [
+   "T0930",
+   "The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution."
+  ],
+  [
+   "T0758",
+   "Checked by contradiction of the other way"
+  ],
+  [
+   "T0511",
+   "It's been {1} s. This might take longer than expected. The search keeps going until it is finished; you may stop it early with Cancel. Please contact nittneuk on discord to tell him about this puzzle"
+  ],
+  [
+   "T1247",
+   "The solver just blindly tried all placements for the piece across that Gemini wall, all of them need this wall."
+  ],
+  [
+   "T1248",
+   "The solver just blindly tried all placements for the piece across that Gemini wall, all of them need this link."
+  ],
+  [
+   "T1249",
+   "The solver just blindly tried all placements for the piece across that Delta wall, all of them need this wall."
+  ],
+  [
+   "T1250",
+   "The solver just blindly tried all placements for the piece across that Delta wall, all of them need this link."
+  ],
+  [
+   "T0721",
+   "Tried every placement"
+  ],
+  [
+   "T0420",
+   "contradictory walls"
+  ],
+  [
+   "T0395",
+   "every piece must have the same size, and no size works for the whole board"
+  ],
+  [
+   "T0999",
+   "a region closed in by walls does not hold one symbol per piece"
+  ],
+  [
+   "T0790",
+   "Replaying the solver’s reasoning…"
+  ],
+  [
+   "T0791",
+   "Replaying the solver’s reasoning… {1} of {2} edges decided"
+  ],
+  [
+   "T0792",
+   "Cancelled."
+  ],
+  [
+   "T0793",
+   "The replay stopped early: {1}"
+  ]
  ]
 }

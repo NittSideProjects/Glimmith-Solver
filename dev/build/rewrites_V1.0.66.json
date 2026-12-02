@@ -1,0 +1,72 @@
+[
+ {
+  "id": "T1015",
+  "start": 190418,
+  "end": 190471,
+  "old": "'a region closed in by walls holds exactly one piece'",
+  "new": "`there isn't a single size that satisfies an area closed in by walls while keeping match`"
+ },
+ {
+  "id": "T0406",
+  "start": 191233,
+  "end": 191315,
+  "old": "'pieces that must all differ have fewer shapes between them than there are pieces'",
+  "new": "`pieces that must all differ don't have enough shapes to satisfy them all`"
+ },
+ {
+  "id": "T1023",
+  "start": 740987,
+  "end": 741099,
+  "old": "'a deduction contradicted an earlier one' + (failWhy && WHY_TEXT[failWhy] ? ' (' + WHY_TEXT[failWhy] + ')' : '')",
+  "new": "`The solver hit a contradiction with an earlier deduction${failWhy && WHY_TEXT[failWhy] ? ' (' + WHY_TEXT[failWhy] + ')' : ''}`"
+ },
+ {
+  "id": "T0929",
+  "start": 874483,
+  "end": 874521,
+  "old": "\"Heterogeneous: a place for the piece\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0930",
+  "start": 874523,
+  "end": 874739,
+  "old": "\"With Heterogeneous, touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.\"",
+  "new": "`The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.`"
+ },
+ {
+  "id": "T0746",
+  "start": 900751,
+  "end": 900768,
+  "old": "'same-piece link'",
+  "new": "`link`"
+ },
+ {
+  "id": "T0747",
+  "start": 900770,
+  "end": 900788,
+  "old": "'same-piece links'",
+  "new": "`links`"
+ },
+ {
+  "id": "T0748",
+  "start": 900818,
+  "end": 900854,
+  "old": "'edge already inside a joined group'",
+  "new": "`already same piece`"
+ },
+ {
+  "id": "T0749",
+  "start": 900856,
+  "end": 900893,
+  "old": "'edges already inside a joined group'",
+  "new": "`already same piece`"
+ },
+ {
+  "id": "T0758",
+  "start": 903325,
+  "end": 903358,
+  "old": "'Checked by trying the other way'",
+  "new": "`Checked by contradiction of the other way`"
+ }
+]

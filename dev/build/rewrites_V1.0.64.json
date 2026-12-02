@@ -1,0 +1,1192 @@
+[
+ {
+  "id": "T0025",
+  "start": 27287,
+  "end": 27340,
+  "old": "title=\"Choose or forget the folder Fast import reads\"",
+  "new": "title=\"Choose your fast import folder\""
+ },
+ {
+  "id": "T1206",
+  "start": 29876,
+  "end": 29987,
+  "old": "Steam installed somewhere else? Open the setup file in a text editor and change the line with the Steam folder.",
+  "new": "If Steam is installed somewhere else, simply open the setup file in a text editor and change the line with the Steam folder."
+ },
+ {
+  "id": "T1227",
+  "start": 31798,
+  "end": 31957,
+  "old": "title=\"Mark walls and links you have already checked yourself. They are not part of the puzzle: Check Uniqueness takes them as given and only checks the rest.\"",
+  "new": "title=\"Add your own walls and links to the puzzle. The solver will ALWAYS consider them true.\""
+ },
+ {
+  "id": "T1230",
+  "start": 32494,
+  "end": 32686,
+  "old": "Solve marks: click a wall spot to mark a wall, press L on it to mark a link, click a mark again to remove it. Check Uniqueness takes your marks as given and only checks the rest of the puzzle.",
+  "new": "Solve marks: On a wall spot, either click or press L to put a wall/link. This new information WILL BE CONSIDERED TRUE by the solver and its check uniqueness. Use it to either prove obvious wrong path faster, or guide the solver with something you think is true."
+ },
+ {
+  "id": "T0071",
+  "start": 34989,
+  "end": 35039,
+  "old": "title=\"Forbid this shape: no piece may contain it\"",
+  "new": "title=\"Add shape to Omits: no piece can contain it\""
+ },
+ {
+  "id": "T0157",
+  "start": 46563,
+  "end": 46681,
+  "old": "<b>Grow to the number.</b> A piece grows toward its number and stops at it, and the walls next to it pass the size on.",
+  "new": "A piece with an area number must grow until that number is satisfied, and be fully walled off when it is. Any tile it passes through lets the solver know of its size, so if there is a difference/inequality/etc. they know the size on one side."
+ },
+ {
+  "id": "T0164",
+  "start": 47918,
+  "end": 48058,
+  "old": "<b>Reaching a rose.</b> A group missing a type must still reach one, so a wall that would cut it off from every rose of that type is a link.",
+  "new": "<b>Reaching a rose.</b> If a shape has only one way out and it is missing a rose type, it must grow no matter what. This is also true if it has multiple ways out but only one of them leads to a rose it needs."
+ },
+ {
+  "id": "T0184",
+  "start": 51875,
+  "end": 52051,
+  "old": "<b>Inside a known shape.</b> A polyomino, a bank shape or a rectangle must give each palisade inside it the right count: with Boxy a 0 can only be an inner tile of a rectangle.",
+  "new": "<b>Inside a known shape.</b> Reduced shape possibility (from a polyomino, a shape bank or even boxy) in combination with palisade can really decrease possible placements, or force more growing. For example a 0 palisade must be at least a 3x3 with boxy."
+ },
+ {
+  "id": "T0197",
+  "start": 54268,
+  "end": 54443,
+  "old": "<b>The board must divide.</b> 7 tiles with Precision 3 is impossible, and so is every area closed off by walls that is not a multiple. An area of exactly 3 tiles is one piece.",
+  "new": "<b>The board must divide.</b> If we know the precision is 5, then no pocket of area can be of size 8, they must be divisible by 5. Any wall that would force the remaining area to fail has to be a link."
+ },
+ {
+  "id": "T0266",
+  "start": 65552,
+  "end": 65738,
+  "old": "<b>The outline is linked.</b> Every outline tile is walled from the outside, so outline tiles side by side are one piece (the same round holes), and a one-tile piece can never sit there.",
+  "new": "<b>The outline is linked.</b> You must always link the outline of a loopy puzzle, putting walls would instantly break loopy."
+ },
+ {
+  "id": "T0267",
+  "start": 65747,
+  "end": 65814,
+  "old": "<b>Three walls.</b> Three walls at a corner make the fourth a wall.",
+  "new": "<b>Three walls.</b> When a corner has three walls already known, the solver adds the 4th wall. Pretty self explanatory."
+ },
+ {
+  "id": "T0310",
+  "start": 72509,
+  "end": 72565,
+  "old": "No piece may contain a banned shape (turned or flipped).",
+  "new": "No piece may contain a banned shape, this includes the banned shape itself."
+ },
+ {
+  "id": "T0311",
+  "start": 72596,
+  "end": 72771,
+  "old": "<b>Contains means inside.</b> Banning the 2x2 bans the P pentomino too. Two groups whose union would hold a banned shape get a wall: with a banned domino every edge is a wall.",
+  "new": "<b>Never create the shape.</b> If a link would create a banned shape then it is a wall. This is also true for two shapes which merging would create a banned shape."
+ },
+ {
+  "id": "T0312",
+  "start": 72780,
+  "end": 72988,
+  "old": "<b>Biggest allowed piece.</b> If every shape of some size holds a banned shape, no piece can be that big: a banned domino makes every piece one tile. Bank shapes and polyominoes that hold one can not be used.",
+  "new": "<b>Biggest allowed piece.</b> Since banning a piece also bans every bigger piece that contains it. If every shape of some size holds a banned shape, no piece can be that big. Banning the 1x3 and the W pentomino bans every piece of size 5, so every shape is size 4 or less."
+ },
+ {
+  "id": "T0315",
+  "start": 73266,
+  "end": 73439,
+  "old": "Every tile needs at least 2 neighbours that are not in its piece; the board edge and holes count as such neighbours. That is the same as: no piece may contain a T tetromino.",
+  "new": "Every tile needs at least 2 neighbours that are not in its piece and the board edge and holes count as such neighbours."
+ },
+ {
+  "id": "T0319",
+  "start": 74152,
+  "end": 74510,
+  "old": "<b>Two ends per piece.</b> Every piece is a path with two ends (a tile with 3 walls), a ring, or a single tile. A piece never gets a third end, and once both its ends are known every other tile goes through. With two rose types and every rose a dead end (or Solitude with dead-end symbols), the ends are all used up: every piece starts and ends at its roses.",
+  "new": "<b>Two ends per piece.</b> Every piece is either a ring, or has two dead ends. If we know the amount of total pieces and the amount of dead ends is exactly twice that then no other place in the puzzle can be a dead end, and any wall that would make one is a link."
+ },
+ {
+  "id": "T0322",
+  "start": 74806,
+  "end": 74839,
+  "old": "Every piece has a different size.",
+  "new": "Every piece has a different size. A stricter kind of mismatch."
+ },
+ {
+  "id": "T0323",
+  "start": 74870,
+  "end": 75105,
+  "old": "<b>Fewer pieces.</b> Different sizes add up fast: 4 pieces need at least 1 + 2 + 3 + 4 = 10 tiles, so a board of 9 tiles has at most 3 pieces. A board that can not be split into different sizes (6 tiles with Precision 3) is impossible.",
+  "new": "<b>Fewer pieces.</b> Different sizes add up VERY fast, if a puzzle is of size 20 we know it will at most have 5 pieces as 1+2+3+4+5+6=21. Anything mismatch does is done here but amplified, once a piece is done the size is removed from the pool."
+ },
+ {
+  "id": "T0327",
+  "start": 75568,
+  "end": 75649,
+  "old": "A link joins two tiles: they are in the same piece. It is the opposite of a wall.",
+  "new": "A link just joins two tiles, it's a very basic mechanic that can be used in a lot of ways."
+ },
+ {
+  "id": "T0328",
+  "start": 75680,
+  "end": 75935,
+  "old": "<b>Known from the start.</b> Linked tiles are one group before the solver starts, so every other rule uses that right away: two roses of the same type linked together are impossible, and a linked group already as big as the size limit is walled all round.",
+  "new": "<b>Simply known.</b> Linked tiles are one group before the solver starts, and that's basically it for that mechanic."
+ },
+ {
+  "id": "T1232",
+  "start": 856747,
+  "end": 856812,
+  "old": "' Your solve mark was taken as given: this holds if it is right.'",
+  "new": "` The solver considered your solve mark as true, if you were correct then this holds properly.`"
+ },
+ {
+  "id": "T1233",
+  "start": 856815,
+  "end": 856898,
+  "old": "` Your ${marksUsed} solve marks were taken as given: this holds if they are right.`",
+  "new": "` The solver considered your ${marksUsed} solve marks as true, if you were correct then this holds properly.`"
+ },
+ {
+  "id": "T0560",
+  "start": 862528,
+  "end": 862556,
+  "old": "\"Follows from what is known\"",
+  "new": "`Already known`"
+ },
+ {
+  "id": "T0561",
+  "start": 862564,
+  "end": 862696,
+  "old": "\"These two groups already have a wall between them somewhere else, so they are different pieces: every edge between them is a wall.\"",
+  "new": "`These two shapes are known to be different pieces, so every edge between the both of them must be a wall.`"
+ },
+ {
+  "id": "T0562",
+  "start": 862698,
+  "end": 862787,
+  "old": "\"These two tiles are already known to be in one piece, so the edge between them is open.\"",
+  "new": "`These two shapes are known to be the same, so this edge between them must link them together.`"
+ },
+ {
+  "id": "T0563",
+  "start": 862803,
+  "end": 862831,
+  "old": "\"Too big for the size rules\"",
+  "new": "`Too big!`"
+ },
+ {
+  "id": "T0564",
+  "start": 862839,
+  "end": 862947,
+  "old": "\"Joined, these two groups would have more tiles than the size rules allow, so there is a wall between them.\"",
+  "new": "`If those two shapes were to be joined they would break the size rule, so they need to be walled off.`"
+ },
+ {
+  "id": "T0565",
+  "start": 862969,
+  "end": 862984,
+  "old": "\"Forced growth\"",
+  "new": "`Too small!`"
+ },
+ {
+  "id": "T0566",
+  "start": 862998,
+  "end": 863146,
+  "old": "\"This group is too small to be a whole piece yet, and this edge is its only way out. The piece grows through it, so the two tiles are in one piece.\"",
+  "new": "`This shape is too small currently, since it has only one way out it expands through there.`"
+ },
+ {
+  "id": "T0570",
+  "start": 863387,
+  "end": 863504,
+  "old": "\"This group needs this edge to reach enough tiles for a piece of an allowed size, so the two tiles are in one piece.\"",
+  "new": "`This piece isn't big enough for now and no matter what it will need to go this way to have enough space, the other paths are dead ends too soon to have the size requirement.`"
+ },
+ {
+  "id": "T0573",
+  "start": 863678,
+  "end": 863699,
+  "old": "\"Roses: keep growing\"",
+  "new": "`Missing a rose`"
+ },
+ {
+  "id": "T0574",
+  "start": 863713,
+  "end": 863849,
+  "old": "\"This group still misses a rose type, and this edge is its only way out. The piece grows through it, so the two tiles are in one piece.\"",
+  "new": "`This shape doesn't have a rose type it needs, this is the only path it can take to get it, so it can't be walled off and is a link.`"
+ },
+ {
+  "id": "T0576",
+  "start": 864098,
+  "end": 864133,
+  "old": "\"Roses: one of each type per piece\"",
+  "new": "`Can't have two roses`"
+ },
+ {
+  "id": "T0577",
+  "start": 864141,
+  "end": 864285,
+  "old": "\"Each side holds a rose of the same type, and a piece holds only one rose of each type. So they are different pieces, with a wall between them.\"",
+  "new": "`Those two shapes both hold the same rose type, so they must be walled off.`"
+ },
+ {
+  "id": "T0578",
+  "start": 864311,
+  "end": 864334,
+  "old": "\"Roses: narrow passage\"",
+  "new": "`Choke point`"
+ },
+ {
+  "id": "T1024",
+  "start": 864336,
+  "end": 864612,
+  "old": "\"A few tiles are the only way into one part of the board. The roses in that part need as many different pieces to leave it as the passage has tiles, so each passage tile belongs to its own one of those pieces, and each of those pieces gets the roses it needs inside the part.\"",
+  "new": "`There are as many roses that need to go outward as tiles that allow them to. So each of them must belong to one rose and extend to allow the passage.`"
+ },
+ {
+  "id": "T0579",
+  "start": 864647,
+  "end": 864670,
+  "old": "\"Roses: closed-in area\"",
+  "new": "`Finished piece`"
+ },
+ {
+  "id": "T0580",
+  "start": 864672,
+  "end": 864842,
+  "old": "\"An area closed in by walls holds, for each rose type, one rose per piece. So its roses give the number of pieces in it: with one rose of each type it is a single piece.\"",
+  "new": "`There is one of each rose needed in this area closed in by walls, it must be a single piece.`"
+ },
+ {
+  "id": "T0581",
+  "start": 864877,
+  "end": 864916,
+  "old": "\"Polyomino: every place the shape fits\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0582",
+  "start": 864924,
+  "end": 865046,
+  "old": "\"The solver listed every place where the polyomino's shape still fits. This edge is outside all of them, so it is a wall.\"",
+  "new": "`The solver just blindly checked every way to place this polyomino. Every single one that worked had this wall in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0583",
+  "start": 865048,
+  "end": 865187,
+  "old": "\"The solver listed every place where the polyomino's shape still fits. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`The solver just blindly checked every way to place this polyomino. Every single one that worked had those two tiles linked, so they must be in the solution.`"
+ },
+ {
+  "id": "T0584",
+  "start": 865234,
+  "end": 865343,
+  "old": "\"Joined, these two groups would have more tiles than the polyomino's shape, so there is a wall between them.\"",
+  "new": "`If those two groups are joined they would be too big for the polyomino, they must be different and walled off.`"
+ },
+ {
+  "id": "T0585",
+  "start": 865398,
+  "end": 865509,
+  "old": "\"Joined, these two groups would fit no turn or flip of the polyomino's shape, so there is a wall between them.\"",
+  "new": "`If those two groups are joined they would form a shape that would never work for the polyomino, so they are walled off.`"
+ },
+ {
+  "id": "T0590",
+  "start": 865535,
+  "end": 865564,
+  "old": "\"Must still fit a bank shape\"",
+  "new": "`Not in bank`"
+ },
+ {
+  "id": "T0591",
+  "start": 865572,
+  "end": 865691,
+  "old": "\"Joined, these two groups would fit in none of the bank shapes (in any turn or flip), so there is a wall between them.\"",
+  "new": "`If those two shapes are together they make a shape that fits in none of the bank shapes, so they are different.`"
+ },
+ {
+  "id": "T0592",
+  "start": 865719,
+  "end": 865757,
+  "old": "\"Shape bank: every place a shape fits\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0593",
+  "start": 865765,
+  "end": 865928,
+  "old": "\"The solver listed every placement of every bank shape (all turns and flips) that still fits around this group. This edge is outside all of them, so it is a wall.\"",
+  "new": "`The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be a wall.`"
+ },
+ {
+  "id": "T0594",
+  "start": 865930,
+  "end": 866110,
+  "old": "\"The solver listed every placement of every bank shape (all turns and flips) that still fits around this group. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be together.`"
+ },
+ {
+  "id": "T0595",
+  "start": 866133,
+  "end": 866161,
+  "old": "\"Shape bank: closed-in area\"",
+  "new": "`Closed in`"
+ },
+ {
+  "id": "T0596",
+  "start": 866163,
+  "end": 866290,
+  "old": "\"An area closed in by walls is covered by whole pieces with the sizes of the bank shapes, and only one way to do that is left.\"",
+  "new": "`This area is closed in by walls, it must be covered by pieces with sizes available in the shape bank. Luckily there is only one way to do that left.`"
+ },
+ {
+  "id": "T0597",
+  "start": 866323,
+  "end": 866359,
+  "old": "\"Shape bank: every shape has a bend\"",
+  "new": "`Oops all bends!`"
+ },
+ {
+  "id": "T0598",
+  "start": 866361,
+  "end": 866415,
+  "old": "\"Every bank shape has a bend, so every piece has one.\"",
+  "new": "`Every piece in the shape bank has a bend, this shape is no exception.`"
+ },
+ {
+  "id": "T0599",
+  "start": 866449,
+  "end": 866490,
+  "old": "\"Shape bank: every shape has a 2x2 block\"",
+  "new": "`Oops all 2x2!`"
+ },
+ {
+  "id": "T0600",
+  "start": 866492,
+  "end": 866561,
+  "old": "\"Every bank shape contains a 2x2 block, so every piece contains one.\"",
+  "new": "`Every piece in the shape bank has 2x2 block, this shape is no exception.`"
+ },
+ {
+  "id": "T0601",
+  "start": 866597,
+  "end": 866631,
+  "old": "\"One connection between two sides\"",
+  "new": "`Choke point`"
+ },
+ {
+  "id": "T0602",
+  "start": 866639,
+  "end": 866828,
+  "old": "\"The board is held together here by a single connection. With one piece crossing it, the tiles left on each side could only be covered by pieces of sizes the rules forbid. So it is a wall.\"",
+  "new": "`The board has a choke point here, if it wasn't a wall it would make the remaining area impossible with the size of the pieces.`"
+ },
+ {
+  "id": "T0603",
+  "start": 866830,
+  "end": 867072,
+  "old": "\"The board is held together here by a single connection. With a wall here, each side would need to be covered by whole pieces on its own, and its number of tiles makes that impossible. So one piece crosses it: the two tiles are in one piece.\"",
+  "new": "`The board has a choke point here, it can't be walled off or the remaining area would be impossible knowing the size of the pieces.`"
+ },
+ {
+  "id": "T0604",
+  "start": 867092,
+  "end": 867123,
+  "old": "\"Area numbers cover every tile\"",
+  "new": "`Sum just fits`"
+ },
+ {
+  "id": "T0605",
+  "start": 867125,
+  "end": 867226,
+  "old": "\"The area numbers of this region add up to all its tiles, so every tile belongs to a numbered piece.\"",
+  "new": "`The area numbers in this region are exactly the size of the region. This means every tile must belong to an area number.`"
+ },
+ {
+  "id": "T0606",
+  "start": 867261,
+  "end": 867295,
+  "old": "\"Area numbers in a closed-in area\"",
+  "new": "`Closed in`"
+ },
+ {
+  "id": "T0607",
+  "start": 867297,
+  "end": 867379,
+  "old": "\"This area is closed in by walls, and its area numbers fit in it in only one way.\"",
+  "new": "`This space is closed in and there is only one way to fit the pieces inside.`"
+ },
+ {
+  "id": "T0608",
+  "start": 867411,
+  "end": 867437,
+  "old": "\"Walls that compare sizes\"",
+  "new": "`Size from walls`"
+ },
+ {
+  "id": "T0609",
+  "start": 867439,
+  "end": 867537,
+  "old": "\"The walls that compare sizes (<, >, ±N, same) leave only some sizes for the pieces on each side.\"",
+  "new": "`There is a wall that compares sizes, it allows us to know information on the size of the piece here.`"
+ },
+ {
+  "id": "T0614",
+  "start": 868068,
+  "end": 868082,
+  "old": "\"Colour count\"",
+  "new": "`Color count`"
+ },
+ {
+  "id": "T0615",
+  "start": 868084,
+  "end": 868349,
+  "old": "\"Few pieces are allowed, so the groups can be coloured with that many colours, with different colours for groups known to be different pieces. Two groups that always get the same colour are one piece; two that always get different colours have a wall between them.\"",
+  "new": "`We know the total amount of piece, and it’s very low. We can use this by assigning colors to each tile, where one color = one piece. If two pieces are the same color they are the same piece, and vice versa.`"
+ },
+ {
+  "id": "T0616",
+  "start": 868382,
+  "end": 868403,
+  "old": "\"Match: equal pieces\"",
+  "new": "`Exactly two pieces`"
+ },
+ {
+  "id": "T0618",
+  "start": 868527,
+  "end": 868562,
+  "old": "\"Match: every place the shape fits\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0619",
+  "start": 868570,
+  "end": 868740,
+  "old": "\"Every piece has the same shape, and one shape is left. The solver listed every place it still fits around this group. This edge is outside all of them, so it is a wall.\"",
+  "new": "`We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0620",
+  "start": 868742,
+  "end": 868929,
+  "old": "\"Every piece has the same shape, and one shape is left. The solver listed every place it still fits around this group. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0623",
+  "start": 869166,
+  "end": 869200,
+  "old": "\"Match: one shape for every group\"",
+  "new": "`Can't merge`"
+ },
+ {
+  "id": "T0624",
+  "start": 869208,
+  "end": 869384,
+  "old": "\"Every piece has the same shape, so that shape has to fit every group. Joined, these two groups would leave no shape that fits all the groups, so there is a wall between them.\"",
+  "new": "`If those two groups are joined they would form a shape that would never work for the match, so they are walled off.`"
+ },
+ {
+  "id": "T0625",
+  "start": 869416,
+  "end": 869445,
+  "old": "\"Match and Mismatch together\"",
+  "new": "`Trivial Match+Mismatch`"
+ },
+ {
+  "id": "T0626",
+  "start": 869459,
+  "end": 869604,
+  "old": "\"Match makes every piece the same and Mismatch makes every piece different. Both hold only with a single piece, so the whole board is one piece.\"",
+  "new": "`You thought you were clever by making a puzzle with match and mismatch weren't you...`"
+ },
+ {
+  "id": "T0627",
+  "start": 869630,
+  "end": 869677,
+  "old": "\"Mismatch: every place for the only shape left\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0628",
+  "start": 869685,
+  "end": 869834,
+  "old": "\"This group can only become one shape. The solver listed every place where that shape still fits. This edge is outside all of them, so it is a wall.\"",
+  "new": "`This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0629",
+  "start": 869836,
+  "end": 870002,
+  "old": "\"This group can only become one shape. The solver listed every place where that shape still fits. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0630",
+  "start": 870028,
+  "end": 870065,
+  "old": "\"Mismatch: same polyomino, one piece\"",
+  "new": "`Never different`"
+ },
+ {
+  "id": "T0631",
+  "start": 870079,
+  "end": 870182,
+  "old": "\"No two pieces share a shape, and these two polyominoes have the same shape, so they are in one piece.\"",
+  "new": "`Those two tiles can only be the exact same shape as each other. Since mismatch prevents duplicate they must be one piece.`"
+ },
+ {
+  "id": "T0634",
+  "start": 870388,
+  "end": 870429,
+  "old": "\"Size Separation: same size side by side\"",
+  "new": "`Same size`"
+ },
+ {
+  "id": "T0635",
+  "start": 870443,
+  "end": 870589,
+  "old": "\"Touching pieces always have different sizes. The pieces of these two neighbouring tiles are both pinned to the same size, so they are one piece.\"",
+  "new": "`Those two groups have the same size and they are touching, since we have size separation they must be together.`"
+ },
+ {
+  "id": "T0636",
+  "start": 870618,
+  "end": 870657,
+  "old": "\"Mingle Shape: same shape side by side\"",
+  "new": "`Same shape`"
+ },
+ {
+  "id": "T0637",
+  "start": 870671,
+  "end": 870819,
+  "old": "\"Touching pieces always have different shapes. The pieces of these two neighbouring tiles are both pinned to the same shape, so they are one piece.\"",
+  "new": "`Those two groups have the same shape and they are touching, since we have mingle shape they must be together.`"
+ },
+ {
+  "id": "T0638",
+  "start": 870848,
+  "end": 870882,
+  "old": "\"Size Separation: different sizes\"",
+  "new": "`Different sizes`"
+ },
+ {
+  "id": "T0639",
+  "start": 870890,
+  "end": 871002,
+  "old": "\"These two groups can only end up with different sizes, so they are different pieces, with a wall between them.\"",
+  "new": "`Those two groups will end with different sizes, they are different pieces, so we can wall them off.`"
+ },
+ {
+  "id": "T0640",
+  "start": 871038,
+  "end": 871070,
+  "old": "\"Mingle Shape: different shapes\"",
+  "new": "`Different shapes`"
+ },
+ {
+  "id": "T0641",
+  "start": 871078,
+  "end": 871191,
+  "old": "\"These two groups can only end up with different shapes, so they are different pieces, with a wall between them.\"",
+  "new": "`Those two groups will end with different shapes, they are different pieces, so we can wall them off.`"
+ },
+ {
+  "id": "T0642",
+  "start": 871227,
+  "end": 871265,
+  "old": "\"Size Separation: two sizes alternate\"",
+  "new": "`Exactly two sizes`"
+ },
+ {
+  "id": "T0643",
+  "start": 871267,
+  "end": 871498,
+  "old": "\"Only two sizes are possible, and touching pieces have different sizes, so the sizes alternate across every wall like a chessboard. Counting the walls on the chain between these tiles shows whether their pieces have the same size.\"",
+  "new": "`Only two sizes are possible, and touching pieces have different sizes, so the sizes alternate across every wall like a chessboard.`"
+ },
+ {
+  "id": "T0644",
+  "start": 871541,
+  "end": 871577,
+  "old": "\"Mingle Shape: two shapes alternate\"",
+  "new": "`Exactly two shapes`"
+ },
+ {
+  "id": "T0645",
+  "start": 871579,
+  "end": 871814,
+  "old": "\"Only two shapes are possible, and touching pieces have different shapes, so the shapes alternate across every wall like a chessboard. Counting the walls on the chain between these tiles shows whether their pieces have the same shape.\"",
+  "new": "`Only two shapes are possible, and touching pieces have different shapes, so the shapes alternate across every wall like a chessboard.`"
+ },
+ {
+  "id": "T0646",
+  "start": 871851,
+  "end": 871875,
+  "old": "\"Solitude: keep growing\"",
+  "new": "`Missing a symbol`"
+ },
+ {
+  "id": "T0647",
+  "start": 871889,
+  "end": 872018,
+  "old": "\"This group has no symbol yet, and this edge is its only way out. The piece grows through it, so the two tiles are in one piece.\"",
+  "new": "`This shape doesn't have a symbol, this is the only path it can take to get one, so it can't be walled off and is a link.`"
+ },
+ {
+  "id": "T0649",
+  "start": 872212,
+  "end": 872244,
+  "old": "\"Solitude: one symbol per piece\"",
+  "new": "`Can't have two symbols`"
+ },
+ {
+  "id": "T0650",
+  "start": 872252,
+  "end": 872362,
+  "old": "\"Each piece holds exactly one symbol, so these two symbols are in different pieces, with a wall between them.\"",
+  "new": "`Those two shapes both already contain a symbol, so they must be walled off.`"
+ },
+ {
+  "id": "T0651",
+  "start": 872395,
+  "end": 872421,
+  "old": "\"Solitude: closed-in area\"",
+  "new": "`Finished piece`"
+ },
+ {
+  "id": "T0652",
+  "start": 872423,
+  "end": 872560,
+  "old": "\"Each piece holds exactly one symbol, so an area closed in by walls has as many pieces as symbols: with one symbol it is a single piece.\"",
+  "new": "`There is one symbol in this area closed in by walls, it must be a single piece.`"
+ },
+ {
+  "id": "T0653",
+  "start": 872594,
+  "end": 872627,
+  "old": "\"Boxy: every rectangle that fits\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0654",
+  "start": 872635,
+  "end": 872799,
+  "old": "\"Every piece is a rectangle. The solver listed every rectangle of an allowed size that holds this group's tiles. This edge is outside all of them, so it is a wall.\"",
+  "new": "`The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0655",
+  "start": 872801,
+  "end": 872982,
+  "old": "\"Every piece is a rectangle. The solver listed every rectangle of an allowed size that holds this group's tiles. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0656",
+  "start": 873003,
+  "end": 873034,
+  "old": "\"Boxy: a prime size is a strip\"",
+  "new": "`Prime size`"
+ },
+ {
+  "id": "T0909",
+  "start": 873036,
+  "end": 873201,
+  "old": "\"Every piece is a rectangle, and a rectangle with a prime number of tiles is a straight strip. These tiles are already in a row, so their strip runs along that row.\"",
+  "new": "`Since every piece is a rectangle from boxy, an area of size a prime number must be a strip (1xn). We already know which way the strip goes so it must continue along that row.`"
+ },
+ {
+  "id": "T0657",
+  "start": 873236,
+  "end": 873262,
+  "old": "\"Boxy: walls run straight\"",
+  "new": "`Can't bend outwards`"
+ },
+ {
+  "id": "T0658",
+  "start": 873264,
+  "end": 873441,
+  "old": "\"Every piece is a rectangle, so at every inner corner the walls run straight through, make a T or a cross, or there are none. The walls already at this corner leave one choice.\"",
+  "new": "`A shape can't bend outward around a wall with boxy. It would break its rectangle shape.`"
+ },
+ {
+  "id": "T0659",
+  "start": 873474,
+  "end": 873500,
+  "old": "\"Boxy: fill the rectangle\"",
+  "new": "`Filling`"
+ },
+ {
+  "id": "T0660",
+  "start": 873514,
+  "end": 873630,
+  "old": "\"Every piece is a rectangle, so everything inside the smallest rectangle around these tiles belongs to their piece.\"",
+  "new": "`We know this piece is a rectangle, we can already fill places that it must have (filling the smallest rectangle that fit those pieces).`"
+ },
+ {
+  "id": "T0661",
+  "start": 873653,
+  "end": 873677,
+  "old": "\"Non-boxy: keep growing\"",
+  "new": "`Need to bend`"
+ },
+ {
+  "id": "T0662",
+  "start": 873691,
+  "end": 873848,
+  "old": "\"No piece is a rectangle. This group is still a rectangle, and this edge is its only way out, so the piece grows through it: the two tiles are in one piece.\"",
+  "new": "`This shape is currently a rectangle, this is the only path it can take to get a bend, so it can't be walled off and is a link.`"
+ },
+ {
+  "id": "T0664",
+  "start": 873886,
+  "end": 874033,
+  "old": "\"The solver tried every way to give this palisade its number of walls, with the walls and links already known. In all of them this side is a wall.\"",
+  "new": "`The solver tried to satisfy this palisade and it always needs this wall.`"
+ },
+ {
+  "id": "T0665",
+  "start": 874083,
+  "end": 874263,
+  "old": "\"The solver tried every way to give this palisade its number of walls, with the walls and links already known. In all of them this side is open, so the two tiles are in one piece.\"",
+  "new": "`The solver tried to satisfy this palisade and it always needs this link.`"
+ },
+ {
+  "id": "T0668",
+  "start": 874282,
+  "end": 874309,
+  "old": "\"Palisade: only two pieces\"",
+  "new": "`Exactly two pieces`"
+ },
+ {
+  "id": "T0670",
+  "start": 874512,
+  "end": 874531,
+  "old": "\"Wally: no T shape\"",
+  "new": "`No T`"
+ },
+ {
+  "id": "T0671",
+  "start": 874539,
+  "end": 874704,
+  "old": "\"With Wally no piece contains a T. This tile already has 2 neighbours in its piece (or keeps 2 walls), and a third neighbour would make a T, so this side is a wall.\"",
+  "new": "`Wally is exactly like forbidding T shapes, making this link would create one so it's a wall.`"
+ },
+ {
+  "id": "T0670",
+  "start": 874732,
+  "end": 874751,
+  "old": "\"Wally: no T shape\"",
+  "new": "`No T`"
+ },
+ {
+  "id": "T0672",
+  "start": 874765,
+  "end": 874947,
+  "old": "\"With Wally no piece contains a T. The solver tried every way this tile keeps at most 2 neighbours in its piece. In all of them this side is open, so the two tiles are in one piece.\"",
+  "new": "`Wally is exactly like forbidding T shapes, making this wall would force it to create one down the line, so it's a link.`"
+ },
+ {
+  "id": "T0673",
+  "start": 874969,
+  "end": 874996,
+  "old": "\"Wally: two ends per piece\"",
+  "new": "`Two dead ends per piece`"
+ },
+ {
+  "id": "T0674",
+  "start": 874998,
+  "end": 875304,
+  "old": "\"With Wally every piece is a path with two ends (an end is a tile with 3 walls), a ring, or a single tile. So a piece has at most two ends, a piece whose two ends are known runs straight through all its other tiles, and when every rose (or Solitude symbol) is a dead end, the pieces start and end at them.\"",
+  "new": "`When wally is active, every piece has at MOST 2 dead ends. If we know two dead ends are part of the same piece or the total amount of dead ends is exactly twice the amount of pieces, we know they must run straight everywhere else.`"
+ },
+ {
+  "id": "T0682",
+  "start": 876539,
+  "end": 876571,
+  "old": "\"Palisade: how big the piece is\"",
+  "new": "`Palisade size minimum`"
+ },
+ {
+  "id": "T0910",
+  "start": 876579,
+  "end": 876738,
+  "old": "\"The open sides of this tile put it in a piece of at least a certain size. Joined, these two groups would break a size limit, so there is a wall between them.\"",
+  "new": "`Palisades are forced to have a certain amount of link, so a minimum size. Grouping those shapes together would break a size limit so they are walled off.`"
+ },
+ {
+  "id": "T0683",
+  "start": 876765,
+  "end": 876806,
+  "old": "\"Bricky: three walls, the fourth is open\"",
+  "new": "`Can't have 4 walls`"
+ },
+ {
+  "id": "T0684",
+  "start": 876820,
+  "end": 876977,
+  "old": "\"With Bricky, four walls never meet at a corner. Three of the four segments at this corner are walls, so the fourth is open: the two tiles are in one piece.\"",
+  "new": "`We have bricky, and putting a wall here would make the 4th wall, so it's a link.`"
+ },
+ {
+  "id": "T0685",
+  "start": 876998,
+  "end": 877036,
+  "old": "\"Bricky: tiles that touch at a corner\"",
+  "new": "`Corner only is not allowed`"
+ },
+ {
+  "id": "T0686",
+  "start": 877038,
+  "end": 877151,
+  "old": "\"Two tiles that meet only at a corner are in one piece, so one of the other two tiles at that corner joins them.\"",
+  "new": "`When a shape is known to share two tiles that are diagonally touching, we know it must also have one of the other 2 of that corner (otherwise bricky).`"
+ },
+ {
+  "id": "T0687",
+  "start": 877185,
+  "end": 877220,
+  "old": "\"Bricky: no four walls at a corner\"",
+  "new": "`Corner case`"
+ },
+ {
+  "id": "T0688",
+  "start": 877222,
+  "end": 877396,
+  "old": "\"With Bricky, four walls never meet at a corner. The solver tried every way to split the four tiles around this corner into pieces, and in all of them this edge is the same.\"",
+  "new": "`When an inward corner is decided, we know the tile diagonal of that must link one way or the other near that corner. And in this case this edge is needed.`"
+ },
+ {
+  "id": "T0689",
+  "start": 877431,
+  "end": 877461,
+  "old": "\"Loopy: the outline is linked\"",
+  "new": "`Outline is linked`"
+ },
+ {
+  "id": "T0690",
+  "start": 877475,
+  "end": 877578,
+  "old": "\"Every tile on the outline has a wall to the outside, so two outline tiles side by side are one piece.\"",
+  "new": "`Loopy always forces the outline to be fully connected.`"
+ },
+ {
+  "id": "T0691",
+  "start": 877599,
+  "end": 877641,
+  "old": "\"Loopy: three walls, the fourth is a wall\"",
+  "new": "`Can't have 3 walls`"
+ },
+ {
+  "id": "T0692",
+  "start": 877649,
+  "end": 877790,
+  "old": "\"With Loopy an even number of walls meets at every corner. Three of the four segments at this corner are walls, so the fourth is a wall too.\"",
+  "new": "`If a link or a wall would make the corner have exactly 3 walls, then we must do the opposite.`"
+ },
+ {
+  "id": "T0695",
+  "start": 878053,
+  "end": 878073,
+  "old": "\"Loopy: two colours\"",
+  "new": "`2-colorable`"
+ },
+ {
+  "id": "T0911",
+  "start": 878075,
+  "end": 878259,
+  "old": "\"With Loopy the tiles get two colours: a wall changes the colour and an open edge keeps it. The chain of decided edges between these two tiles shows whether they have the same colour.\"",
+  "new": "`Loopy puzzle are always 2 colorable, we can use this to always wall off different colors, and merge similar ones.`"
+ },
+ {
+  "id": "T0697",
+  "start": 878786,
+  "end": 878951,
+  "old": "\"The number on the watchtower at this corner is how many walls meet there (a 4 needs four walls, a 2 exactly two). This edge has to be one of them, so it is a wall.\"",
+  "new": "`This edge is next to a watchtower, and we know from the watchtower digit that it must be a wall.`"
+ },
+ {
+  "id": "T0698",
+  "start": 879005,
+  "end": 879185,
+  "old": "\"The number on the watchtower at this corner is how many walls meet there (a 1 joins all the tiles around its corner). This edge has to be open, so the two tiles are in one piece.\"",
+  "new": "`This edge is next to a watchtower, and we know from the watchtower digit that it must be a link.`"
+ },
+ {
+  "id": "T1240",
+  "start": 879377,
+  "end": 879560,
+  "old": "\"Joined, these two groups would leave the compass no way to have its numbers (too many tiles on one side, or a piece bigger than the compass allows), so there is a wall between them.\"",
+  "new": "`If those two tiles were to join, they would make it impossible for the compass to satisfy a number, so they are walled.`"
+ },
+ {
+  "id": "T0701",
+  "start": 879562,
+  "end": 879675,
+  "old": "\"The compass piece needs this edge to reach enough tiles on one of its sides, so the two tiles are in one piece.\"",
+  "new": "`If those two tiles were walled off, they would make it impossible for the compass to satisfy a number, so they are linked together.`"
+ },
+ {
+  "id": "T0702",
+  "start": 879696,
+  "end": 879719,
+  "old": "\"Compass: out of reach\"",
+  "new": "`Can't reach`"
+ },
+ {
+  "id": "T0900",
+  "start": 879727,
+  "end": 879824,
+  "old": "\"The tile across this edge is out of the compass piece's reach, so there is a wall between them.\"",
+  "new": "`This tile will never be reached by a certain compass since it doesn't have enough reach, that means it must be walled off.`"
+ },
+ {
+  "id": "T0703",
+  "start": 879852,
+  "end": 879880,
+  "old": "\"Compass: the way to a rose\"",
+  "new": "`Which is grabable`"
+ },
+ {
+  "id": "T1025",
+  "start": 879882,
+  "end": 880136,
+  "old": "\"A compass number is exact, so the piece has only that many tiles on that side. Every way from the compass to a rose it still needs goes through tiles on that side, and each one uses up the count. Only the ways through this edge stay within the numbers.\"",
+  "new": "`This compass needs a rose it's missing, and the path to grab that rose has to go through there or else the number on the compass would need to be broken.`"
+ },
+ {
+  "id": "T0704",
+  "start": 880170,
+  "end": 880207,
+  "old": "\"Difference: two numbers, two pieces\"",
+  "new": "`x+1 is not x`"
+ },
+ {
+  "id": "T0705",
+  "start": 880209,
+  "end": 880395,
+  "old": "\"One piece touches two Difference walls with different numbers (a Gemini wall counts as 0). The pieces across them differ from it by different amounts, so they are two different pieces.\"",
+  "new": "`A piece here touches two difference walls with different numbers. No matter the size, the two tiles on the other side of those wall must be different. You can never have the difference between a and b be two different number at the same time.`"
+ },
+ {
+  "id": "T0706",
+  "start": 880429,
+  "end": 880463,
+  "old": "\"Difference: the few small pieces\"",
+  "new": "`Not much allowed`"
+ },
+ {
+  "id": "T0708",
+  "start": 880796,
+  "end": 880823,
+  "old": "\"Roses: who goes with whom\"",
+  "new": "`Grouping the roses`"
+ },
+ {
+  "id": "T0709",
+  "start": 880825,
+  "end": 880999,
+  "old": "\"Every piece holds one rose of each type. The solver listed every way to split the groups of roses into such pieces. In all of them these two groups are in different pieces.\"",
+  "new": "`There are multiple type of roses here, and we tried every grouping. In all of those the two roses here are different pieces.`"
+ },
+ {
+  "id": "T0560",
+  "start": 890259,
+  "end": 890287,
+  "old": "\"Follows from what is known\"",
+  "new": "`Already known`"
+ },
+ {
+  "id": "T0561",
+  "start": 890415,
+  "end": 890547,
+  "old": "\"These two groups already have a wall between them somewhere else, so they are different pieces: every edge between them is a wall.\"",
+  "new": "`These two shapes are known to be different pieces, so every edge between the both of them must be a wall.`"
+ },
+ {
+  "id": "T0562",
+  "start": 890549,
+  "end": 890638,
+  "old": "\"These two tiles are already known to be in one piece, so the edge between them is open.\"",
+  "new": "`These two shapes are known to be the same, so this edge between them must link them together.`"
+ },
+ {
+  "id": "T0581",
+  "start": 890671,
+  "end": 890710,
+  "old": "\"Polyomino: every place the shape fits\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0582",
+  "start": 890857,
+  "end": 890979,
+  "old": "\"The solver listed every place where the polyomino's shape still fits. This edge is outside all of them, so it is a wall.\"",
+  "new": "`The solver just blindly checked every way to place this polyomino. Every single one that worked had this wall in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0583",
+  "start": 890981,
+  "end": 891120,
+  "old": "\"The solver listed every place where the polyomino's shape still fits. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`The solver just blindly checked every way to place this polyomino. Every single one that worked had those two tiles linked, so they must be in the solution.`"
+ },
+ {
+  "id": "T0592",
+  "start": 891152,
+  "end": 891190,
+  "old": "\"Shape bank: every place a shape fits\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0593",
+  "start": 891378,
+  "end": 891541,
+  "old": "\"The solver listed every placement of every bank shape (all turns and flips) that still fits around this group. This edge is outside all of them, so it is a wall.\"",
+  "new": "`The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be a wall.`"
+ },
+ {
+  "id": "T0594",
+  "start": 891543,
+  "end": 891723,
+  "old": "\"The solver listed every placement of every bank shape (all turns and flips) that still fits around this group. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be together.`"
+ },
+ {
+  "id": "T0601",
+  "start": 891757,
+  "end": 891791,
+  "old": "\"One connection between two sides\"",
+  "new": "`Choke point`"
+ },
+ {
+  "id": "T0602",
+  "start": 891964,
+  "end": 892153,
+  "old": "\"The board is held together here by a single connection. With one piece crossing it, the tiles left on each side could only be covered by pieces of sizes the rules forbid. So it is a wall.\"",
+  "new": "`The board has a choke point here, if it wasn't a wall it would make the remaining area impossible with the size of the pieces.`"
+ },
+ {
+  "id": "T0603",
+  "start": 892155,
+  "end": 892397,
+  "old": "\"The board is held together here by a single connection. With a wall here, each side would need to be covered by whole pieces on its own, and its number of tiles makes that impossible. So one piece crosses it: the two tiles are in one piece.\"",
+  "new": "`The board has a choke point here, it can't be walled off or the remaining area would be impossible knowing the size of the pieces.`"
+ },
+ {
+  "id": "T0618",
+  "start": 892430,
+  "end": 892465,
+  "old": "\"Match: every place the shape fits\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0619",
+  "start": 892660,
+  "end": 892830,
+  "old": "\"Every piece has the same shape, and one shape is left. The solver listed every place it still fits around this group. This edge is outside all of them, so it is a wall.\"",
+  "new": "`We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0620",
+  "start": 892832,
+  "end": 893019,
+  "old": "\"Every piece has the same shape, and one shape is left. The solver listed every place it still fits around this group. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0627",
+  "start": 893055,
+  "end": 893102,
+  "old": "\"Mismatch: every place for the only shape left\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0628",
+  "start": 893276,
+  "end": 893425,
+  "old": "\"This group can only become one shape. The solver listed every place where that shape still fits. This edge is outside all of them, so it is a wall.\"",
+  "new": "`This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0629",
+  "start": 893427,
+  "end": 893593,
+  "old": "\"This group can only become one shape. The solver listed every place where that shape still fits. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0653",
+  "start": 893625,
+  "end": 893658,
+  "old": "\"Boxy: every rectangle that fits\"",
+  "new": "`Tried every placement`"
+ },
+ {
+  "id": "T0654",
+  "start": 893847,
+  "end": 894011,
+  "old": "\"Every piece is a rectangle. The solver listed every rectangle of an allowed size that holds this group's tiles. This edge is outside all of them, so it is a wall.\"",
+  "new": "`The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0655",
+  "start": 894013,
+  "end": 894194,
+  "old": "\"Every piece is a rectangle. The solver listed every rectangle of an allowed size that holds this group's tiles. This edge is inside all of them, so the two tiles are in one piece.\"",
+  "new": "`The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`"
+ },
+ {
+  "id": "T0565",
+  "start": 933218,
+  "end": 933233,
+  "old": "'Forced growth'",
+  "new": "`Too small!`"
+ },
+ {
+  "id": "T0833",
+  "start": 970137,
+  "end": 970217,
+  "old": "`Fast import reads all your puzzles in one click, once the setup below is done.`",
+  "new": "`This fast import option exists to get all of the puzzles you made/downloaded in your game with a small setup.`"
+ },
+ {
+  "id": "T1234",
+  "start": 987326,
+  "end": 987367,
+  "old": "'This spot is part of the puzzle already'",
+  "new": "`This is already a wall/link in the puzzle`"
+ },
+ {
+  "id": "T1235",
+  "start": 987370,
+  "end": 987414,
+  "old": "'A solve mark goes between two active tiles'",
+  "new": "`No solve mark exists in tiles, only on wall spots`"
+ },
+ {
+  "id": "T1234",
+  "start": 993492,
+  "end": 993533,
+  "old": "'This spot is part of the puzzle already'",
+  "new": "`This is already a wall/link in the puzzle`"
+ },
+ {
+  "id": "T1235",
+  "start": 993536,
+  "end": 993580,
+  "old": "'A solve mark goes between two active tiles'",
+  "new": "`No solve mark exists in tiles, only on wall spots`"
+ }
+]

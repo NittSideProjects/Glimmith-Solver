@@ -81,7 +81,7 @@ const O4 = [[0,0],[1,0],[0,1],[1,1]], DOMINO = [[0,0],[1,0]], P5 = [[0,0],[1,0],
   A.draw(P5); $('addToBankBtn').click(); await sleep(30);
   await A.resize(5, 1);
   st = await A.solve();
-  check('bank holds only a shape that contains the banned square: Impossible', /^Impossible/.test(st) && /No shape in your bank fits/.test(st), st);   // V1.0.22: "and the Omits" removed at the author's request
+  check('bank holds only a shape that contains the banned square: Impossible', /^Impossible/.test(st), st);   // V1.0.64: the bank note removed at the author's request
   // ---- persistence: autosave -> reload ----
   await sleep(600);
   check('ban list is saved under its own key', store.has('glimmith:shapeban:v1') && JSON.parse(store.get('glimmith:shapeban:v1')).length === 1);

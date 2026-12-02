@@ -30,7 +30,7 @@ const settle = async P => { for(let i = 0; i < 200; i++){ await sleep(50); if(P.
   let dlName = null; P.window.HTMLAnchorElement.prototype.click = function(){ dlName = this.download; };
   P.$('fastImportBtn').click(); await sleep(80);
   check('the setup block shows where folders can be remembered', !P.$('fastSetup').hidden && /Glimmith puzzles/.test(P.$('fastSetup').textContent));
-  check('the page says what the file does', /next to itself/.test(P.$('fastSetup').textContent) && /nothing is copied or moved/.test(P.$('fastSetup').textContent) && /administrator/.test(P.$('fastSetup').textContent));
+  check('the page says how to run the file', /glimmith-setup\.bat/.test(P.$('fastSetup').textContent) && /glimmith-setup\.sh/.test(P.$('fastSetup').textContent));   // V1.0.64: the author's text
   P.$('fastSetupBtn').click(); await sleep(50);
   const bat = blob ? Buffer.from(await blob.arrayBuffer()).toString('utf8') : '';
   check('a file glimmith-setup.bat is downloaded', dlName === 'glimmith-setup.bat' && bat.length > 200, [dlName, bat.length]);
@@ -69,7 +69,7 @@ const settle = async P => { for(let i = 0; i < 200; i++){ await sleep(50); if(P.
   // ---- 3. a browser that can not remember folders ----
   P = await page();
   P.$('fastImportBtn').click(); await sleep(80);
-  check('a browser that can not remember: the same setup, the folder asked for each time', !P.$('fastSetup').hidden && /can't remember/.test(P.$('fastImportIntro').textContent) && /each time/.test(P.$('fastImportIntro').textContent));
+  check('a browser that can not remember: the same setup and the same intro (V1.0.64: the special message removed by the author)', !P.$('fastSetup').hidden && /small setup/.test(P.$('fastImportIntro').textContent));
   const mk = rel => { const f = new P.window.File([rd(rel)], path.basename(rel)); Object.defineProperty(f, 'webkitRelativePath', { value: 'Glimmith puzzles/' + (rel.startsWith('x1') ? 'downloaded/' : 'made/') + rel }); return f; };
   const b3 = names(P).length, inp = P.$('fastDirInput');
   Object.defineProperty(inp, 'files', { value: [mk('x1/puzzle'), mk('x1/metadata'), mk('x2/puzzle'), mk('x2/metadata')], configurable: true });

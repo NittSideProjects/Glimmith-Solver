@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 157 to write, 0 to check again, 28 notes, 124 to put on the page. Done: 12.
+Left here: 157 to write, 0 to check again, 8 notes, 3 to put on the page. Done: 124.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -31,60 +31,40 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: Last step
 - new: Last step
 
-### T1179
-- what: tooltip · #stepsViewer · In the step-by-step view (opens with "Show the step-by-step reasoning" after a solve). Tooltip: shows when you hover over it.
-- now: Title each step by the shared logic it uses, and the rule that gave the fact
-- new: Shows the reasoning the solver had in proving uniqueness, or non uniqueness.
-
-### T1180
-- what: text · #stepsViewer · In the step-by-step view (opens with "Show the step-by-step reasoning" after a solve).
-- now: Name steps by logic
-- new: [good name, but I don't understand what that check does, seems to change nothing]
-
 ### T0560
 - what: message · STEP_INFO › basic · Title or explanation of a step in the step-by-step view.
-- now: Follows from what is known
+- now: Already known
 - new: Already known
 
 ### T0561
 - what: message · STEP_INFO › basic · Title or explanation of a step in the step-by-step view.
-- now: These two groups already have a wall between them somewhere else, so they are different pieces: every edge between them is a wall.
+- now: These two shapes are known to be different pieces, so every edge between the both of them must be a wall.
 - new: These two shapes are known to be different pieces, so every edge between the both of them must be a wall.
 
 ### T0562
 - what: message · STEP_INFO › basic · Title or explanation of a step in the step-by-step view.
-- now: These two tiles are already known to be in one piece, so the edge between them is open.
+- now: These two shapes are known to be the same, so this edge between them must link them together.
 - new: These two shapes are known to be the same, so this edge between them must link them together.
 
 ### T0563
 - what: message · STEP_INFO › size · Title or explanation of a step in the step-by-step view.
-- now: Too big for the size rules
+- now: Too big!
 - new: Too big!
 
 ### T0564
 - what: message · STEP_INFO › size · Title or explanation of a step in the step-by-step view.
-- now: Joined, these two groups would have more tiles than the size rules allow, so there is a wall between them.
+- now: If those two shapes were to be joined they would break the size rule, so they need to be walled off.
 - new: If those two shape were to be joined they would break the size rule, so they need to be walled off.
 
 ### T0565
 - what: message · STEP_INFO › grow · Title or explanation of a step in the step-by-step view.
-- now: Forced growth
+- now: Too small!
 - new: Too small!
 
 ### T0566
 - what: message · STEP_INFO › grow · Title or explanation of a step in the step-by-step view.
-- now: This group is too small to be a whole piece yet, and this edge is its only way out. The piece grows through it, so the two tiles are in one piece.
+- now: This shape is too small currently, since it has only one way out it expands through there.
 - new: This shape is too small currently, since it has only one way out it expands through there
-
-### T0567
-- what: message · STEP_INFO › min-grow · Title or explanation of a step in the step-by-step view.
-- now: Forced growth (Minimum)
-- new: [merge this with the other too small]
-
-### T0568
-- what: message · STEP_INFO › min-grow · Title or explanation of a step in the step-by-step view.
-- now: This group has fewer tiles than the Minimum, and this edge is its only way out. The piece grows through it, so the two tiles are in one piece.
-- new: [merge this with the other too small]
 
 ### T0569
 - what: message · STEP_INFO › reach · Title or explanation of a step in the step-by-step view.
@@ -93,203 +73,158 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0570
 - what: message · STEP_INFO › reach · Title or explanation of a step in the step-by-step view.
-- now: This group needs this edge to reach enough tiles for a piece of an allowed size, so the two tiles are in one piece.
+- now: This piece isn't big enough for now and no matter what it will need to go this way to have enough space, the other paths are dead ends too soon to have the size requirement.
 - new: This piece isn't big enough for now and no matter what it will need to go this way to have enough space, the others path are dead ends too soon to have the size requirement.
-
-### T0571
-- what: message · STEP_INFO › min-reach · Title or explanation of a step in the step-by-step view.
-- now: Reach (Minimum)
-- new: [merge with the other reach]
-
-### T0572
-- what: message · STEP_INFO › min-reach · Title or explanation of a step in the step-by-step view.
-- now: This group needs this edge to reach the Minimum number of tiles, so the two tiles are in one piece.
-- new: [merge with the other reach]
 
 ### T0573
 - what: message · STEP_INFO › rose-grow · Title or explanation of a step in the step-by-step view.
-- now: Roses: keep growing
+- now: Missing a rose
 - new: Missing a rose
 
 ### T0574
 - what: message · STEP_INFO › rose-grow · Title or explanation of a step in the step-by-step view.
-- now: This group still misses a rose type, and this edge is its only way out. The piece grows through it, so the two tiles are in one piece.
+- now: This shape doesn't have a rose type it needs, this is the only path it can take to get it, so it can't be walled off and is a link.
 - new: This shape doesn't have a rose type it needs, this is the only path it can take to get it, so it can't be walled off and is a link.
-
-### T0575
-- what: message · STEP_INFO › rose-reach · Title or explanation of a step in the step-by-step view.
-- now: Roses: the way to a missing rose
-- new: [merge with Missing a rose]
-
-### T0898
-- what: message · STEP_INFO › rose-reach · Title or explanation of a step in the step-by-step view.
-- now: This group still misses a rose type, and every rose of that type it can reach within the size limit is through this edge. So the two tiles are in one piece.
-- new: [merge with Missing a rose]
 
 ### T0576
 - what: message · STEP_INFO › rose-pair · Title or explanation of a step in the step-by-step view.
-- now: Roses: one of each type per piece
+- now: Can't have two roses
 - new: Can't have two roses
 
 ### T0577
 - what: message · STEP_INFO › rose-pair · Title or explanation of a step in the step-by-step view.
-- now: Each side holds a rose of the same type, and a piece holds only one rose of each type. So they are different pieces, with a wall between them.
+- now: Those two shapes both hold the same rose type, so they must be walled off.
 - new: Those two shapes both hold the same rose type, so they must be walled off.
 
 ### T0578
 - what: message · STEP_INFO › rose-cut · Title or explanation of a step in the step-by-step view.
-- now: Roses: narrow passage
+- now: Choke point
 - new: Choke point
 
 ### T1024
 - what: message · STEP_INFO › rose-cut · Title or explanation of a step in the step-by-step view.
-- now: A few tiles are the only way into one part of the board. The roses in that part need as many different pieces to leave it as the passage has tiles, so each passage tile belongs to its own one of those pieces, and each of those pieces gets the roses it needs inside the part.
+- now: There are as many roses that need to go outward as tiles that allow them to. So each of them must belong to one rose and extend to allow the passage.
 - new: There are as many roses that needs to go outward as tiles that allows them to. so each of them must belong to one rose and extend to allow the passage.
 
 ### T0579
 - what: message · STEP_INFO › rose-region · Title or explanation of a step in the step-by-step view.
-- now: Roses: closed-in area
+- now: Finished piece
 - new: Finished piece
 
 ### T0580
 - what: message · STEP_INFO › rose-region · Title or explanation of a step in the step-by-step view.
-- now: An area closed in by walls holds, for each rose type, one rose per piece. So its roses give the number of pieces in it: with one rose of each type it is a single piece.
+- now: There is one of each rose needed in this area closed in by walls, it must be a single piece.
 - new: There is one of each rose needed in this area closed in by walls, it must be a single piece.
 
 ### T0581
 - what: message · STEP_INFO › stamp-place · Title or explanation of a step in the step-by-step view.
-- now: Polyomino: every place the shape fits
+- now: Tried every placement
 - new: Tried every placement
 
 ### T0582
 - what: message · STEP_INFO › stamp-place · Title or explanation of a step in the step-by-step view.
-- now: The solver listed every place where the polyomino's shape still fits. This edge is outside all of them, so it is a wall.
+- now: The solver just blindly checked every way to place this polyomino. Every single one that worked had this wall in common so it must be in a solution.
 - new: The solver just blindly checked every way to place this polyomino. Every single one that worked had this wall in common so it must be in a solution.
 
 ### T0583
 - what: message · STEP_INFO › stamp-place · Title or explanation of a step in the step-by-step view.
-- now: The solver listed every place where the polyomino's shape still fits. This edge is inside all of them, so the two tiles are in one piece.
+- now: The solver just blindly checked every way to place this polyomino. Every single one that worked had those two tiles linked, so they must be in the solution.
 - new: The solver just blindly checked every way to place this polyomino. Every single one that worked had those two tiles linked, so they must be in the solution.
 
 ### T0584
 - what: message · STEP_INFO › stamp-size · Title or explanation of a step in the step-by-step view.
-- now: Joined, these two groups would have more tiles than the polyomino's shape, so there is a wall between them.
+- now: If those two groups are joined they would be too big for the polyomino, they must be different and walled off.
 - new: If those two groups are joined they would be too big for the polynomio, they must be different and walled off.
 
 ### T0585
 - what: message · STEP_INFO › stamp-shape · Title or explanation of a step in the step-by-step view.
-- now: Joined, these two groups would fit no turn or flip of the polyomino's shape, so there is a wall between them.
+- now: If those two groups are joined they would form a shape that would never work for the polyomino, so they are walled off.
 - new: If those two groups are joined they would form a shape that would never work for the polyomino, so they are walled off.
 
 ### T0590
 - what: message · STEP_INFO › bank-fit · Title or explanation of a step in the step-by-step view.
-- now: Must still fit a bank shape
+- now: Not in bank
 - new: Not in bank
 
 ### T0591
 - what: message · STEP_INFO › bank-fit · Title or explanation of a step in the step-by-step view.
-- now: Joined, these two groups would fit in none of the bank shapes (in any turn or flip), so there is a wall between them.
+- now: If those two shapes are together they make a shape that fits in none of the bank shapes, so they are different.
 - new: If those two shapes are together they make a shape that fit in none of the bank shapes, so they are different.
-
-### T0592
-- what: message · STEP_INFO › bank-place · Title or explanation of a step in the step-by-step view.
-- now: Shape bank: every place a shape fits
-- new: Tried every placement
 
 ### T0593
 - what: message · STEP_INFO › bank-place · Title or explanation of a step in the step-by-step view.
-- now: The solver listed every placement of every bank shape (all turns and flips) that still fits around this group. This edge is outside all of them, so it is a wall.
+- now: The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be a wall.
 - new: The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be a wall.
 
 ### T0594
 - what: message · STEP_INFO › bank-place · Title or explanation of a step in the step-by-step view.
-- now: The solver listed every placement of every bank shape (all turns and flips) that still fits around this group. This edge is inside all of them, so the two tiles are in one piece.
+- now: The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be together.
 - new: The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be together.
 
 ### T0595
 - what: message · STEP_INFO › bank-region · Title or explanation of a step in the step-by-step view.
-- now: Shape bank: closed-in area
+- now: Closed in
 - new: Closed in
 
 ### T0596
 - what: message · STEP_INFO › bank-region · Title or explanation of a step in the step-by-step view.
-- now: An area closed in by walls is covered by whole pieces with the sizes of the bank shapes, and only one way to do that is left.
+- now: This area is closed in by walls, it must be covered by pieces with sizes available in the shape bank. Luckily there is only one way to do that left.
 - new: This area is closed in by walls, it must be covered by piece with sizes available in the shape bank. luckily there is only one way to do that left.
 
 ### T0597
 - what: message · STEP_INFO › bank-bend · Title or explanation of a step in the step-by-step view.
-- now: Shape bank: every shape has a bend
+- now: Oops all bends!
 - new: Oops all bends!
 
 ### T0598
 - what: message · STEP_INFO › bank-bend · Title or explanation of a step in the step-by-step view.
-- now: Every bank shape has a bend, so every piece has one.
+- now: Every piece in the shape bank has a bend, this shape is no exception.
 - new: Every piece in the shape bank has a bend, this shape is no exception.
 
 ### T0599
 - what: message · STEP_INFO › bank-block · Title or explanation of a step in the step-by-step view.
-- now: Shape bank: every shape has a 2x2 block
+- now: Oops all 2x2!
 - new: Oops all 2x2!
 
 ### T0600
 - what: message · STEP_INFO › bank-block · Title or explanation of a step in the step-by-step view.
-- now: Every bank shape contains a 2x2 block, so every piece contains one.
+- now: Every piece in the shape bank has 2x2 block, this shape is no exception.
 - new: Every piece in the shape bank has 2x2 block, this shape is no exception.
-
-### T0601
-- what: message · STEP_INFO › bridge-count · Title or explanation of a step in the step-by-step view.
-- now: One connection between two sides
-- new: Choke point
 
 ### T0602
 - what: message · STEP_INFO › bridge-count · Title or explanation of a step in the step-by-step view.
-- now: The board is held together here by a single connection. With one piece crossing it, the tiles left on each side could only be covered by pieces of sizes the rules forbid. So it is a wall.
+- now: The board has a choke point here, if it wasn't a wall it would make the remaining area impossible with the size of the pieces.
 - new: The board has a choke point here, if it wasn't a wall it would make the remaining area impossible with the size of the pieces
 
 ### T0603
 - what: message · STEP_INFO › bridge-count · Title or explanation of a step in the step-by-step view.
-- now: The board is held together here by a single connection. With a wall here, each side would need to be covered by whole pieces on its own, and its number of tiles makes that impossible. So one piece crosses it: the two tiles are in one piece.
+- now: The board has a choke point here, it can't be walled off or the remaining area would be impossible knowing the size of the pieces.
 - new: The board has a choke point here, it can't be walled off or the remaining area would be impossible knowing the size of the pieces
 
 ### T0604
 - what: message · STEP_INFO › area-sum · Title or explanation of a step in the step-by-step view.
-- now: Area numbers cover every tile
+- now: Sum just fits
 - new: Sum just fits
 
 ### T0605
 - what: message · STEP_INFO › area-sum · Title or explanation of a step in the step-by-step view.
-- now: The area numbers of this region add up to all its tiles, so every tile belongs to a numbered piece.
+- now: The area numbers in this region are exactly the size of the region. This means every tile must belong to an area number.
 - new: The area numbers in this region are exactly the size of the region. This means every tile must belong to an area number
-
-### T0606
-- what: message · STEP_INFO › area-region · Title or explanation of a step in the step-by-step view.
-- now: Area numbers in a closed-in area
-- new: Closed in
 
 ### T0607
 - what: message · STEP_INFO › area-region · Title or explanation of a step in the step-by-step view.
-- now: This area is closed in by walls, and its area numbers fit in it in only one way.
+- now: This space is closed in and there is only one way to fit the pieces inside.
 - new: This space is closed in and there is only one way to fit the pieces inside
 
 ### T0608
 - what: message · STEP_INFO › area-rel · Title or explanation of a step in the step-by-step view.
-- now: Walls that compare sizes
+- now: Size from walls
 - new: Size from walls
 
 ### T0609
 - what: message · STEP_INFO › area-rel · Title or explanation of a step in the step-by-step view.
-- now: The walls that compare sizes (<, >, ±N, same) leave only some sizes for the pieces on each side.
+- now: There is a wall that compares sizes, it allows us to know information on the size of the piece here.
 - new: There is a wall that compare sizes, it allows us to know information on the size of the piece here
-
-### T0610
-- what: message · STEP_INFO › range-region · Title or explanation of a step in the step-by-step view.
-- now: Closed-in area: whole pieces only
-- new: [copy from closed in]
-
-### T0611
-- what: message · STEP_INFO › range-region · Title or explanation of a step in the step-by-step view.
-- now: An area closed in by walls is covered by whole pieces of the allowed sizes, and only one choice for this edge allows that.
-- new: [copy from closed in]
 
 ### T0612
 - what: message · STEP_INFO › euler-count · Title or explanation of a step in the step-by-step view.
@@ -303,17 +238,17 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0614
 - what: message · STEP_INFO › colour-count · Title or explanation of a step in the step-by-step view.
-- now: Colour count
+- now: Color count
 - new: Color count
 
 ### T0615
 - what: message · STEP_INFO › colour-count · Title or explanation of a step in the step-by-step view.
-- now: Few pieces are allowed, so the groups can be coloured with that many colours, with different colours for groups known to be different pieces. Two groups that always get the same colour are one piece; two that always get different colours have a wall between them.
+- now: We know the total amount of piece, and it’s very low. We can use this by assigning colors to each tile, where one color = one piece. If two pieces are the same color they are the same piece, and vice versa.
 - new: We know the total amount of piece, and it’s very low. We can use this by assigning colors to each tile, where one color = one piece. If two pieces are the same color they are the same piece, and vice versa.
 
 ### T0616
 - what: message · STEP_INFO › match-iso · Title or explanation of a step in the step-by-step view.
-- now: Match: equal pieces
+- now: Exactly two pieces
 - new: Exactly two pieces
 
 ### T0617
@@ -321,239 +256,189 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: Every piece has the same shape, so a wall inside one piece has its copy in the other.
 - new: There is exactly two way to place this piece, with one being the other turned or flipped. trying both we can know this edge state is forced.
 
-### T0618
-- what: message · STEP_INFO › match-place · Title or explanation of a step in the step-by-step view.
-- now: Match: every place the shape fits
-- new: Tried every placement
-
 ### T0619
 - what: message · STEP_INFO › match-place · Title or explanation of a step in the step-by-step view.
-- now: Every piece has the same shape, and one shape is left. The solver listed every place it still fits around this group. This edge is outside all of them, so it is a wall.
+- now: We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.
 - new: We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.
 
 ### T0620
 - what: message · STEP_INFO › match-place · Title or explanation of a step in the step-by-step view.
-- now: Every piece has the same shape, and one shape is left. The solver listed every place it still fits around this group. This edge is inside all of them, so the two tiles are in one piece.
+- now: We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.
 - new: We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.
-
-### T0621
-- what: message · STEP_INFO › match-region · Title or explanation of a step in the step-by-step view.
-- now: Match: closed-in area
-- new: [copy form closed in]
-
-### T0622
-- what: message · STEP_INFO › match-region · Title or explanation of a step in the step-by-step view.
-- now: Every piece has the same size, and this area closed in by walls holds exactly that many tiles. So it is a single piece, and every edge inside it is open.
-- new: [copy form closed in]
 
 ### T0623
 - what: message · STEP_INFO › match-fit · Title or explanation of a step in the step-by-step view.
-- now: Match: one shape for every group
+- now: Can't merge
 - new: Can't merge
 
 ### T0624
 - what: message · STEP_INFO › match-fit · Title or explanation of a step in the step-by-step view.
-- now: Every piece has the same shape, so that shape has to fit every group. Joined, these two groups would leave no shape that fits all the groups, so there is a wall between them.
+- now: If those two groups are joined they would form a shape that would never work for the match, so they are walled off.
 - new: If those two groups are joined they would form a shape that would never work for the match, so they are walled off.
 
 ### T0625
 - what: message · STEP_INFO › match-mismatch · Title or explanation of a step in the step-by-step view.
-- now: Match and Mismatch together
+- now: Trivial Match+Mismatch
 - new: Trivial Match+Mismatch
 
 ### T0626
 - what: message · STEP_INFO › match-mismatch · Title or explanation of a step in the step-by-step view.
-- now: Match makes every piece the same and Mismatch makes every piece different. Both hold only with a single piece, so the whole board is one piece.
+- now: You thought you were clever by making a puzzle with match and mismatch weren't you...
 - new: You though you were clever by making a puzzle with match and mismatch weren't you...
-
-### T0627
-- what: message · STEP_INFO › mismatch-place · Title or explanation of a step in the step-by-step view.
-- now: Mismatch: every place for the only shape left
-- new: Tried every placement
 
 ### T0628
 - what: message · STEP_INFO › mismatch-place · Title or explanation of a step in the step-by-step view.
-- now: This group can only become one shape. The solver listed every place where that shape still fits. This edge is outside all of them, so it is a wall.
+- now: This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.
 - new: This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.
 
 ### T0629
 - what: message · STEP_INFO › mismatch-place · Title or explanation of a step in the step-by-step view.
-- now: This group can only become one shape. The solver listed every place where that shape still fits. This edge is inside all of them, so the two tiles are in one piece.
+- now: This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.
 - new: This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.
 
 ### T0630
 - what: message · STEP_INFO › mismatch-stamp · Title or explanation of a step in the step-by-step view.
-- now: Mismatch: same polyomino, one piece
+- now: Never different
 - new: Never different
 
 ### T0631
 - what: message · STEP_INFO › mismatch-stamp · Title or explanation of a step in the step-by-step view.
-- now: No two pieces share a shape, and these two polyominoes have the same shape, so they are in one piece.
+- now: Those two tiles can only be the exact same shape as each other. Since mismatch prevents duplicate they must be one piece.
 - new: Those two tiles can only be the exact the shape as each other. since mismatch prevent duplicate they must be one piece
-
-### T0632
-- what: message · STEP_INFO › mismatch-link · Title or explanation of a step in the step-by-step view.
-- now: Mismatch: same shape, one piece
-- new: [merge with never different]
-
-### T0633
-- what: message · STEP_INFO › mismatch-link · Title or explanation of a step in the step-by-step view.
-- now: No two pieces share a shape, and these two groups can only become the same shape, so they are one piece.
-- new: [merge with never different]
 
 ### T0634
 - what: message · STEP_INFO › mingle-area-link · Title or explanation of a step in the step-by-step view.
-- now: Size Separation: same size side by side
+- now: Same size
 - new: Same size
 
 ### T0635
 - what: message · STEP_INFO › mingle-area-link · Title or explanation of a step in the step-by-step view.
-- now: Touching pieces always have different sizes. The pieces of these two neighbouring tiles are both pinned to the same size, so they are one piece.
+- now: Those two groups have the same size and they are touching, since we have size separation they must be together.
 - new: Those two group have the same size and they are touching, since we have size separation they must be together
 
 ### T0636
 - what: message · STEP_INFO › mingle-shape-link · Title or explanation of a step in the step-by-step view.
-- now: Mingle Shape: same shape side by side
+- now: Same shape
 - new: Same shape
 
 ### T0637
 - what: message · STEP_INFO › mingle-shape-link · Title or explanation of a step in the step-by-step view.
-- now: Touching pieces always have different shapes. The pieces of these two neighbouring tiles are both pinned to the same shape, so they are one piece.
+- now: Those two groups have the same shape and they are touching, since we have mingle shape they must be together.
 - new: Those two group have the same shape and they are touching, since we have mingle shape they must be together
 
 ### T0638
 - what: message · STEP_INFO › mingle-area-merge · Title or explanation of a step in the step-by-step view.
-- now: Size Separation: different sizes
+- now: Different sizes
 - new: Different sizes
 
 ### T0639
 - what: message · STEP_INFO › mingle-area-merge · Title or explanation of a step in the step-by-step view.
-- now: These two groups can only end up with different sizes, so they are different pieces, with a wall between them.
+- now: Those two groups will end with different sizes, they are different pieces, so we can wall them off.
 - new: Those two group will end with different sizes, they are different pieces, so we can wall them off.
 
 ### T0640
 - what: message · STEP_INFO › mingle-shape-merge · Title or explanation of a step in the step-by-step view.
-- now: Mingle Shape: different shapes
+- now: Different shapes
 - new: Different shapes
 
 ### T0641
 - what: message · STEP_INFO › mingle-shape-merge · Title or explanation of a step in the step-by-step view.
-- now: These two groups can only end up with different shapes, so they are different pieces, with a wall between them.
+- now: Those two groups will end with different shapes, they are different pieces, so we can wall them off.
 - new: Those two group will end with different shapes, they are different pieces, so we can wall them off.
 
 ### T0642
 - what: message · STEP_INFO › mingle-area-parity · Title or explanation of a step in the step-by-step view.
-- now: Size Separation: two sizes alternate
+- now: Exactly two sizes
 - new: Exactly two sizes
 
 ### T0643
 - what: message · STEP_INFO › mingle-area-parity · Title or explanation of a step in the step-by-step view.
-- now: Only two sizes are possible, and touching pieces have different sizes, so the sizes alternate across every wall like a chessboard. Counting the walls on the chain between these tiles shows whether their pieces have the same size.
+- now: Only two sizes are possible, and touching pieces have different sizes, so the sizes alternate across every wall like a chessboard.
 - new: Only two sizes are possible, and touching pieces have different sizes, so the sizes alternate across every wall like a chessboard.
 
 ### T0644
 - what: message · STEP_INFO › mingle-shape-parity · Title or explanation of a step in the step-by-step view.
-- now: Mingle Shape: two shapes alternate
+- now: Exactly two shapes
 - new: Exactly two shapes
 
 ### T0645
 - what: message · STEP_INFO › mingle-shape-parity · Title or explanation of a step in the step-by-step view.
-- now: Only two shapes are possible, and touching pieces have different shapes, so the shapes alternate across every wall like a chessboard. Counting the walls on the chain between these tiles shows whether their pieces have the same shape.
+- now: Only two shapes are possible, and touching pieces have different shapes, so the shapes alternate across every wall like a chessboard.
 - new: Only two shapes are possible, and touching pieces have different shapes, so the shapes alternate across every wall like a chessboard.
 
 ### T0646
 - what: message · STEP_INFO › solitude-grow · Title or explanation of a step in the step-by-step view.
-- now: Solitude: keep growing
+- now: Missing a symbol
 - new: Missing a symbol
 
 ### T0647
 - what: message · STEP_INFO › solitude-grow · Title or explanation of a step in the step-by-step view.
-- now: This group has no symbol yet, and this edge is its only way out. The piece grows through it, so the two tiles are in one piece.
+- now: This shape doesn't have a symbol, this is the only path it can take to get one, so it can't be walled off and is a link.
 - new: This shape doesn't have a symbol, this is the only path it can take to get one, so it can't be walled off and is a link.
-
-### T0648
-- what: message · STEP_INFO › solitude-reach · Title or explanation of a step in the step-by-step view.
-- now: Solitude: the way to a symbol
-- new: [merge with missing a symbol]
-
-### T0899
-- what: message · STEP_INFO › solitude-reach · Title or explanation of a step in the step-by-step view.
-- now: Every symbol this group can still reach is through this edge, so the two tiles are in one piece.
-- new: [merge with missing a symbol]
 
 ### T0649
 - what: message · STEP_INFO › solitude-pair · Title or explanation of a step in the step-by-step view.
-- now: Solitude: one symbol per piece
+- now: Can't have two symbols
 - new: Can't have two symbol
 
 ### T0650
 - what: message · STEP_INFO › solitude-pair · Title or explanation of a step in the step-by-step view.
-- now: Each piece holds exactly one symbol, so these two symbols are in different pieces, with a wall between them.
+- now: Those two shapes both already contain a symbol, so they must be walled off.
 - new: Those two shapes both already contain a symbol, so they must be walled off.
-
-### T0651
-- what: message · STEP_INFO › solitude-region · Title or explanation of a step in the step-by-step view.
-- now: Solitude: closed-in area
-- new: Finished piece
 
 ### T0652
 - what: message · STEP_INFO › solitude-region · Title or explanation of a step in the step-by-step view.
-- now: Each piece holds exactly one symbol, so an area closed in by walls has as many pieces as symbols: with one symbol it is a single piece.
+- now: There is one symbol in this area closed in by walls, it must be a single piece.
 - new: There is one symbol in this area closed in by walls, it must be a single piece.
-
-### T0653
-- what: message · STEP_INFO › boxy-place · Title or explanation of a step in the step-by-step view.
-- now: Boxy: every rectangle that fits
-- new: Tried every placement
 
 ### T0654
 - what: message · STEP_INFO › boxy-place · Title or explanation of a step in the step-by-step view.
-- now: Every piece is a rectangle. The solver listed every rectangle of an allowed size that holds this group's tiles. This edge is outside all of them, so it is a wall.
+- now: The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.
 - new: The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.
 
 ### T0655
 - what: message · STEP_INFO › boxy-place · Title or explanation of a step in the step-by-step view.
-- now: Every piece is a rectangle. The solver listed every rectangle of an allowed size that holds this group's tiles. This edge is inside all of them, so the two tiles are in one piece.
+- now: The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.
 - new: The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.
 
 ### T0656
 - what: message · STEP_INFO › boxy-line · Title or explanation of a step in the step-by-step view.
-- now: Boxy: a prime size is a strip
+- now: Prime size
 - new: Prime size
 
 ### T0909
 - what: message · STEP_INFO › boxy-line · Title or explanation of a step in the step-by-step view.
-- now: Every piece is a rectangle, and a rectangle with a prime number of tiles is a straight strip. These tiles are already in a row, so their strip runs along that row.
+- now: Since every piece is a rectangle from boxy, an area of size a prime number must be a strip (1xn). We already know which way the strip goes so it must continue along that row.
 - new: Since every piece is a rectangle from boxy, an area of size a prime number must be a strip (1xn). we already know which way the strip goes so it must continue along that row.
 
 ### T0657
 - what: message · STEP_INFO › boxy-corner · Title or explanation of a step in the step-by-step view.
-- now: Boxy: walls run straight
+- now: Can't bend outwards
 - new: Can't bend outwards
 
 ### T0658
 - what: message · STEP_INFO › boxy-corner · Title or explanation of a step in the step-by-step view.
-- now: Every piece is a rectangle, so at every inner corner the walls run straight through, make a T or a cross, or there are none. The walls already at this corner leave one choice.
+- now: A shape can't bend outward around a wall with boxy. It would break its rectangle shape.
 - new: A shape can't bend outward around a wall with boxy. It would break it's rectangle shape
 
 ### T0659
 - what: message · STEP_INFO › boxy-fill · Title or explanation of a step in the step-by-step view.
-- now: Boxy: fill the rectangle
+- now: Filling
 - new: Filling
 
 ### T0660
 - what: message · STEP_INFO › boxy-fill · Title or explanation of a step in the step-by-step view.
-- now: Every piece is a rectangle, so everything inside the smallest rectangle around these tiles belongs to their piece.
+- now: We know this piece is a rectangle, we can already fill places that it must have (filling the smallest rectangle that fit those pieces).
 - new: We know this piece is a rectangle, we can already fill places that it must have (filling the smallest rectangle that fit those pieces).
 
 ### T0661
 - what: message · STEP_INFO › nonbox-grow · Title or explanation of a step in the step-by-step view.
-- now: Non-boxy: keep growing
+- now: Need to bend
 - new: Need to bend
 
 ### T0662
 - what: message · STEP_INFO › nonbox-grow · Title or explanation of a step in the step-by-step view.
-- now: No piece is a rectangle. This group is still a rectangle, and this edge is its only way out, so the piece grows through it: the two tiles are in one piece.
+- now: This shape is currently a rectangle, this is the only path it can take to get a bend, so it can't be walled off and is a link.
 - new: This shape is currently a rectangle, this is the only path it can take to get a bend, so it can't be walled off and is a link.
 
 ### T0663
@@ -563,58 +448,43 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0664
 - what: message · STEP_INFO › pal-wall · Title or explanation of a step in the step-by-step view.
-- now: The solver tried every way to give this palisade its number of walls, with the walls and links already known. In all of them this side is a wall.
+- now: The solver tried to satisfy this palisade and it always needs this wall.
 - new: The solver tried to satisfy this palisade and it always needs this wall
 
 ### T0665
 - what: message · STEP_INFO › pal-link · Title or explanation of a step in the step-by-step view.
-- now: The solver tried every way to give this palisade its number of walls, with the walls and links already known. In all of them this side is open, so the two tiles are in one piece.
+- now: The solver tried to satisfy this palisade and it always needs this link.
 - new: The solver tried to satisfy this palisade and it always needs this link
-
-### T0668
-- what: message · STEP_INFO › pal-two · Title or explanation of a step in the step-by-step view.
-- now: Palisade: only two pieces
-- new: Exactly two pieces
 
 ### T0669
 - what: message · STEP_INFO › pal-two · Title or explanation of a step in the step-by-step view.
-- now: Only two pieces can exist, so every wall has the same two pieces on its sides. Counting the walls around the tiles with that in mind leaves one choice for this edge.
+- now: There are exactly two pieces, this allows the palisade to have way more impact since now the other side of walls must be the other piece. With that in mind we only have one choice for this edge.
 - new: There are exactly two pieces, this allows the palisade to have way more impact since now the other side of walls must be the other piece. With that in mind we only have one choice for this edge [make a new one for wally]
 
 ### T0670
 - what: message · STEP_INFO › wally-wall · Title or explanation of a step in the step-by-step view.
-- now: Wally: no T shape
+- now: No T
 - new: No T
 
 ### T0671
 - what: message · STEP_INFO › wally-wall · Title or explanation of a step in the step-by-step view.
-- now: With Wally no piece contains a T. This tile already has 2 neighbours in its piece (or keeps 2 walls), and a third neighbour would make a T, so this side is a wall.
+- now: Wally is exactly like forbidding T shapes, making this link would create one so it's a wall.
 - new: Wally is exactly like forbidding T shapes, making this link would create one so it's a wall.
 
 ### T0672
 - what: message · STEP_INFO › wally-link · Title or explanation of a step in the step-by-step view.
-- now: With Wally no piece contains a T. The solver tried every way this tile keeps at most 2 neighbours in its piece. In all of them this side is open, so the two tiles are in one piece.
+- now: Wally is exactly like forbidding T shapes, making this wall would force it to create one down the line, so it's a link.
 - new: Wally is exactly like forbidding T shapes, making this wall would force it to create one down the line, so it's a link.
 
 ### T0673
 - what: message · STEP_INFO › wally-ends · Title or explanation of a step in the step-by-step view.
-- now: Wally: two ends per piece
+- now: Two dead ends per piece
 - new: Two dead ends per piece
 
 ### T0674
 - what: message · STEP_INFO › wally-ends · Title or explanation of a step in the step-by-step view.
-- now: With Wally every piece is a path with two ends (an end is a tile with 3 walls), a ring, or a single tile. So a piece has at most two ends, a piece whose two ends are known runs straight through all its other tiles, and when every rose (or Solitude symbol) is a dead end, the pieces start and end at them.
+- now: When wally is active, every piece has at MOST 2 dead ends. If we know two dead ends are part of the same piece or the total amount of dead ends is exactly twice the amount of pieces, we know they must run straight everywhere else.
 - new: When wally is active, every piece has at MOST 2 dead ends. if we know two dead ends are part of the same piece or the total amount of dead end is exactly twice the amount of piece, we know they must run straight everywhere else.
-
-### T0675
-- what: message · STEP_INFO › wally-ends · Title or explanation of a step in the step-by-step view.
-- now: With Wally every piece is a path with two ends. The piece on one side already has both its ends, so joining the other side would give it a third end (or the piece is already whole). So this is a wall.
-- new: [remove/replace with explanation above]
-
-### T0676
-- what: message · STEP_INFO › wally-ends · Title or explanation of a step in the step-by-step view.
-- now: With Wally every piece is a path with two ends. All the ends are known already, so this tile is a middle tile: it has two ways on and takes both.
-- new: [remove/replace with explanation above]
 
 ### T0680
 - what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
@@ -631,89 +501,74 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line goes on through this edge, so the two tiles are in one piece.
 - new: [remove this version, add the one without Wally to the rewrite]
 
-### T0681
+### T1241
 - what: message · STEP_INFO › wally-two · Title or explanation of a step in the step-by-step view.
-- now: Wally: only two pieces
-- new: Exactly two pieces [need a description of : We know there is exactly two pieces, this means any wall has the other shape on the other side. This severely reduces possibilities and forces this edge state]
+- now: We know there is exactly two pieces, this means any wall has the other shape on the other side. This severely reduces possibilities and forces this edge state.
+- new: 
 
 ### T0682
 - what: message · STEP_INFO › pal-size · Title or explanation of a step in the step-by-step view.
-- now: Palisade: how big the piece is
+- now: Palisade size minimum
 - new: Palisade size minimum
 
 ### T0910
 - what: message · STEP_INFO › pal-size · Title or explanation of a step in the step-by-step view.
-- now: The open sides of this tile put it in a piece of at least a certain size. Joined, these two groups would break a size limit, so there is a wall between them.
+- now: Palisades are forced to have a certain amount of link, so a minimum size. Grouping those shapes together would break a size limit so they are walled off.
 - new: Palisade are forced to have a certain amount of link, so a minimum size. grouping those shape together would break a size limit so they are walled off.
 
 ### T0683
 - what: message · STEP_INFO › bri-three · Title or explanation of a step in the step-by-step view.
-- now: Bricky: three walls, the fourth is open
+- now: Can't have 4 walls
 - new: Can't have 4 walls
 
 ### T0684
 - what: message · STEP_INFO › bri-three · Title or explanation of a step in the step-by-step view.
-- now: With Bricky, four walls never meet at a corner. Three of the four segments at this corner are walls, so the fourth is open: the two tiles are in one piece.
+- now: We have bricky, and putting a wall here would make the 4th wall, so it's a link.
 - new: We have bricky, and putting a wall here would make the 4th wall, so it's a link.
 
 ### T0685
 - what: message · STEP_INFO › bri-pinch · Title or explanation of a step in the step-by-step view.
-- now: Bricky: tiles that touch at a corner
+- now: Corner only is not allowed
 - new: Corner only is not allowed
 
 ### T0686
 - what: message · STEP_INFO › bri-pinch · Title or explanation of a step in the step-by-step view.
-- now: Two tiles that meet only at a corner are in one piece, so one of the other two tiles at that corner joins them.
+- now: When a shape is known to share two tiles that are diagonally touching, we know it must also have one of the other 2 of that corner (otherwise bricky).
 - new: When a shape is known to share two tiles that are diagonally touching, we know it must also have one of the other 2 of that corner (otherwise bricky)
 
 ### T0687
 - what: message · STEP_INFO › bri-vertex · Title or explanation of a step in the step-by-step view.
-- now: Bricky: no four walls at a corner
+- now: Corner case
 - new: Corner case
 
 ### T0688
 - what: message · STEP_INFO › bri-vertex · Title or explanation of a step in the step-by-step view.
-- now: With Bricky, four walls never meet at a corner. The solver tried every way to split the four tiles around this corner into pieces, and in all of them this edge is the same.
+- now: When an inward corner is decided, we know the tile diagonal of that must link one way or the other near that corner. And in this case this edge is needed.
 - new: When an inward corner is decided, we know the tile diagonal of that must link one way or the other near that corner. and in this case this edge is needed.
 
 ### T0689
 - what: message · STEP_INFO › loo-outline · Title or explanation of a step in the step-by-step view.
-- now: Loopy: the outline is linked
+- now: Outline is linked
 - new: Outline is linked
 
 ### T0690
 - what: message · STEP_INFO › loo-outline · Title or explanation of a step in the step-by-step view.
-- now: Every tile on the outline has a wall to the outside, so two outline tiles side by side are one piece.
+- now: Loopy always forces the outline to be fully connected.
 - new: Loopy always forces the outline to be fully connected
 
 ### T0691
 - what: message · STEP_INFO › loo-three · Title or explanation of a step in the step-by-step view.
-- now: Loopy: three walls, the fourth is a wall
+- now: Can't have 3 walls
 - new: Can't have 3 walls
 
 ### T0692
 - what: message · STEP_INFO › loo-three · Title or explanation of a step in the step-by-step view.
-- now: With Loopy an even number of walls meets at every corner. Three of the four segments at this corner are walls, so the fourth is a wall too.
+- now: If a link or a wall would make the corner have exactly 3 walls, then we must do the opposite.
 - new: If a link or a wall would make the corner have exactly 3 walls, then we must do the opposite.
-
-### T0693
-- what: message · STEP_INFO › loo-corner · Title or explanation of a step in the step-by-step view.
-- now: Loopy: poking-in corner
-- new: [merge with Can't have 3 walls]
-
-### T0694
-- what: message · STEP_INFO › loo-corner · Title or explanation of a step in the step-by-step view.
-- now: At a corner where an empty tile pokes in, two walls are already there, so the other two segments are both walls or both open. One of them is known, so the other is the same.
-- new: [merge with Can't have 3 walls]
-
-### T0695
-- what: message · STEP_INFO › loo-color · Title or explanation of a step in the step-by-step view.
-- now: Loopy: two colours
-- new: 2-colorable
 
 ### T0911
 - what: message · STEP_INFO › loo-color · Title or explanation of a step in the step-by-step view.
-- now: With Loopy the tiles get two colours: a wall changes the colour and an open edge keeps it. The chain of decided edges between these two tiles shows whether they have the same colour.
+- now: Loopy puzzle are always 2 colorable, we can use this to always wall off different colors, and merge similar ones.
 - new: Loopy puzzle are always 2 colorable, we can use this to always wall of different colors, and merge similar ones.
 
 ### T1238
@@ -733,12 +588,12 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0697
 - what: message · STEP_INFO › tower-wall · Title or explanation of a step in the step-by-step view.
-- now: The number on the watchtower at this corner is how many walls meet there (a 4 needs four walls, a 2 exactly two). This edge has to be one of them, so it is a wall.
+- now: This edge is next to a watchtower, and we know from the watchtower digit that it must be a wall.
 - new: This edge is next to a watchtower, and we know from the watchtower digit that it must be a wall
 
 ### T0698
 - what: message · STEP_INFO › tower-link · Title or explanation of a step in the step-by-step view.
-- now: The number on the watchtower at this corner is how many walls meet there (a 1 joins all the tiles around its corner). This edge has to be open, so the two tiles are in one piece.
+- now: This edge is next to a watchtower, and we know from the watchtower digit that it must be a link.
 - new: This edge is next to a watchtower, and we know from the watchtower digit that it must be a link
 
 ### T0699
@@ -753,47 +608,47 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T1240
 - what: message · STEP_INFO › compass · Title or explanation of a step in the step-by-step view.
-- now: Joined, these two groups would leave the compass no way to have its numbers (too many tiles on one side, or a piece bigger than the compass allows), so there is a wall between them.
+- now: If those two tiles were to join, they would make it impossible for the compass to satisfy a number, so they are walled.
 - new: if those two tiles were to join, they would make it impossible for the compass to satisfy a number, so they are walled
 
 ### T0701
 - what: message · STEP_INFO › compass · Title or explanation of a step in the step-by-step view.
-- now: The compass piece needs this edge to reach enough tiles on one of its sides, so the two tiles are in one piece.
+- now: If those two tiles were walled off, they would make it impossible for the compass to satisfy a number, so they are linked together.
 - new: if those two tiles were walled of, they would make it impossible for the compass to satisfy a number, so they are linked together
 
 ### T0702
 - what: message · STEP_INFO › cmp-block · Title or explanation of a step in the step-by-step view.
-- now: Compass: out of reach
+- now: Can't reach
 - new: Can't reach
 
 ### T0900
 - what: message · STEP_INFO › cmp-block · Title or explanation of a step in the step-by-step view.
-- now: The tile across this edge is out of the compass piece's reach, so there is a wall between them.
+- now: This tile will never be reached by a certain compass since it doesn't have enough reach, that means it must be walled off.
 - new: This tile will never be reached by a certain compass since it doesn't have enough reach, that means it must be walled off
 
 ### T0703
 - what: message · STEP_INFO › cmp-budget · Title or explanation of a step in the step-by-step view.
-- now: Compass: the way to a rose
+- now: Which is grabable
 - new: Which is grabable
 
 ### T1025
 - what: message · STEP_INFO › cmp-budget · Title or explanation of a step in the step-by-step view.
-- now: A compass number is exact, so the piece has only that many tiles on that side. Every way from the compass to a rose it still needs goes through tiles on that side, and each one uses up the count. Only the ways through this edge stay within the numbers.
+- now: This compass needs a rose it's missing, and the path to grab that rose has to go through there or else the number on the compass would need to be broken.
 - new: This compass needs a rose it's missing, and the path to grab that rose has to go through there or else the number on the compass would need to be broken.
 
 ### T0704
 - what: message · STEP_INFO › diff-clash · Title or explanation of a step in the step-by-step view.
-- now: Difference: two numbers, two pieces
+- now: x+1 is not x
 - new: x+1 is not x
 
 ### T0705
 - what: message · STEP_INFO › diff-clash · Title or explanation of a step in the step-by-step view.
-- now: One piece touches two Difference walls with different numbers (a Gemini wall counts as 0). The pieces across them differ from it by different amounts, so they are two different pieces.
+- now: A piece here touches two difference walls with different numbers. No matter the size, the two tiles on the other side of those wall must be different. You can never have the difference between a and b be two different number at the same time.
 - new: A piece here touches two difference wall with different numbers. no matter the size, the two tile on the other side of those wall must be different. you can never have the difference between a and b be two different number at the same time.
 
 ### T0706
 - what: message · STEP_INFO › diff-small · Title or explanation of a step in the step-by-step view.
-- now: Difference: the few small pieces
+- now: Not much allowed
 - new: Not much allowed
 
 ### T0707
@@ -803,12 +658,12 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0708
 - what: message · STEP_INFO › rose-cover · Title or explanation of a step in the step-by-step view.
-- now: Roses: who goes with whom
+- now: Grouping the roses
 - new: Grouping the roses
 
 ### T0709
 - what: message · STEP_INFO › rose-cover · Title or explanation of a step in the step-by-step view.
-- now: Every piece holds one rose of each type. The solver listed every way to split the groups of roses into such pieces. In all of them these two groups are in different pieces.
+- now: There are multiple type of roses here, and we tried every grouping. In all of those the two roses here are different pieces.
 - new: There are multiple type of roses here, and we tried every grouping. In all of those the two rose here are different pieces.
 
 ### T0710
@@ -818,8 +673,13 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0711
 - what: message · STEP_INFO › label · Title or explanation of a step in the step-by-step view.
-- now: Every piece holds exactly one symbol (Solitude), one rose of each type, or one of the area numbers that fill the board, so every tile belongs to the piece of one of them. For each tile the solver keeps the ones it can still belong to, taking away those cut off by walls, Inequality and Difference walls, or distance. These two tiles have no symbol left in common (a wall) or the same single one (open).
+- now: Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. No matter the arrangement, these two tiles can never hold the same symbol, so they are separate.
 - new: Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. No matter the arrangement, these two tiles can never hold the same symbol, so they are separate [make a different one for the link case : Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. These two tiles are known to be part of the same symbol, so they must be linked]
+
+### T1242
+- what: message · STEP_INFO › label · Title or explanation of a step in the step-by-step view.
+- now: Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. These two tiles are known to be part of the same symbol, so they must be linked.
+- new: 
 
 ### T0712
 - what: message · STEP_INFO › box-hall · Title or explanation of a step in the step-by-step view.
@@ -970,11 +830,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: The rules fix how many pieces this area closed in by walls holds, and it has exactly that many groups. So every group is a piece of its own, with walls between them.
 - new: 
-
-### T1172
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Different sizes
-- new: =
 
 ### T1173
 - what: message · Built by the page while it runs, so it only shows in some situations.

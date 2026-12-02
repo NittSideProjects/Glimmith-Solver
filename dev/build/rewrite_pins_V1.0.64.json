@@ -1,0 +1,684 @@
+{
+ "_": "V1.0.64: the IDs the applied rewrites keep (dev/tools/rewrites/clean.js argv[6]); the notes carried out retire their IDs",
+ "pins": [
+  [
+   "T0025",
+   "Choose your fast import folder"
+  ],
+  [
+   "T1206",
+   "If Steam is installed somewhere else, simply open the setup file in a text editor and change the line with the Steam folder."
+  ],
+  [
+   "T0833",
+   "This fast import option exists to get all of the puzzles you made/downloaded in your game with a small setup."
+  ],
+  [
+   "T1227",
+   "Add your own walls and links to the puzzle. The solver will ALWAYS consider them true."
+  ],
+  [
+   "T1230",
+   "Solve marks: On a wall spot, either click or press L to put a wall/link. This new information WILL BE CONSIDERED TRUE by the solver and its check uniqueness. Use it to either prove obvious wrong path faster, or guide the solver with something you think is true."
+  ],
+  [
+   "T1234",
+   "This is already a wall/link in the puzzle"
+  ],
+  [
+   "T1235",
+   "No solve mark exists in tiles, only on wall spots"
+  ],
+  [
+   "T0071",
+   "Add shape to Omits: no piece can contain it"
+  ],
+  [
+   "T1232",
+   "The solver considered your solve mark as true, if you were correct then this holds properly."
+  ],
+  [
+   "T1233",
+   "The solver considered your {1} solve marks as true, if you were correct then this holds properly."
+  ],
+  [
+   "T0560",
+   "Already known"
+  ],
+  [
+   "T0561",
+   "These two shapes are known to be different pieces, so every edge between the both of them must be a wall."
+  ],
+  [
+   "T0562",
+   "These two shapes are known to be the same, so this edge between them must link them together."
+  ],
+  [
+   "T0563",
+   "Too big!"
+  ],
+  [
+   "T0564",
+   "If those two shapes were to be joined they would break the size rule, so they need to be walled off."
+  ],
+  [
+   "T0565",
+   "Too small!"
+  ],
+  [
+   "T0566",
+   "This shape is too small currently, since it has only one way out it expands through there."
+  ],
+  [
+   "T0570",
+   "This piece isn't big enough for now and no matter what it will need to go this way to have enough space, the other paths are dead ends too soon to have the size requirement."
+  ],
+  [
+   "T0573",
+   "Missing a rose"
+  ],
+  [
+   "T0574",
+   "This shape doesn't have a rose type it needs, this is the only path it can take to get it, so it can't be walled off and is a link."
+  ],
+  [
+   "T0576",
+   "Can't have two roses"
+  ],
+  [
+   "T0577",
+   "Those two shapes both hold the same rose type, so they must be walled off."
+  ],
+  [
+   "T0578",
+   "Choke point"
+  ],
+  [
+   "T1024",
+   "There are as many roses that need to go outward as tiles that allow them to. So each of them must belong to one rose and extend to allow the passage."
+  ],
+  [
+   "T0579",
+   "Finished piece"
+  ],
+  [
+   "T0580",
+   "There is one of each rose needed in this area closed in by walls, it must be a single piece."
+  ],
+  [
+   "T0581",
+   "Tried every placement"
+  ],
+  [
+   "T0582",
+   "The solver just blindly checked every way to place this polyomino. Every single one that worked had this wall in common so it must be in a solution."
+  ],
+  [
+   "T0583",
+   "The solver just blindly checked every way to place this polyomino. Every single one that worked had those two tiles linked, so they must be in the solution."
+  ],
+  [
+   "T0584",
+   "If those two groups are joined they would be too big for the polyomino, they must be different and walled off."
+  ],
+  [
+   "T0585",
+   "If those two groups are joined they would form a shape that would never work for the polyomino, so they are walled off."
+  ],
+  [
+   "T0590",
+   "Not in bank"
+  ],
+  [
+   "T0591",
+   "If those two shapes are together they make a shape that fits in none of the bank shapes, so they are different."
+  ],
+  [
+   "T0592",
+   "Tried every placement"
+  ],
+  [
+   "T0593",
+   "The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be a wall."
+  ],
+  [
+   "T0594",
+   "The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be together."
+  ],
+  [
+   "T0595",
+   "Closed in"
+  ],
+  [
+   "T0596",
+   "This area is closed in by walls, it must be covered by pieces with sizes available in the shape bank. Luckily there is only one way to do that left."
+  ],
+  [
+   "T0597",
+   "Oops all bends!"
+  ],
+  [
+   "T0598",
+   "Every piece in the shape bank has a bend, this shape is no exception."
+  ],
+  [
+   "T0599",
+   "Oops all 2x2!"
+  ],
+  [
+   "T0600",
+   "Every piece in the shape bank has 2x2 block, this shape is no exception."
+  ],
+  [
+   "T0601",
+   "Choke point"
+  ],
+  [
+   "T0602",
+   "The board has a choke point here, if it wasn't a wall it would make the remaining area impossible with the size of the pieces."
+  ],
+  [
+   "T0603",
+   "The board has a choke point here, it can't be walled off or the remaining area would be impossible knowing the size of the pieces."
+  ],
+  [
+   "T0604",
+   "Sum just fits"
+  ],
+  [
+   "T0605",
+   "The area numbers in this region are exactly the size of the region. This means every tile must belong to an area number."
+  ],
+  [
+   "T0606",
+   "Closed in"
+  ],
+  [
+   "T0607",
+   "This space is closed in and there is only one way to fit the pieces inside."
+  ],
+  [
+   "T0608",
+   "Size from walls"
+  ],
+  [
+   "T0609",
+   "There is a wall that compares sizes, it allows us to know information on the size of the piece here."
+  ],
+  [
+   "T0614",
+   "Color count"
+  ],
+  [
+   "T0615",
+   "We know the total amount of piece, and it’s very low. We can use this by assigning colors to each tile, where one color = one piece. If two pieces are the same color they are the same piece, and vice versa."
+  ],
+  [
+   "T0616",
+   "Exactly two pieces"
+  ],
+  [
+   "T0618",
+   "Tried every placement"
+  ],
+  [
+   "T0619",
+   "We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution."
+  ],
+  [
+   "T0620",
+   "We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution."
+  ],
+  [
+   "T0623",
+   "Can't merge"
+  ],
+  [
+   "T0624",
+   "If those two groups are joined they would form a shape that would never work for the match, so they are walled off."
+  ],
+  [
+   "T0625",
+   "Trivial Match+Mismatch"
+  ],
+  [
+   "T0626",
+   "You thought you were clever by making a puzzle with match and mismatch weren't you..."
+  ],
+  [
+   "T0627",
+   "Tried every placement"
+  ],
+  [
+   "T0628",
+   "This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution."
+  ],
+  [
+   "T0629",
+   "This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution."
+  ],
+  [
+   "T0630",
+   "Never different"
+  ],
+  [
+   "T0631",
+   "Those two tiles can only be the exact same shape as each other. Since mismatch prevents duplicate they must be one piece."
+  ],
+  [
+   "T0634",
+   "Same size"
+  ],
+  [
+   "T0635",
+   "Those two groups have the same size and they are touching, since we have size separation they must be together."
+  ],
+  [
+   "T0636",
+   "Same shape"
+  ],
+  [
+   "T0637",
+   "Those two groups have the same shape and they are touching, since we have mingle shape they must be together."
+  ],
+  [
+   "T0638",
+   "Different sizes"
+  ],
+  [
+   "T0639",
+   "Those two groups will end with different sizes, they are different pieces, so we can wall them off."
+  ],
+  [
+   "T0640",
+   "Different shapes"
+  ],
+  [
+   "T0641",
+   "Those two groups will end with different shapes, they are different pieces, so we can wall them off."
+  ],
+  [
+   "T0642",
+   "Exactly two sizes"
+  ],
+  [
+   "T0643",
+   "Only two sizes are possible, and touching pieces have different sizes, so the sizes alternate across every wall like a chessboard."
+  ],
+  [
+   "T0644",
+   "Exactly two shapes"
+  ],
+  [
+   "T0645",
+   "Only two shapes are possible, and touching pieces have different shapes, so the shapes alternate across every wall like a chessboard."
+  ],
+  [
+   "T0646",
+   "Missing a symbol"
+  ],
+  [
+   "T0647",
+   "This shape doesn't have a symbol, this is the only path it can take to get one, so it can't be walled off and is a link."
+  ],
+  [
+   "T0649",
+   "Can't have two symbols"
+  ],
+  [
+   "T0650",
+   "Those two shapes both already contain a symbol, so they must be walled off."
+  ],
+  [
+   "T0651",
+   "Finished piece"
+  ],
+  [
+   "T0652",
+   "There is one symbol in this area closed in by walls, it must be a single piece."
+  ],
+  [
+   "T0653",
+   "Tried every placement"
+  ],
+  [
+   "T0654",
+   "The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution."
+  ],
+  [
+   "T0655",
+   "The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution."
+  ],
+  [
+   "T0656",
+   "Prime size"
+  ],
+  [
+   "T0909",
+   "Since every piece is a rectangle from boxy, an area of size a prime number must be a strip (1xn). We already know which way the strip goes so it must continue along that row."
+  ],
+  [
+   "T0657",
+   "Can't bend outwards"
+  ],
+  [
+   "T0658",
+   "A shape can't bend outward around a wall with boxy. It would break its rectangle shape."
+  ],
+  [
+   "T0659",
+   "Filling"
+  ],
+  [
+   "T0660",
+   "We know this piece is a rectangle, we can already fill places that it must have (filling the smallest rectangle that fit those pieces)."
+  ],
+  [
+   "T0661",
+   "Need to bend"
+  ],
+  [
+   "T0662",
+   "This shape is currently a rectangle, this is the only path it can take to get a bend, so it can't be walled off and is a link."
+  ],
+  [
+   "T0664",
+   "The solver tried to satisfy this palisade and it always needs this wall."
+  ],
+  [
+   "T0665",
+   "The solver tried to satisfy this palisade and it always needs this link."
+  ],
+  [
+   "T0668",
+   "Exactly two pieces"
+  ],
+  [
+   "T0670",
+   "No T"
+  ],
+  [
+   "T0671",
+   "Wally is exactly like forbidding T shapes, making this link would create one so it's a wall."
+  ],
+  [
+   "T0672",
+   "Wally is exactly like forbidding T shapes, making this wall would force it to create one down the line, so it's a link."
+  ],
+  [
+   "T0673",
+   "Two dead ends per piece"
+  ],
+  [
+   "T0674",
+   "When wally is active, every piece has at MOST 2 dead ends. If we know two dead ends are part of the same piece or the total amount of dead ends is exactly twice the amount of pieces, we know they must run straight everywhere else."
+  ],
+  [
+   "T0682",
+   "Palisade size minimum"
+  ],
+  [
+   "T0910",
+   "Palisades are forced to have a certain amount of link, so a minimum size. Grouping those shapes together would break a size limit so they are walled off."
+  ],
+  [
+   "T0683",
+   "Can't have 4 walls"
+  ],
+  [
+   "T0684",
+   "We have bricky, and putting a wall here would make the 4th wall, so it's a link."
+  ],
+  [
+   "T0685",
+   "Corner only is not allowed"
+  ],
+  [
+   "T0686",
+   "When a shape is known to share two tiles that are diagonally touching, we know it must also have one of the other 2 of that corner (otherwise bricky)."
+  ],
+  [
+   "T0687",
+   "Corner case"
+  ],
+  [
+   "T0688",
+   "When an inward corner is decided, we know the tile diagonal of that must link one way or the other near that corner. And in this case this edge is needed."
+  ],
+  [
+   "T0689",
+   "Outline is linked"
+  ],
+  [
+   "T0690",
+   "Loopy always forces the outline to be fully connected."
+  ],
+  [
+   "T0691",
+   "Can't have 3 walls"
+  ],
+  [
+   "T0692",
+   "If a link or a wall would make the corner have exactly 3 walls, then we must do the opposite."
+  ],
+  [
+   "T0695",
+   "2-colorable"
+  ],
+  [
+   "T0911",
+   "Loopy puzzle are always 2 colorable, we can use this to always wall off different colors, and merge similar ones."
+  ],
+  [
+   "T0697",
+   "This edge is next to a watchtower, and we know from the watchtower digit that it must be a wall."
+  ],
+  [
+   "T0698",
+   "This edge is next to a watchtower, and we know from the watchtower digit that it must be a link."
+  ],
+  [
+   "T1240",
+   "If those two tiles were to join, they would make it impossible for the compass to satisfy a number, so they are walled."
+  ],
+  [
+   "T0701",
+   "If those two tiles were walled off, they would make it impossible for the compass to satisfy a number, so they are linked together."
+  ],
+  [
+   "T0702",
+   "Can't reach"
+  ],
+  [
+   "T0900",
+   "This tile will never be reached by a certain compass since it doesn't have enough reach, that means it must be walled off."
+  ],
+  [
+   "T0703",
+   "Which is grabable"
+  ],
+  [
+   "T1025",
+   "This compass needs a rose it's missing, and the path to grab that rose has to go through there or else the number on the compass would need to be broken."
+  ],
+  [
+   "T0704",
+   "x+1 is not x"
+  ],
+  [
+   "T0705",
+   "A piece here touches two difference walls with different numbers. No matter the size, the two tiles on the other side of those wall must be different. You can never have the difference between a and b be two different number at the same time."
+  ],
+  [
+   "T0706",
+   "Not much allowed"
+  ],
+  [
+   "T0708",
+   "Grouping the roses"
+  ],
+  [
+   "T0709",
+   "There are multiple type of roses here, and we tried every grouping. In all of those the two roses here are different pieces."
+  ],
+  [
+   "T0157",
+   "A piece with an area number must grow until that number is satisfied, and be fully walled off when it is. Any tile it passes through lets the solver know of its size, so if there is a difference/inequality/etc. they know the size on one side."
+  ],
+  [
+   "T0164",
+   "<b>Reaching a rose.</b> If a shape has only one way out and it is missing a rose type, it must grow no matter what. This is also true if it has multiple ways out but only one of them leads to a rose it needs."
+  ],
+  [
+   "T0184",
+   "<b>Inside a known shape.</b> Reduced shape possibility (from a polyomino, a shape bank or even boxy) in combination with palisade can really decrease possible placements, or force more growing. For example a 0 palisade must be at least a 3x3 with boxy."
+  ],
+  [
+   "T0197",
+   "<b>The board must divide.</b> If we know the precision is 5, then no pocket of area can be of size 8, they must be divisible by 5. Any wall that would force the remaining area to fail has to be a link."
+  ],
+  [
+   "T0266",
+   "<b>The outline is linked.</b> You must always link the outline of a loopy puzzle, putting walls would instantly break loopy."
+  ],
+  [
+   "T0267",
+   "<b>Three walls.</b> When a corner has three walls already known, the solver adds the 4th wall. Pretty self explanatory."
+  ],
+  [
+   "T0310",
+   "No piece may contain a banned shape, this includes the banned shape itself."
+  ],
+  [
+   "T0311",
+   "<b>Never create the shape.</b> If a link would create a banned shape then it is a wall. This is also true for two shapes which merging would create a banned shape."
+  ],
+  [
+   "T0312",
+   "<b>Biggest allowed piece.</b> Since banning a piece also bans every bigger piece that contains it. If every shape of some size holds a banned shape, no piece can be that big. Banning the 1x3 and the W pentomino bans every piece of size 5, so every shape is size 4 or less."
+  ],
+  [
+   "T0315",
+   "Every tile needs at least 2 neighbours that are not in its piece and the board edge and holes count as such neighbours."
+  ],
+  [
+   "T0319",
+   "<b>Two ends per piece.</b> Every piece is either a ring, or has two dead ends. If we know the amount of total pieces and the amount of dead ends is exactly twice that then no other place in the puzzle can be a dead end, and any wall that would make one is a link."
+  ],
+  [
+   "T0322",
+   "Every piece has a different size. A stricter kind of mismatch."
+  ],
+  [
+   "T0323",
+   "<b>Fewer pieces.</b> Different sizes add up VERY fast, if a puzzle is of size 20 we know it will at most have 5 pieces as 1+2+3+4+5+6=21. Anything mismatch does is done here but amplified, once a piece is done the size is removed from the pool."
+  ],
+  [
+   "T0327",
+   "A link just joins two tiles, it's a very basic mechanic that can be used in a lot of ways."
+  ],
+  [
+   "T0328",
+   "<b>Simply known.</b> Linked tiles are one group before the solver starts, and that's basically it for that mechanic."
+  ],
+  [
+   "T0669",
+   "There are exactly two pieces, this allows the palisade to have way more impact since now the other side of walls must be the other piece. With that in mind we only have one choice for this edge."
+  ],
+  [
+   "T0711",
+   "Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. No matter the arrangement, these two tiles can never hold the same symbol, so they are separate."
+  ],
+  [
+   "T1165",
+   "<b>Two colors.</b> Since no corner has exactly three walls (a T), every corner has 0, 2 or 4 walls. This also makes the final puzzle 2 colorable, with the outside being one of them. If a wall or link would force the usage of a 3rd color then it can't be used."
+  ]
+ ],
+ "retire": [
+  "T1197",
+  "T1202",
+  "T1199",
+  "T1200",
+  "T0834",
+  "T0532",
+  "T1180",
+  "T1179",
+  "T0567",
+  "T0568",
+  "T0571",
+  "T0572",
+  "T0575",
+  "T0898",
+  "T0610",
+  "T0611",
+  "T0621",
+  "T0622",
+  "T0632",
+  "T0633",
+  "T0648",
+  "T0899",
+  "T0693",
+  "T0694",
+  "T0675",
+  "T0676",
+  "T0268",
+  "T0317",
+  "T0318",
+  "T0324",
+  "T0681",
+  "T0269",
+  "T0270",
+  "T0271",
+  "T0272",
+  "T0273",
+  "T0274",
+  "T0275",
+  "T0276",
+  "T0277",
+  "T0278",
+  "T0279",
+  "T0280",
+  "T0281",
+  "T0282",
+  "T0283",
+  "T0284",
+  "T0285",
+  "T0286",
+  "T0287",
+  "T0288",
+  "T0289",
+  "T0290",
+  "T0291",
+  "T0292",
+  "T0293",
+  "T0294",
+  "T0295",
+  "T0296",
+  "T0297",
+  "T0298",
+  "T0299",
+  "T0300",
+  "T0301",
+  "T0302",
+  "T0303",
+  "T0304",
+  "T0305",
+  "T0306",
+  "T1181",
+  "T1182",
+  "T1183",
+  "T1184",
+  "T1185",
+  "T1186",
+  "T1187",
+  "T1188",
+  "T1189",
+  "T1190",
+  "T1191",
+  "T1192",
+  "T1193",
+  "T1194",
+  "T1195",
+  "T1196"
+ ]
+}

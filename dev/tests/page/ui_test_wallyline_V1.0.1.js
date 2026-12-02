@@ -23,7 +23,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   sel.value = opt.value; sel.dispatchEvent(new window.Event('change')); await sleep(100);
   check('Wally on', JSON.parse($('debugJson').textContent).sizeRules.wally === true);
   // the rule info: Wally entry has the gemini-line point
-  check('rule info: Wally explains Gemini lines', /Gemini lines\./.test(($('impInfo_wally') || {}).textContent || ''));
+  check('rule info: the Gemini lines point is gone from Wally (V1.0.64: the author, it is Gemini logic)', !/Gemini lines\./.test(($('impInfo_wally') || {}).textContent || ''));
   $('solveBtn').click();
   const decided = () => { const t = $('solverStatus').textContent, a = /(\d+) of (\d+) edges decided/.exec(t), b = /\((\d+) edges left open\)/.exec(t);
     return a ? +a[1] : b ? 206 - +b[1] : 0; };                                  // 206 open edges at the start

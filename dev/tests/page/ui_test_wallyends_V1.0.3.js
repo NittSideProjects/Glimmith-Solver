@@ -30,8 +30,8 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   $('stepsBtn').click();
   for(let i = 0; i < 300; i++){ await sleep(100); if(!$('stepsViewer').hidden) break; }
   const n = +((/(\d+) step/.exec($('stepsCounter').textContent) || [0, 0])[1]); let seen = 0;
-  for(let i = 1; i < n; i++){ $('stepsNext').click(); await sleep(2); if(/Wally: two ends per piece/.test($('stepsCapTitle').textContent)) seen++; }
-  check('step viewer shows "Wally: two ends per piece"', seen > 0, seen);
+  for(let i = 1; i < n; i++){ $('stepsNext').click(); await sleep(2); if(/Two dead ends per piece/.test($('stepsCapTitle').textContent)) seen++; }   // V1.0.64: the author's title
+  check('step viewer shows "Two dead ends per piece"', seen > 0, seen);
   if(process.env.SHOW) console.log('steps', n, 'two-ends steps', seen);
   check('no script errors', errors.length === 0, errors);
   console.log(`wallyends V1.0.3 UI: ${pass} passed, ${fail} failed `);

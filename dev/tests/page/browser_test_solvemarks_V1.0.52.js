@@ -58,7 +58,7 @@ const wallSpot = spots.find(s => s[3]), linkSpot = spots.find(s => !s[3]), other
     check(await p.evaluate(() => document.querySelectorAll('#puzzleLayer rect[fill="var(--empty)"]').length) === tiles0 && await puzzleWalls() === 0, 'in solve mode a tile click changes nothing');
 
     const withMarks = await solve();
-    check(/^Unique/.test(withMarks) && /Your 2 solve marks were taken as given/.test(withMarks), 'right marks: unique, the note says 2 marks', withMarks);
+    check(/^Unique/.test(withMarks) && /considered your 2 solve marks as true/.test(withMarks), 'right marks: unique, the note says 2 marks', withMarks);
     await p.click('#stepsBtn'); await p.waitForTimeout(700);
     check(await p.evaluate(() => document.querySelectorAll('#stepsGrid .solve-mark').length) === 2, 'the step-by-step draws the marks');
 
@@ -77,7 +77,7 @@ const wallSpot = spots.find(s => s[3]), linkSpot = spots.find(s => !s[3]), other
     check(await marks() === 0, 'Clear solve marks removes them');
     await key(wallSpot, 'l');                                    // a link where the solution has a wall
     const wrong = await solve();
-    check(!/^Unique/.test(wrong) && /Your solve mark was taken as given/.test(wrong), 'a wrong mark: not the unique answer, the note says 1 mark', wrong);
+    check(!/^Unique/.test(wrong) && /considered your solve mark as true/.test(wrong), 'a wrong mark: not the unique answer, the note says 1 mark', wrong);
     await p.click('#clearSolveMarksBtn');
 
     await p.click('#solveModeBtn'); await click(wallSpot);

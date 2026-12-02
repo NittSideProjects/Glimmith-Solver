@@ -10,7 +10,8 @@ in the deduction list").
    propagation (a budget) keeps its joins this way. Not inside probes or the search (their order shows nowhere): opts.farLast
    = false turns it off.
 2. The pair probes ("these two far tiles are one piece / two pieces", pairProbeStage, cluePairStage) run after the edge by edge
-   scan instead of before it. When they decide something and the scan had finished on its own (not stopped by its time cap or by
+   scan instead of before it, and the first clue search slice with them (the clue pairs feed it: without them a puzzle of several
+   rose types solved in 44 s by v145 was not solved in 300 s). When they decide something and the scan had finished on its own (not stopped by its time cap or by
    the user), the scan runs once more on what is still open.
 Usage: python3 patch_core146.py <in.js> <out.js> [indent]"""
 import sys
@@ -77,6 +78,9 @@ def patch(src, ind):
 """), ad("""    if(!farLate && tpLate && !ended && opts.pairProbe !== false && spots.some(e => e.state === 0)){ const r = yield* pairProbeStage(); if(r === 'impossible') ended = 'impossible'; }   // v87b
     if(!farLate && tpLate && !ended && clueOn && spots.some(e => e.state === 0)){ const r = yield* cluePairStage(); if(r === 'impossible') ended = 'impossible'; }   // v92a
 """), 'pair late')
+    src = rep(src, ad("""    if(tpLate && !ended && clueOn && opts.clueBranch !== false && spots.some(e => e.state === 0)){                                     // v92e: first clue search slice
+"""), ad("""    if(!farLate && tpLate && !ended && clueOn && opts.clueBranch !== false && spots.some(e => e.state === 0)){                         // v92e: first clue search slice (v146: after the pair probes)
+"""), 'clue slice early')
     src = rep(src, ad("""  scanLoop:
   if(!ended && !finalOnly && !opts.noScan && (opts.scan || exactMode === 'old' || (usePortfolio && slicePlan.scan)) && spots.length > 0){
 """), ad("""  let scanStopped = false;                                  // v146: the scan was stopped (time cap, the user) rather than finished
@@ -98,8 +102,13 @@ def patch(src, ind):
   yield* scanStage();
   if(farLate && !ended && !finalOnly && opts.pairProbe !== false && spots.some(e => e.state === 0)){      // v146: the pair probes, after the scan
     const open0 = openCount();
+    scanCapAt = Infinity; scanTimeoutRun = 0;              // the scan's own limits do not stop the probes (they ran before it until v145)
     const r = yield* pairProbeStage(); if(r === 'impossible') ended = 'impossible';
     if(!ended && clueOn && spots.some(e => e.state === 0)){ const r2 = yield* cluePairStage(); if(r2 === 'impossible') ended = 'impossible'; }
+    if(tpLate && preDone && !ended && clueOn && opts.clueBranch !== false && spots.some(e => e.state === 0)){      // the first clue search slice, which the clue pairs feed
+      const first = opts.clueFirstMs != null ? +opts.clueFirstMs : (roseTypeList.length >= 2 ? 40000 : 20000);
+      if(first > 0){ const r = yield* runSlice('clue', first); if(r !== 'timeout') return; }
+    }
     if(!ended && scanOn && !scanStopped && openCount() < open0 && openCount() > 0) yield* scanStage();     // what they decided can open new edges
   }
   stats.scanMs = nowMs() - scanStart;

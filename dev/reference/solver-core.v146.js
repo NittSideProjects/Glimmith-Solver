@@ -10668,7 +10668,7 @@ function* deduceSolve(w, h, ctx, specialEdges, opts){
     if(tpLate && !opts.twoPieceEarly){ const r = yield* twoPieceStage(); if(r === 'impossible') ended = 'impossible'; }        // v78
     if(!farLate && tpLate && !ended && opts.pairProbe !== false && spots.some(e => e.state === 0)){ const r = yield* pairProbeStage(); if(r === 'impossible') ended = 'impossible'; }   // v87b
     if(!farLate && tpLate && !ended && clueOn && spots.some(e => e.state === 0)){ const r = yield* cluePairStage(); if(r === 'impossible') ended = 'impossible'; }   // v92a
-    if(tpLate && !ended && clueOn && opts.clueBranch !== false && spots.some(e => e.state === 0)){                                     // v92e: first clue search slice
+    if(!farLate && tpLate && !ended && clueOn && opts.clueBranch !== false && spots.some(e => e.state === 0)){                         // v92e: first clue search slice (v146: after the pair probes)
       const first = opts.clueFirstMs != null ? +opts.clueFirstMs : (roseTypeList.length >= 2 ? 40000 : 20000);     // roses of several types: the grouping IS the puzzle (v125: one type 10 s -> 20 s)
       if(first > 0){ const r = yield* runSlice('clue', first); if(r !== 'timeout') return; }
     }
@@ -10718,8 +10718,13 @@ function* deduceSolve(w, h, ctx, specialEdges, opts){
   yield* scanStage();
   if(farLate && !ended && !finalOnly && opts.pairProbe !== false && spots.some(e => e.state === 0)){      // v146: the pair probes, after the scan
     const open0 = openCount();
+    scanCapAt = Infinity; scanTimeoutRun = 0;              // the scan's own limits do not stop the probes (they ran before it until v145)
     const r = yield* pairProbeStage(); if(r === 'impossible') ended = 'impossible';
     if(!ended && clueOn && spots.some(e => e.state === 0)){ const r2 = yield* cluePairStage(); if(r2 === 'impossible') ended = 'impossible'; }
+    if(tpLate && preDone && !ended && clueOn && opts.clueBranch !== false && spots.some(e => e.state === 0)){      // the first clue search slice, which the clue pairs feed
+      const first = opts.clueFirstMs != null ? +opts.clueFirstMs : (roseTypeList.length >= 2 ? 40000 : 20000);
+      if(first > 0){ const r = yield* runSlice('clue', first); if(r !== 'timeout') return; }
+    }
     if(!ended && scanOn && !scanStopped && openCount() < open0 && openCount() > 0) yield* scanStage();     // what they decided can open new edges
   }
   stats.scanMs = nowMs() - scanStart;

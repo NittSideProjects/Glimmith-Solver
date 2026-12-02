@@ -17,8 +17,10 @@ is sent anywhere.
 - **Far joins come last** (core v146, the author: "edge by edge is always faster / easier to see"). A join of two groups that do
   not touch ("Far link": labels, two area numbers, the only path, shapes across Gemini walls, ...) waits until no other rule has
   anything left, and the pair probes run after the edge by edge scan (then the scan once more if they decided something). The
-  deductions are the same, only their order changes: on the 1,225 campaign puzzles 0 wrong edges, the same time, and the first far
-  join comes later. Every fuzzer: 0 problems.
+  deductions are the same, only their order changes: on the 1,225 campaign puzzles 0 wrong edges, the same time for the deductions,
+  and the first far join comes later. The first clue search moves with the pair probes (they feed it). With the page's settings on
+  the hardest campaign puzzles: difficulty 6 (87) 166 s -> 168 s, difficulty 7 (41) 149 s -> 165 s (one puzzle 31 s -> 49 s: its clue
+  search now waits for the edge by edge scan), no verdict changed, 0 wrong edges. Every fuzzer: 0 problems.
 - **Rule examples and "Show cases" are back** (out since V1.0.63): "Show example" / "Show all examples" (95 rules, 129 tiny boards,
   rebuilt for core v146; new lines for the rules added since) and "Show cases" on steps proved by trying the other way. Their texts
   are back on the rewrite list (137, in their own section "Rule examples and Show cases"); the example titles of far joins are the

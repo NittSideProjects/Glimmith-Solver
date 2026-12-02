@@ -13,7 +13,21 @@ Notes so far:
 
 **Reminder:** bring this up when the author asks what to add next, and before any V1.1: it is not done yet.
 
-## Rule examples to review (the "Show example" / "Show all examples" pop-ups)
+## For V1.1.1: bring back the rule examples and "Show cases"
+
+The author's call (2 Dec 2026): both stay out of V1.1 and come back in V1.1.1. They were made and worked up to V1.0.62, then taken
+out of the page in V1.0.63 (`dev/build/patch_ui_V1.0.63.py` lists everything removed):
+- **Rule examples**: "Show example" in the step view and "Show all examples" in the rules footer, one pop-up of tiny boards per rule
+  (`RULE_EXAMPLES`, 89 rules in V1.0.62). The tools that build them are still in `dev/tools/examples/` (`curated.json` keeps the
+  author's choices) and the review state is below.
+- **Show cases**: on a step proved by trying the other way, what the solver tried, what the rules then decided and where it fails
+  (V1.0.19, the walk through the frames V1.0.41). The solver core still has what it needs (`opts.explain`, `preAssume` / `preJoin` /
+  `preApart`, `markAt`, cores v102 / v103); only the page side went.
+To bring them back: take the code from `git show <V1.0.62 commit>:glimmith_solver_V1.0.62.html` (the parts patch_ui_V1.0.63.py cut),
+rebuild `RULE_EXAMPLES` with `dev/tools/examples/` for the solver of that day, put their texts back on the rewrite list, and run the
+parked tests in `dev/tests/page/parked_V1.1.1/` (cases, casewalk, examples).
+
+## Rule examples to review (the "Show example" / "Show all examples" pop-ups; out of the page until V1.1.1, see above)
 
 Numbers as the page shows them (`exampleNumber`: the order of `RULE_EXAMPLES` in the page; 92 examples in V1.0.40).
 - **Approved by the author:** 1-9, 11-15.

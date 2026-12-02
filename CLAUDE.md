@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page editor and uniqueness solver for puzzles from the game *The Artisan of Glimmith*. The whole app (editor, solver, importer, UI) is one
-self-contained HTML file, `glimmith_solver_V1.0.62.html`, with no build step and no network use. `dev/` holds the Node test suite and tools.
+self-contained HTML file, `glimmith_solver_V1.0.63.html`, with no build step and no network use. `dev/` holds the Node test suite and tools.
 
 ## This repository is public: keep game and third-party data out
 
@@ -42,7 +42,7 @@ environment: three timing checks on the live solving animation).
 
 ## Architecture
 
-- **The page is the source of truth.** Inside `glimmith_solver_V1.0.62.html` the main `<script>` contains, in order: the `SOLVER CORE`
+- **The page is the source of truth.** Inside `glimmith_solver_V1.0.63.html` the main `<script>` contains, in order: the `SOLVER CORE`
   block (pure functions; its banner comment is the full core version history), the deduction solver (`deduceSolve`: propagation steps,
   probes, narrow per-edge searches, then an exact final search; for Match that final search is a SAT search since core v123,
   `satNew` / `satMatchCases`, every tiling it finds re-checked by the full rule checker), the import core (puzzle file, zip and workshop folder parsing), then the
@@ -101,6 +101,9 @@ Step-by-step text states what is true first (a link, a wall, one piece), then wh
 
 ## Rule examples
 
+**Out of the page since V1.0.63, back in V1.1.1** (the author's call; see `TODO.md`): the page has no "Show example" and no
+RULE_EXAMPLES now, and their texts are not on the rewrite list. What follows is how they work, for when they come back.
+
 Rule steps have a "Show example" pop-up (and the rules footer a "Show all examples"), fed by `RULE_EXAMPLES`: per rule a one-line
 explanation and up to four tiny synthetic boards. The author's rules for them: an example uses **only the mechanic its rule needs**
 (area numbers and plain walls are the only helpers), is as small as possible, is possible in the game (one clue per tile), and a rule
@@ -118,6 +121,9 @@ When a solver change can move when rules fire, refresh them with `dev/tools/exam
 and check with `tests/page/ui_test_examples_V1.0.23.js`.
 
 ## "Show cases" on proofs by contradiction
+
+**Out of the page since V1.0.63, back in V1.1.1** (as the examples; the core's `opts.explain` stays). Its tests are parked in
+`tests/page/parked_V1.1.1/`.
 
 A step "checked by trying the other way" (or "by search", or a far join found by a probe) has a "Show cases" button beside "Show
 example". The page replays the position before the step into the solver (`opts.preAssume` / `preJoin` / `preApart`, from the

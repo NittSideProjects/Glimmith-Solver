@@ -2,7 +2,7 @@
 
 The "Rules with improved deduction logic" list and what each i button opens.
 
-Left here: 0 to write, 0 to check again, 34 notes, 15 to put on the page. Done: 97.
+Left here: 0 to write, 0 to check again, 34 notes, 15 to put on the page. Done: 96.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -14,11 +14,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0129
 - what: text · #improvedFooter
 - now: Every rule has some ground truth that can be used by the solver to save time on the edge by edge deciding phase. They are tested every time a new edge gets decided and are almost always instantaneous.
-- new: =
-
-### T0923
-- what: text · #allExamplesBtn
-- now: Show all examples
 - new: =
 
 ### T0130

@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 179 to write, 0 to check again, 25 notes, 113 to put on the page. Done: 12.
+Left here: 157 to write, 0 to check again, 28 notes, 124 to put on the page. Done: 12.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -40,16 +40,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: text · #stepsViewer · In the step-by-step view (opens with "Show the step-by-step reasoning" after a solve).
 - now: Name steps by logic
 - new: [good name, but I don't understand what that check does, seems to change nothing]
-
-### T1136
-- what: text · #stepsCasesBtn · In the step-by-step view (opens with "Show the step-by-step reasoning" after a solve).
-- now: Show cases
-- new: =
-
-### T0922
-- what: text · #stepsExampleBtn · In the step-by-step view (opens with "Show the step-by-step reasoning" after a solve).
-- now: Show example
-- new: Show example
 
 ### T0560
 - what: message · STEP_INFO › basic · Title or explanation of a step in the step-by-step view.
@@ -754,82 +744,82 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0699
 - what: message · STEP_INFO › tower-wrap · Title or explanation of a step in the step-by-step view.
 - now: Watchtower: no wrapping round the corner
-- new: 
+- new: [explain]
 
 ### T0700
 - what: message · STEP_INFO › tower-wrap · Title or explanation of a step in the step-by-step view.
 - now: Pieces stay on one side of a watchtower corner: none wraps around it.
-- new: 
+- new: [explain]
 
 ### T1240
 - what: message · STEP_INFO › compass · Title or explanation of a step in the step-by-step view.
 - now: Joined, these two groups would leave the compass no way to have its numbers (too many tiles on one side, or a piece bigger than the compass allows), so there is a wall between them.
-- new: 
+- new: if those two tiles were to join, they would make it impossible for the compass to satisfy a number, so they are walled
 
 ### T0701
 - what: message · STEP_INFO › compass · Title or explanation of a step in the step-by-step view.
 - now: The compass piece needs this edge to reach enough tiles on one of its sides, so the two tiles are in one piece.
-- new: 
+- new: if those two tiles were walled of, they would make it impossible for the compass to satisfy a number, so they are linked together
 
 ### T0702
 - what: message · STEP_INFO › cmp-block · Title or explanation of a step in the step-by-step view.
 - now: Compass: out of reach
-- new: 
+- new: Can't reach
 
 ### T0900
 - what: message · STEP_INFO › cmp-block · Title or explanation of a step in the step-by-step view.
 - now: The tile across this edge is out of the compass piece's reach, so there is a wall between them.
-- new: 
+- new: This tile will never be reached by a certain compass since it doesn't have enough reach, that means it must be walled off
 
 ### T0703
 - what: message · STEP_INFO › cmp-budget · Title or explanation of a step in the step-by-step view.
 - now: Compass: the way to a rose
-- new: 
+- new: Which is grabable
 
 ### T1025
 - what: message · STEP_INFO › cmp-budget · Title or explanation of a step in the step-by-step view.
 - now: A compass number is exact, so the piece has only that many tiles on that side. Every way from the compass to a rose it still needs goes through tiles on that side, and each one uses up the count. Only the ways through this edge stay within the numbers.
-- new: 
+- new: This compass needs a rose it's missing, and the path to grab that rose has to go through there or else the number on the compass would need to be broken.
 
 ### T0704
 - what: message · STEP_INFO › diff-clash · Title or explanation of a step in the step-by-step view.
 - now: Difference: two numbers, two pieces
-- new: 
+- new: x+1 is not x
 
 ### T0705
 - what: message · STEP_INFO › diff-clash · Title or explanation of a step in the step-by-step view.
 - now: One piece touches two Difference walls with different numbers (a Gemini wall counts as 0). The pieces across them differ from it by different amounts, so they are two different pieces.
-- new: 
+- new: A piece here touches two difference wall with different numbers. no matter the size, the two tile on the other side of those wall must be different. you can never have the difference between a and b be two different number at the same time.
 
 ### T0706
 - what: message · STEP_INFO › diff-small · Title or explanation of a step in the step-by-step view.
 - now: Difference: the few small pieces
-- new: 
+- new: Not much allowed
 
 ### T0707
 - what: message · STEP_INFO › diff-small · Title or explanation of a step in the step-by-step view.
 - now: Every Difference wall of N has a piece of at most (Maximum − N) tiles on one side. With Mismatch every shape is used once, so there are only a few such small pieces. The solver tried every way to place them so that each of those walls has one on a side, and in all of them this edge is the same.
-- new: 
+- new: =
 
 ### T0708
 - what: message · STEP_INFO › rose-cover · Title or explanation of a step in the step-by-step view.
 - now: Roses: who goes with whom
-- new: 
+- new: Grouping the roses
 
 ### T0709
 - what: message · STEP_INFO › rose-cover · Title or explanation of a step in the step-by-step view.
 - now: Every piece holds one rose of each type. The solver listed every way to split the groups of roses into such pieces. In all of them these two groups are in different pieces.
-- new: 
+- new: There are multiple type of roses here, and we tried every grouping. In all of those the two rose here are different pieces.
 
 ### T0710
 - what: message · STEP_INFO › label · Title or explanation of a step in the step-by-step view.
 - now: Which piece each tile belongs to
-- new: 
+- new: =
 
 ### T0711
 - what: message · STEP_INFO › label · Title or explanation of a step in the step-by-step view.
 - now: Every piece holds exactly one symbol (Solitude), one rose of each type, or one of the area numbers that fill the board, so every tile belongs to the piece of one of them. For each tile the solver keeps the ones it can still belong to, taking away those cut off by walls, Inequality and Difference walls, or distance. These two tiles have no symbol left in common (a wall) or the same single one (open).
-- new: 
+- new: Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. No matter the arrangement, these two tiles can never hold the same symbol, so they are separate [make a different one for the link case : Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. These two tiles are known to be part of the same symbol, so they must be linked]
 
 ### T0712
 - what: message · STEP_INFO › box-hall · Title or explanation of a step in the step-by-step view.
@@ -1599,36 +1589,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0789
 - what: message · renderStepsView · Built by the page while it runs, so it only shows in some situations.
 - now: Tiling B
-- new: 
-
-### T0962
-- what: message · miniShapes · Built by the page while it runs, so it only shows in some situations.
-- now: shape of {1} tiles
-- new: 
-
-### T0983
-- what: message · exampleCard · Built by the page while it runs, so it only shows in some situations.
-- now: Here are {1} cases.
-- new: 
-
-### T0987
-- what: message · openExamplePop · Built by the page while it runs, so it only shows in some situations.
-- now: Close
-- new: 
-
-### T0988
-- what: message · openExamplePop · Built by the page while it runs, so it only shows in some situations.
-- now: This example could not be drawn.
-- new: 
-
-### T0989
-- what: message · openExamplePop · Built by the page while it runs, so it only shows in some situations.
-- now: A small example of every rule
-- new: 
-
-### T1133
-- what: message · openExamplePop · Built by the page while it runs, so it only shows in some situations.
-- now: The outlined edges are the ones the rule decides.
 - new: 
 
 ### T0790

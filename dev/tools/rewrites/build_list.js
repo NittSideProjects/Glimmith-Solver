@@ -14,8 +14,15 @@ const dir = path.join(answersDir, 'rewrites');
 const answers = new Map(fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => { const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); return [f.slice(0, -5), d.data || d]; }));
 const keepIds = new Set((keepArg || '').split(',').filter(Boolean));
 // CLAUDE_NOTES=<json file> {id: text}: texts put back on the list with Claude's answer to the author's [..] note shown on the card
+// "_since" (the time the notes were published): a card leaves the list again once the author has answered it after that time.
 const claudeNotes = process.env.CLAUDE_NOTES ? JSON.parse(fs.readFileSync(process.env.CLAUDE_NOTES, 'utf8')) : {};
-for(const id of Object.keys(claudeNotes)) keepIds.add(id);
+const notesSince = claudeNotes._since ? Date.parse(claudeNotes._since) : 0;
+for(const id of Object.keys(claudeNotes)){
+  if(id.startsWith('_')) continue;
+  const a = answers.get(id);
+  if(a && (a.kept || String(a.text || '').trim()) && a.updatedAt && Date.parse(a.updatedAt) > notesSince) continue;   // answered since the note
+  keepIds.add(id);
+}
 const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 const authorTexts = new Set([...answers.values()].filter(a => !a.kept && a.text && !/\[.*\]/.test(a.text)).map(a => norm(a.text)));
 // the author's rewrites already on the page (typos fixed, so not letter for letter his answer): done (applied.json, one list per release)

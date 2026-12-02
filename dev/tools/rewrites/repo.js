@@ -1,5 +1,5 @@
 // The rewrite list as files in the repository (folder rewrite/ at the top): a copy of the author's answers on the claude.ai rewrite
-// list, refreshed by Claude, and the count of what is left before V1.1.
+// list, refreshed by Claude, and the count of what is left before the next minor version (V1.2; V1.1 was made once the first full rewrite was done).
 //   node repo.js write <texts.json from clean.js> <sections.json> <answers dir or -> <rewrite dir>
 //       (re)writes one file per page section. With <answers dir> (a dump of the claude.ai rewrite list's database:
 //       <answers dir>/rewrites/<id>.json) the files mirror the page: its answers replace what the files held. With "-" the answers
@@ -81,7 +81,7 @@ rewrite page, https://claude.ai/artifact/8zkhz8jRG1qYJM5ET2k6e2 (private), not h
 Claude refreshes whenever it works on texts (\`dev/tools/rewrites/repo.js\`, see \`dev/tools/rewrites/README.md\`): they keep the
 answers in the repository and give the count below. A change made by hand in these files is lost at the next refresh.
 
-**Left before V1.1: ${left}** (${c.todo} to write, ${c.check} to check again, ${c.note} notes for Claude, ${c.apply} written but not on the page yet).
+**Left before V1.2: ${left}** (${c.todo} to write, ${c.check} to check again, ${c.note} notes for Claude, ${c.apply} written but not on the page yet).
 Done: ${c.done + c.keep} of ${total.length}. The rewrite page lists fewer: it leaves out the notes for Claude.
 
 | Part of the page | To write | To check again | Notes | To put on the page | Done |
@@ -112,6 +112,6 @@ ${rows.join('\n')}
 } else if(cmd === 'status'){
   const c = counts([...parse(args[0]).values()]), left = c.todo + c.check + c.note + c.apply;
   for(const k of Object.keys(LABEL)) console.log(String(c[k]).padStart(5), LABEL[k]);
-  console.log(left ? `${left} left: no V1.1 yet` : 'nothing left: the rewrite is done and on the page');
+  console.log(left ? `${left} left: no V1.2 yet` : 'nothing left: the rewrite is done and on the page');
   process.exit(left ? 1 : 0);
 } else { console.error('node repo.js write|read|status ... (see the header)'); process.exit(2); }

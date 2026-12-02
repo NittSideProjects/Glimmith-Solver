@@ -79,6 +79,10 @@ rep('''  function attachExamples(){                                          // 
     document.getElementById('stepsCasesBtn').addEventListener('click', () => openCasesPop(stepsIdx));   // V1.0.19
   }''', 'listeners')
 
+# the example titles of the far joins: the titles of their steps (the author's "Far link" on T1225 / T0886, "The only path")
+rep("""(key === 'fact:split-cut' ? 'The only way to connect' : key === 'fact:area-pair' ? 'Two area numbers, one piece' : key === 'fact:label-join' ? 'Only one piece it can be in' : key.startsWith('fact:') ? 'Far apart, but one piece' : key)""",
+    """(key === 'fact:split-cut' ? 'The only path' : key.startsWith('fact:') ? 'Far link' : key)""", 'example titles')
+
 open(sys.argv[2], 'w', encoding='utf8').write(src); print('ok', sys.argv[2])
 if '--reference' in sys.argv:
     out = sys.argv[sys.argv.index('--reference') + 1]

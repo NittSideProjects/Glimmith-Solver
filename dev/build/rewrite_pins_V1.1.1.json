@@ -1,0 +1,5 @@
+{
+ "_": "V1.1.1: the example titles of the far joins are now the titles of their steps (the author's 'Far link' on T1225 / T0886; 'The only path'): they merge with those, their own IDs retire",
+ "pins": [],
+ "retire": ["T1225", "T0886", "T1263", "T1264"]
+}

@@ -1,6 +1,8 @@
 {
 "basic": "Two tiles already known to be in different pieces have a wall between them.",
 "size": "Two groups that are too big together get a wall between them.",
+"size-range": "Two groups whose possible sizes share no value are different pieces: a wall between them.",
+"shape-range": "Two groups that would make a shape no piece can have get a wall between them.",
 "grow": "A group that is still too small grows through its only way out.",
 "min-grow": "A group below the Minimum grows through its only way out.",
 "reach": "A group joins the tiles it needs to reach an allowed size.",
@@ -80,6 +82,7 @@
 "loo-three": "With Loopy, an even number of walls meets at every corner: after three, the fourth edge is a wall.",
 "loo-corner": "With Loopy, at a corner where a hole pokes in, the two other edges are both walls or both open.",
 "loo-color": "With Loopy, a wall changes the colour of a tile and an open edge keeps it.",
+"loo-pal": "With Loopy the tiles take two colours, and a palisade then decides its edges by colour.",
 "tower-wall": "A watchtower counts the pieces around its corner: here the tiles have to be apart.",
 "tower-link": "A watchtower counts the pieces around its corner: here the tiles have to be together.",
 "tower-wrap": "A piece never wraps around a watchtower corner.",
@@ -98,6 +101,8 @@
 "box-hall": "With Boxy and Mismatch, pieces that can only be a few rectangles take them all.",
 "box-all": "With Boxy and Mismatch, when the board needs every rectangle left, each is used once.",
 "region-merge": "In a closed-in area, the sizes the walls ask for fit only with these groups as one piece.",
+"region-apart": "A closed-in area that holds exactly as many pieces as it has groups: walls between those groups.",
+"piece-region": "The number of pieces the puzzle allows decides how many pieces a closed-in area holds.",
 "size-cut": "When every piece has the same size, the tiles behind one narrow tile have to make whole pieces.",
 "hetero-size": "With Heterogeneous, a size is used only once.",
 "hetero-link": "With Heterogeneous, two neighbours that must have the same size are one piece.",
@@ -109,6 +114,7 @@
 "pair-apart": "Two groups that cannot be one piece get a wall between them.",
 "fact:far-join": "Tiles that are far apart can be known to be in one piece before the way between them is known.",
 "fact:label-join": "Tiles that can only belong to the same clue are one piece, even far apart.",
+"fact:area-pair": "Two area numbers that do not fit apart in a closed-in area are one piece.",
 "fact:clue-join": "Two clues that cannot be in different pieces are in one piece.",
 "fact:pair-join": "Two groups that cannot be different pieces are one piece.",
 "fact:split-cut": "When only one way connects two tiles of a piece, that way is part of the piece."

@@ -36,6 +36,7 @@ const SECTIONS = [
   ['why', 'Why something is impossible', 'Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").'],
   ['footer', 'Rule explanations (bottom of the page)', 'The "Rules with improved deduction logic" list and what each i button opens.'],
   ['custom', 'Custom rules button', 'The button at the very bottom of the page.'],
+  ['examples', 'Rule examples and Show cases', 'The "Show example" and "Show all examples" pop-ups (a line and tiny boards per rule) and the "Show cases" pop-up of a step proved by trying the other way.'],   // V1.1.1
   ['other', 'Other messages', 'Messages that are not tied to one place on the page.'],
 ];
 const ORDER = new Map(SECTIONS.map(([k], i) => [k, i]));
@@ -54,8 +55,10 @@ const FN = {
   rules: ['BOOLEAN_RULE_LABELS', 'addSizeRule', 'renderRuleChips'],
   solver: ['parseLimitInput', 'n', 's', 'readSolverLimits', 'fmtDuration', 'createProgressTracker', 'updateSlowNote', 'pctNote', 'runSolver', 'readDeduceSettings', 'runDeduce',
            'underLimits', 'assuming', 'finishSolver', 'note', 'capNote', 'runGuessLayer', 'exp', 'fileSolutionNote'],
-  steps: ['STEP_INFO', 'STEP_WHY_EXTRA', 'out', 'stepTexts', 'stepTextsBase', 'meta', 'mark', 'what', 'lead', 'concl', 'title', 'other', 'res', 'exampleContents', 'exampleCard', 'openExamplePop', 'renderExample', 'miniShapes', 'NUM', 'makeFinalStep', 'view', 'renderStepsView', 'replayDeductionTrace'],
+  steps: ['STEP_INFO', 'STEP_WHY_EXTRA', 'out', 'stepTexts', 'stepTextsBase', 'meta', 'mark', 'what', 'lead', 'concl', 'title', 'other', 'res', 'NUM', 'makeFinalStep', 'view', 'renderStepsView', 'replayDeductionTrace'],
   custom: ['setCustomRules'],
+  examples: ['RULE_EXAMPLES', 'exampleContents', 'exampleCard', 'openExamplePop', 'renderExample', 'renderExampleCase', 'miniShapes', 'exampleTitle', 'first', 'svg', 'frames',
+             'caseCard', 'caseWalk', 'openCasesPop', 'explainStep'],   // V1.1.1
 };
 const fnSection = new Map(); for(const [k, fs_] of Object.entries(FN)) for(const f of fs_) fnSection.set(f, k);
 const sectionOf = x => {

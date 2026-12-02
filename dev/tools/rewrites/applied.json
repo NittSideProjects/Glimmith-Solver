@@ -1629,5 +1629,15 @@
    "T0793",
    "The replay stopped early: {1}"
   ]
+ ],
+ "V1_1_1": [
+  [
+   "T1225",
+   "Far link"
+  ],
+  [
+   "T0886",
+   "Far link"
+  ]
  ]
 }

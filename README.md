@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.1.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,22 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.1
+
+- **Far joins come last** (core v146, the author: "edge by edge is always faster / easier to see"). A join of two groups that do
+  not touch ("Far link": labels, two area numbers, the only path, shapes across Gemini walls, ...) waits until no other rule has
+  anything left, and the pair probes run after the edge by edge scan (then the scan once more if they decided something). The
+  deductions are the same, only their order changes: on the 1,225 campaign puzzles 0 wrong edges, the same time, and the first far
+  join comes later. Every fuzzer: 0 problems.
+- **Rule examples and "Show cases" are back** (out since V1.0.63): "Show example" / "Show all examples" (95 rules, 129 tiny boards,
+  rebuilt for core v146; new lines for the rules added since) and "Show cases" on steps proved by trying the other way. Their texts
+  are back on the rewrite list (137, in their own section "Rule examples and Show cases"); the example titles of far joins are the
+  step titles ("Far link", "The only path").
+- **Import**: a custom rule named in a puzzle's description is found for the player's own puzzles too (a friend of the author: Fast
+  import missed the Wally of a puzzle he made). The same puzzle twice in one import passes its title, author and rules to the copy
+  kept; a metadata file with another header is read; one that reads no way is searched for the rule names only.
+- **Delete / Backspace** remove a plain wall too.
 
 ## V1.1 (stable)
 
@@ -660,7 +676,7 @@ The solver has been run on the 1,225 base game puzzles: it took under 10 min to 
 
 | Path | What |
 |---|---|
-| `glimmith_solver_V1.1.html` | The whole application (editor, solver, importer) in one file. |
+| `glimmith_solver_V1.1.1.html` | The whole application (editor, solver, importer) in one file. |
 | `dev/reference/solver-core.v103.js` | The solver core as a Node module, used by the tests and tools: the same code as in the page (four comment lines differ). |
 | `dev/reference/import-core.js` | The puzzle-file reader, same code as in the page. |
 | `dev/tests/solver/`, `dev/fuzz/` | Solver tests and fuzzers. The fuzzers compare the solver with an independent brute force (`oracle.js`) on small boards. |

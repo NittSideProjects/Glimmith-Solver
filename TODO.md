@@ -1,6 +1,6 @@
 # To do
 
-## Rule order from a human point of view (not started)
+## Rule order from a human point of view (done for V1.1)
 
 The step-by-step (and maybe the solver) should fire the rules in the order a person would find them. How: the author goes through
 the step-by-step of many puzzles; every time the solver takes a step A while he sees an easier step B, we note "B before A". Those
@@ -11,7 +11,7 @@ Notes so far:
 - Done in V1.0.44: Match puzzles get a SAT final search after the deduction steps (idea from https://github.com/ham883/glimmith-solver).
   The author's 12x12 Match puzzle (four pieces of 35 tiles, 8 solutions) went from more than 15 minutes to about 25 s.
 
-**Reminder:** bring this up when the author asks what to add next, and before any V1.1: it is not done yet.
+The author's call (2 Dec 2026): the reordering done so far is enough for V1.1. If he notes more "B before A" cases, they go here.
 
 ## For V1.1.1: bring back the rule examples and "Show cases"
 

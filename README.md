@@ -1,8 +1,8 @@
 # Glimmith solver
 
-Versions: V1.0.1, V1.0.2, ... for each change; V1.1 and up only when the author says a version is a big step.
+Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.0.66.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,13 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1 (stable)
+
+V1.0.66, renamed: the author called it stable on 2 Dec 2026, with the rewrite done. It replaces V1 as the public page (`index.html` on
+`main`, plus `glimmith_solver_V1.1.html` there); `glimmith_solver_V1.html` stays as the link to V1. Nothing in the file changed (the
+solver core banner still names V1.0.66, core v145). Next versions: V1.1.1 (the rule examples and "Show cases" come back, see
+`TODO.md`), V1.1.2, ...
 
 ## V1.0.66
 
@@ -653,7 +660,7 @@ The solver has been run on the 1,225 base game puzzles: it took under 10 min to 
 
 | Path | What |
 |---|---|
-| `glimmith_solver_V1.0.66.html` | The whole application (editor, solver, importer) in one file. |
+| `glimmith_solver_V1.1.html` | The whole application (editor, solver, importer) in one file. |
 | `dev/reference/solver-core.v103.js` | The solver core as a Node module, used by the tests and tools: the same code as in the page (four comment lines differ). |
 | `dev/reference/import-core.js` | The puzzle-file reader, same code as in the page. |
 | `dev/tests/solver/`, `dev/fuzz/` | Solver tests and fuzzers. The fuzzers compare the solver with an independent brute force (`oracle.js`) on small boards. |

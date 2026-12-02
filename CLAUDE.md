@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page editor and uniqueness solver for puzzles from the game *The Artisan of Glimmith*. The whole app (editor, solver, importer, UI) is one
-self-contained HTML file, `glimmith_solver_V1.0.66.html`, with no build step and no network use. `dev/` holds the Node test suite and tools.
+self-contained HTML file, `glimmith_solver_V1.1.html`, with no build step and no network use. `dev/` holds the Node test suite and tools.
 
 ## This repository is public: keep game and third-party data out
 
@@ -30,7 +30,7 @@ node tools/run_corpus.js ...               # timing run over the campaign corpus
 
 Layout of `dev/`: `fuzz/` (the fuzzers), `tests/solver/` and `tests/page/` (the tests), `tools/`, `build/` (the patch scripts),
 `reference/` (the cores), `fixtures/`, and at its root only the shared modules (`fuzzlib.js`, `oracle.js`, `corepath.js`, `loadpz.js`,
-`pal_refuter.js`). Scripts are still run **from `dev/`**: their default page path (`../glimmith_solver_V1.0.x.html`) is relative to it.
+`pal_refuter.js`). Scripts are still run **from `dev/`**: their default page path (the newest `../glimmith_solver_V1.x.html`, through `pagepath.js`) is relative to it.
 A new test or fuzzer goes in its folder, never back at the root of `dev/`.
 
 There is no test runner, linter or bundler: each script is standalone and prints its own pass/fail counts. Known baseline failures
@@ -42,7 +42,7 @@ environment: three timing checks on the live solving animation).
 
 ## Architecture
 
-- **The page is the source of truth.** Inside `glimmith_solver_V1.0.66.html` the main `<script>` contains, in order: the `SOLVER CORE`
+- **The page is the source of truth.** Inside `glimmith_solver_V1.1.html` the main `<script>` contains, in order: the `SOLVER CORE`
   block (pure functions; its banner comment is the full core version history), the deduction solver (`deduceSolve`: propagation steps,
   probes, narrow per-edge searches, then an exact final search; for Match that final search is a SAT search since core v123,
   `satNew` / `satMatchCases`, every tiling it finds re-checked by the full rule checker), the import core (puzzle file, zip and workshop folder parsing), then the
@@ -52,7 +52,7 @@ environment: three timing checks on the live solving animation).
   (`solveMarks`, walls / links he has checked, not part of the puzzle, never exported) go to the solver through `solverPuzzle()`:
   anything that hands the puzzle to the solver must use it, not `puzzle`.
 - **`dev/reference/` mirrors the page** as Node modules: `solver-core.vNN.js` is the page's `SOLVER CORE` block with the two-space indent
-  removed, **character for character** (since V1.0.36 the reference core is written from the page: `patch_ui_V1.0.x.py ... --reference
+  removed, **character for character** (since V1.0.36 the reference core is written from the page: `patch_ui_V1.x.y.py ... --reference
   dev/reference/solver-core.vNN.js`), and `import-core.js` is the importer. Never patch the reference core on its own: a fix that lived
   only there (V1.0.25 to V1.0.35) let the page call valid puzzles impossible while every test passed. `tests/page/ui_test_core_sync.js`
   must pass after every release.
@@ -78,23 +78,25 @@ explanations), in the same piece of work: run `extract.js` + `clean.js` (IDs sta
 fetch the database, rebuild the page with `build_list.js` (only what is still to write, plus the new or changed texts) and republish
 it **to the same URL**, then refresh `rewrite/`. See `dev/tools/rewrites/README.md`. Apply his finished rewrites (not `[...]` notes)
 with `gen_rewrites.js` in a patch script, as in `dev/build/patch_ui_V1.0.22.py`. His rules for that: fix his typos only (spelling, a
-missing plural, a capital, a final full stop: list each fix in `dev/build/typos_V1.0.x.json`), never his phrasing; `[remove]` = the
+missing plural, a capital, a final full stop: list each fix in `dev/build/typos_V1.x.y.json`), never his phrasing; `[remove]` = the
 text goes; `[explain]` = explain the logic to him before he rewrites; a note you are unsure of, or a rewrite whose meaning differs
 from what the solver does, is left alone and asked about. A text he is still typing (cut off mid-sentence) is left alone and put
 back on his list. Applied texts go in `dev/tools/rewrites/applied.json` (so the list counts them as done) and keep their IDs
-through a pins file given to `clean.js` (`dev/build/rewrite_pins_V1.0.x.json`).
+through a pins file given to `clean.js` (`dev/build/rewrite_pins_V1.x.y.json`).
 
 ### Open ideas: `TODO.md`
 
 `TODO.md` lists what the author wants done later. When he asks what could be added next, remind him of what is open there; when he
-wants a V1.1, also tell him what in it is not done yet (for now: the rule order from a human point of view).
+wants a new minor version (V1.2...), also tell him what is open there for it.
 
-### No V1.1 before the rewrite is done
+### The rewrite is done (V1.1)
 
-**Do not make a V1.1 (or any version above V1.0.x), even when asked, while the rewrite list has anything left.** Run
+The full rewrite was finished in V1.0.66 and V1.1 was made from it (2 Dec 2026). Texts added or changed since still go on the rewrite
+list as above. The author's rule stays for the next minor version (V1.2 and up): **do not make one, even when asked, while the rewrite
+list has anything left.** Run
 `node dev/tools/rewrites/repo.js status rewrite` first, on a `rewrite/` just refreshed from the page's database: it must say that nothing is left, meaning every text is written or kept, no
 text is waiting to be checked again, no `[...]` note is open, and every rewrite is on the page. If something is left, say so with
-the counts, remind the author that he set this rule so that he would not forget the rewrite, and keep numbering V1.0.x. Only the
+the counts, remind the author that he set this rule so that he would not forget the rewrite, and keep numbering patch versions (V1.1.x). Only the
 author lifting this rule in so many words changes that.
 
 Step-by-step text states what is true first (a link, a wall, one piece), then why; avoid double negatives ("no wall here is impossible").
@@ -135,25 +137,27 @@ should call `markAt` when it knows the group or tiles at fault, so the pop-up ca
 ## The public site: only the stable version
 
 GitHub Pages serves the `main` branch. `https://nittsideprojects.github.io/Glimmith-Solver/` is `index.html` on `main`: always a copy of
-the current **stable** version (for now V1, the same file as `glimmith_solver_V1.html`, which stays as the permanent link to V1). The
-V1.0.x pages on `Dev/unstable` are not stable and never go on `main`. Only when the author calls a version stable (V1.1, after the
-rewrite is done) does it replace `index.html` on `main` (and get its own `glimmith_solver_V1.1.html` there). The author wants old
-versions kept downloadable as GitHub Releases later, but none of the V1.0.x are ready for users: make no release until he says so.
+the current **stable** version: since 2 Dec 2026 V1.1, the same file as `glimmith_solver_V1.1.html` on `main`
+(`glimmith_solver_V1.html` stays there as the permanent link to V1). The pages on `Dev/unstable` after it (V1.1.1, ...) are not
+stable and never go on `main`. Only when the author calls a version stable does it replace `index.html` on `main` (and get its own
+`glimmith_solver_V1.x.html` there, next to the older stable ones). The author wants old versions kept downloadable as GitHub Releases
+later: make no release until he says so.
 
 ## How a new version is made
 
 Releases are not edited by hand. Each release is a pair of Python patch scripts in `dev/build/` that turn the previous page into the next one:
 
 - `patch_coreNN.py <in.js> <out.js> [indent]` patches the solver core. Its docstring explains the new deduction.
-- `patch_ui_V1.0.x.py <old.html> <new.html>` imports the core patch, applies it to the page's embedded core, and makes the UI changes.
+- `patch_ui_V1.x.y.py <old.html> <new.html>` imports the core patch, applies it to the page's embedded core, and makes the UI changes.
   `--import-core dev/reference/import-core.js` patches the reference importer in place.
 
 Each replacement anchors on an exact substring and aborts if it is not found exactly once. A release produces the new
-`glimmith_solver_V1.0.x.html`, a new `dev/reference/solver-core.vNN.js` and a README section.
+`glimmith_solver_V1.x.y.html`, a new `dev/reference/solver-core.vNN.js` and a README section.
 
-**Only the newest page is kept in the repository** (the author's rule): a release that adds `glimmith_solver_V1.0.x.html` removes the
-previous one (`git rm`) in the same commit. Git history keeps every version (`git show <commit>:glimmith_solver_V1.0.y.html > old.html`
+**Only the newest page is kept in the repository** (the author's rule): a release that adds `glimmith_solver_V1.x.y.html` removes the
+previous one (`git rm`) in the same commit. Git history keeps every version (`git show <commit>:glimmith_solver_V1.0.66.html > old.html`
 to get one back, e.g. as the input of a patch script or to compare). The tests default to the newest page through `dev/pagepath.js`,
-so a new version needs no test edits. `glimmith_solver_V1.html` (the stable V1) stays. The reference cores in `dev/reference/` all
-stay: fuzzers and tests pin some of them. Version names go V1.0.1, V1.0.2, and so on
-for each change. Use V1.1 and up only when the author says a version is a big step, and never before the rewrite list is done (see above). The core number (`vNN`) increments independently.
+so a new version needs no test edits. `glimmith_solver_V1.html` (the stable V1) stays; V1.1 is on `main` as its own file. The reference cores in `dev/reference/` all
+stay: fuzzers and tests pin some of them. Version names went V1.0.1 to V1.0.66, then V1.1 (V1.0.66 renamed when the
+author called it stable); each change now gets V1.1.1, V1.1.2, and so on. Use V1.2 and up only when the author says a version is a big
+step, and never before the rewrite list is done (see above). The core number (`vNN`) increments independently.

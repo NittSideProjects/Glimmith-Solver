@@ -35,18 +35,18 @@ const settle = async P => { for(let i = 0; i < 200; i++){ await sleep(50); if(P.
   const bat = blob ? Buffer.from(await blob.arrayBuffer()).toString('utf8') : '';
   check('a file glimmith-setup.bat is downloaded', dlName === 'glimmith-setup.bat' && bat.length > 200, [dlName, bat.length]);
   check('Windows line ends', bat.includes('\r\n') && !/[^\r]\n/.test(bat));
-  check('the folder is made next to the file (%~dp0)', /set "DEST=%~dp0Glimmith puzzles"/.test(bat));
+  check('the folder is made next to the file (%~dp0)', /mkdir "%~dp0Glimmith puzzles"/.test(bat) && (bat.match(/mklink \/J /g) || []).length === 2);   // V1.0.65: the short file
   check('two junctions, nothing copied or deleted', (bat.match(/mklink \/J/g) || []).length === 2 && !/\b(copy|xcopy|robocopy|del|rmdir|rd|move)\b/i.test(bat.replace(/^rem .*$/gim, '')));
   check('the workshop and the own puzzles folders', bat.includes('steamapps\\workshop\\content\\4160210') && bat.includes('%LOCALAPPDATA%\\Geri\\Saved\\workshop'));
   check('no ( ) blocks (a path with "(x86)" would end them)', !/\(\s*$/m.test(bat) && !/^\s*\)/m.test(bat));
   blob = null; P.$('fastSetupShBtn').click(); await sleep(50);
   const sh = blob ? Buffer.from(await blob.arrayBuffer()).toString('utf8') : '';
   check('a file glimmith-setup.sh is downloaded (Linux)', dlName === 'glimmith-setup.sh' && sh.startsWith('#!/bin/sh') && !sh.includes('\r'), [dlName, sh.length]);
-  check('the Linux folder is made next to the file, with two symbolic links', sh.includes('DEST="$(cd "$(dirname "$0")" && pwd)/Glimmith puzzles"') && (sh.match(/ln -s /g) || []).length === 1 && /link downloaded/.test(sh) && /link made/.test(sh));
-  check('Linux: workshop and the Proton prefix, Flatpak Steam too', sh.includes('steamapps/workshop/content/$APP') && sh.includes('compatdata/$APP/pfx/drive_c/users/steamuser/AppData/Local/Geri/Saved/workshop') && sh.includes('com.valvesoftware.Steam'));
+  check('the Linux folder is made where it is run, with two symbolic links', sh.includes('mkdir -p "Glimmith puzzles"') && (sh.match(/ln -s /g) || []).length === 2);   // V1.0.65: the short file
+  check('Linux: workshop and the Proton prefix', sh.includes('workshop/content/4160210') && sh.includes('compatdata/4160210/pfx/drive_c/users/steamuser/AppData/Local/Geri/Saved/workshop'));   // V1.0.65: one Steam folder (the author: as short as possible)
   check('Linux: nothing copied or deleted', !/\b(cp|mv|rm|rsync)\b/.test(sh.replace(/^#.*$/gm, '')));
   check('the old ways are gone (game folders, read once, blocked help)', !P.$('fastPick_steam') && !P.$('fastPick_own') && !P.$('fastOnce_steam') && !P.$('fastBlocked') && !/4160210/.test(P.$('fastImportBox').textContent.replace(/setup/g, '')));
-  check('the page says how to run each file', /double-click/.test(P.$('fastSetup').textContent) && /sh glimmith-setup\.sh/.test(P.$('fastSetup').textContent));
+  check('the page says how to run each file', /glimmith-setup\.bat/.test(P.$('fastSetup').textContent) && /sh glimmith-setup\.sh/.test(P.$('fastSetup').textContent));
   check('no script errors (1)', P.errors.length === 0, P.errors);
   // ---- 2. one folder holding both ----
   P = await page();

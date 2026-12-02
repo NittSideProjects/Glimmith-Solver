@@ -28,7 +28,6 @@ const jsTemplate = (t, slots) => {
 const FIX = {
   T0852: t => t.replace('vertical walls', 'horizontal walls'),   // the message is for horizontal walls
   T0546: t => t.replace(/^,\s*/, ', '),                         // ",all" -> ", all"
-  T0345: null,                                                   // unfinished sentence: left for the author
 };
 const out = [], problems = [];
 for(const r of R){

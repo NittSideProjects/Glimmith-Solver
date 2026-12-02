@@ -881,5 +881,675 @@
    "T0711",
    "Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. These two tiles are known to be part of the same symbol, so they must be linked."
   ]
+ ],
+ "V1_0_65": [
+  [
+   "T0335",
+   "few pieces are allowed, and they cannot reach every difference wall in a mathematically correct way"
+  ],
+  [
+   "T0337",
+   "some tile can not belong to any piece: every piece holds exactly one symbol, and every symbol is walled off or too far away from it"
+  ],
+  [
+   "T0345",
+   "two groups that must merge for size reasons can’t merge"
+  ],
+  [
+   "T0347",
+   "tiles that must share a piece will contain a banned shape"
+  ],
+  [
+   "T0349",
+   "two symbols end up in one piece, but Solitude only allows one symbol per piece"
+  ],
+  [
+   "T0350",
+   "pieces that must differ in size need more tiles than their region has"
+  ],
+  [
+   "T0351",
+   "we need to fill a shape since boxy is active but there is a wall or hole in the way"
+  ],
+  [
+   "T0352",
+   "the walls at a corner force a bend that will never be filled. And as such breaks boxy"
+  ],
+  [
+   "T0354",
+   "a group is forced to be a rectangle, and so breaks non-boxy"
+  ],
+  [
+   "T0357",
+   "Trivial boxy and non-boxy together"
+  ],
+  [
+   "T0358",
+   "the pieces around a watchtower that must all be different were forced to be together"
+  ],
+  [
+   "T0359",
+   "the tiles around a watchtower that must be one piece were forced to be separated"
+  ],
+  [
+   "T0361",
+   "a piece has no placement that would fit one of the bank shapes"
+  ],
+  [
+   "T0364",
+   "a palisade is forced to break its wall requirement"
+  ],
+  [
+   "T0365",
+   "a tile is forced to get 3 neighbors in its own piece, breaking wally"
+  ],
+  [
+   "T0366",
+   "the piece on a side of the Gemini wall contains something the other side can’t have"
+  ],
+  [
+   "T0368",
+   "two clues that must be together are forced apart"
+  ],
+  [
+   "T0369",
+   "two clues that are forced apart must be together"
+  ],
+  [
+   "T0370",
+   "the board can not be split into pieces of all different sizes and will break Heterogeneous"
+  ],
+  [
+   "T0371",
+   "two pieces must have the same size and break Heterogeneous"
+  ],
+  [
+   "T0372",
+   "four walls are forced into the same corner and break bricky"
+  ],
+  [
+   "T0373",
+   "a corner is forced to have 3 walls and break loopy"
+  ],
+  [
+   "T0374",
+   "no way is left for a compass piece to satisfy all of its numbers"
+  ],
+  [
+   "T0375",
+   "the compasses want more tiles than the board has for them"
+  ],
+  [
+   "T0376",
+   "two pieces that are different are on both sides of a gemini"
+  ],
+  [
+   "T0377",
+   "two pieces that are the same are on both sides of a delta (or difference more than 0) wall"
+  ],
+  [
+   "T0380",
+   "trivial one size allowed with size separation"
+  ],
+  [
+   "T0381",
+   "a piece has no size left that is still allowed from size separation"
+  ],
+  [
+   "T0387",
+   "with two sizes only, neighbouring pieces can’t alternate"
+  ],
+  [
+   "T0389",
+   "trivial case of mingle shape with a single shape allowed"
+  ],
+  [
+   "T0393",
+   "with two shapes only, neighbouring pieces can’t alternate"
+  ],
+  [
+   "T0396",
+   "there isn’t a single shape that fits every group of tiles known"
+  ],
+  [
+   "T0398",
+   "compasses are contradictory with the possible match shapes"
+  ],
+  [
+   "T0399",
+   "two pieces can’t contain the tile they need without crossing, which isn’t possible"
+  ],
+  [
+   "T0405",
+   "the one shape this piece must have can't fit"
+  ],
+  [
+   "T0407",
+   "trivial case of match and mismatch together"
+  ],
+  [
+   "T0409",
+   "the area numbers have no way to fit inside this closed in region"
+  ],
+  [
+   "T0410",
+   "the sum of all area numbers leave not enough tiles for pieces without numbers"
+  ],
+  [
+   "T0411",
+   "the board is held together here by a single connection, and with a wall or a link there the tiles on one side can not be covered by pieces of the allowed sizes"
+  ],
+  [
+   "T0412",
+   "the walls touching the border or branching already go over 2*(amount of pieces - 1), the most the number of pieces allows"
+  ],
+  [
+   "T0413",
+   "there are few pieces allowed and while in the process of assigning colors to each piece some of them have to be one piece even when in different color"
+  ],
+  [
+   "T0414",
+   "while trying to fit rotation and mirror images of pieces in match, some need to overlap, which makes it impossible"
+  ],
+  [
+   "T0417",
+   "the chain of walls that compare sizes at minimum is already too big for the total region"
+  ],
+  [
+   "T0419",
+   "{1} (with Heterogeneous every size is used once, so touching pieces differ in size too)"
+  ],
+  [
+   "T0495",
+   "Range {1} - {2} {3}"
+  ],
+  [
+   "T0613",
+   "This puzzle has few pieces, we can know the total amount of walls near border is exactly 2*(amount of pieces - 1). Putting a wall here would go over that total so it must be a link. This logic is a bit math heavy but it is similar to maze generation, where N cells need N-1 passages."
+  ],
+  [
+   "T0617",
+   "There are two pieces left, with one being the other turned or flipped. Trying both we can know this edge state is forced."
+  ],
+  [
+   "T0678",
+   "The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a wall."
+  ],
+  [
+   "T0679",
+   "The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link."
+  ],
+  [
+   "T0680",
+   "Both contain same parts"
+  ],
+  [
+   "T0699",
+   "Too small for wrapping"
+  ],
+  [
+   "T0700",
+   "In this puzzle there is no way for a piece to wrap around a watchtower to hit two opposite tiles. This can come from size limitation, shape bank, area number… since we can’t wrap around the count of the watchtower decides this edge."
+  ],
+  [
+   "T0712",
+   "Reserved elsewhere"
+  ],
+  [
+   "T0713",
+   "When two places must hold exactly two pieces (for example the 1x1 and 1x2), even if we don’t know which one is where, we know the rest of the puzzle can’t use those. This is true for n tiles holding n pieces, since all of those are reserved for those spots, rest of the puzzle must use other shapes"
+  ],
+  [
+   "T0714",
+   "All shapes are taken"
+  ],
+  [
+   "T0716",
+   "Rectangles for compasses"
+  ],
+  [
+   "T0717",
+   "When every piece is a rectangle, compasses are way more restricted since wrapping around is irrelevant. Knowing this, this edge is forced."
+  ],
+  [
+   "T0721",
+   "Tried every placement"
+  ],
+  [
+   "T0723",
+   "Too big to be separate"
+  ],
+  [
+   "T0724",
+   "These two pieces must be the same, even if they don’t touch yet, since their size would be too big for the puzzle if they weren’t."
+  ],
+  [
+   "T0725",
+   "Choke point"
+  ],
+  [
+   "T0727",
+   "Reach"
+  ],
+  [
+   "T0728",
+   "This compass must have this tile to have enough for one of its numbers, so it’s a link"
+  ],
+  [
+   "T0730",
+   "The solver just blindly tried every way to place this piece. In all of them this needs to be a wall."
+  ],
+  [
+   "T0731",
+   "The solver just blindly tried every way to place this piece. In all of them this needs to be a link."
+  ],
+  [
+   "T0732",
+   "Size of compasses"
+  ],
+  [
+   "T0734",
+   "This tile stays out"
+  ],
+  [
+   "T0738",
+   "{1} (part {2} / {3})"
+  ],
+  [
+   "T0739",
+   "Same thing as before"
+  ],
+  [
+   "T0740",
+   "We use the exact same logic here."
+  ],
+  [
+   "T0744",
+   "Go step by step to see what the solver proves one deduction at a time. Everything proven holds in every tiling."
+  ],
+  [
+   "T0745",
+   "Sadly this puzzle stumped the solver so everything is done by an exhaustive search. Or it’s small enough it assumed it would be the fastest."
+  ],
+  [
+   "T0752",
+   "The only path"
+  ],
+  [
+   "T0755",
+   "Tiles of one piece that do not touch still have to connect at the end of the day. And every way to link them goes through those tiles, so {1} to that piece as well."
+  ],
+  [
+   "T0756",
+   "Far link"
+  ],
+  [
+   "T0757",
+   "Even if far away, those two tiles must be the same piece, we’ll mark them the same color."
+  ],
+  [
+   "T0759",
+   "The solver tried to make those two tiles different pieces and it breaks some rules on the way. They have to be the same piece and so will be the same color."
+  ],
+  [
+   "T0762",
+   "There is a link at this edge."
+  ],
+  [
+   "T0763",
+   "There is a wall at this edge."
+  ],
+  [
+   "T0765",
+   "it broke by contradiction from other rules"
+  ],
+  [
+   "T0768",
+   "{1} The solver tried every way to go on with {2} instead, and none of them works out. This is a brute-force check, not pretty, but it works."
+  ],
+  [
+   "T0769",
+   "These tiles are linked, otherwise it would break a rule ({1})."
+  ],
+  [
+   "T0770",
+   "These tiles are linked."
+  ],
+  [
+   "T0771",
+   "This also works with the rules already used before."
+  ],
+  [
+   "T0775",
+   "The rules above settled every edge, and the exact solver confirmed that this puzzle is indeed unique !"
+  ],
+  [
+   "T0778",
+   "The rules before settled {1} out of {2} edges. For the other {3} the solver switched to an exhaustive search, drawn in purple. If you think it didn’t need it you can untick the checkmark next to the find uniqueness button that forces the solver to not go exhaustive unless it has to."
+  ],
+  [
+   "T0782",
+   "Everything above holds in every tiling. For the other {1} of {2} edges the rules could not decide and the solver found {3}two different tilings. Edges found by search are drawn in purple."
+  ],
+  [
+   "T0784",
+   "Step {1} out of {2}"
+  ],
+  [
+   "T0786",
+   "Start, {1} step{2}"
+  ],
+  [
+   "T0787",
+   "Result, step {1} of {2}"
+  ],
+  [
+   "T0887",
+   "Every piece holds exactly {1}. Even if they don’t touch yet, those tiles are the same piece, so they will be marked with the same color."
+  ],
+  [
+   "T0905",
+   "These tiles are linked"
+  ],
+  [
+   "T0906",
+   "These tiles aren’t linked"
+  ],
+  [
+   "T0907",
+   "a link there"
+  ],
+  [
+   "T0908",
+   "These tiles are walled off, otherwise it would break a rule ({1})."
+  ],
+  [
+   "T0913",
+   "The solver tried these two clues in one piece, and the rules could not all be met that way. So they are in different pieces, and are walled off."
+  ],
+  [
+   "T0920",
+   "So the outlined edge is a link."
+  ],
+  [
+   "T0921",
+   "So the {1} outlined edges are links."
+  ],
+  [
+   "T0925",
+   "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle."
+  ],
+  [
+   "T0926",
+   "Gemini != delta"
+  ],
+  [
+   "T0927",
+   "Where to put this size"
+  ],
+  [
+   "T0933",
+   "Trivial case"
+  ],
+  [
+   "T0934",
+   "There is only one size possible with size separation, the whole puzzle is the piece."
+  ],
+  [
+   "T0936",
+   "There is only one shape possible with mingle shape, the whole puzzle is the piece."
+  ],
+  [
+   "T0938",
+   "There is only one size possible with heterogeneous, the whole puzzle is the piece."
+  ],
+  [
+   "T0939",
+   "Two possible sizes"
+  ],
+  [
+   "T0940",
+   "There are exactly two sizes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice."
+  ],
+  [
+   "T0941",
+   "Two shapes possible"
+  ],
+  [
+   "T0942",
+   "There are exactly two shapes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice."
+  ],
+  [
+   "T0945",
+   "Some of these shapes are known to be the same piece and some are known to be different pieces, so these edges must follow."
+  ],
+  [
+   "T0947",
+   "The solver just blindly tried every placement for this group that is in the bank shape. In every one these edges need to be the same."
+  ],
+  [
+   "T0948",
+   "The board has a choke point here, and only one choice for it keeps the remaining area possible with the size of the pieces."
+  ],
+  [
+   "T0949",
+   "We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution."
+  ],
+  [
+   "T0950",
+   "This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution."
+  ],
+  [
+   "T0951",
+   "The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution."
+  ],
+  [
+   "T0952",
+   "The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible these edges are the same."
+  ],
+  [
+   "T0954",
+   "The solver just blindly tried every way to place this piece. In all of them these edges are the same."
+  ],
+  [
+   "T0955",
+   "Same shape means same size"
+  ],
+  [
+   "T0957",
+   "Since Match forces each shape to be the same, that means each size is the same. Only some of those work with the whole board, and joining those would force it to break, so it’s a wall"
+  ],
+  [
+   "T0960",
+   "Only some piece sizes can still cover the whole board. These two groups can’t merge otherwise they would have a size that isn’t allowed."
+  ],
+  [
+   "T0991",
+   "a region closed in by walls has different amounts of roses of a type and roses of another type"
+  ],
+  [
+   "T0994",
+   "every piece has the same size and a part can’t fit in a way that allows that"
+  ],
+  [
+   "T0997",
+   "a piece can no longer be a shape that is in the shape bank"
+  ],
+  [
+   "T0998",
+   "a piece has no symbol yet and will never reach one"
+  ],
+  [
+   "T1000",
+   "a piece that must be a rectangle has no rectangle left, all of them got tested and failed"
+  ],
+  [
+   "T1001",
+   "a watchtower has no way to satisfy its number"
+  ],
+  [
+   "T1008",
+   "with Wally, every piece has at most two dead ends, and there are too many of those compared to the piece amount"
+  ],
+  [
+   "T1009",
+   "a compass piece can’t reach enough tiles on one of its sides (or enough tiles at all)"
+  ],
+  [
+   "T1010",
+   "a tile can’t be in the piece of a compass even if it must be"
+  ],
+  [
+   "T1014",
+   "a piece has no shape left that is still allowed from mingle shape"
+  ],
+  [
+   "T1016",
+   "every piece must have a hole inside, and there aren’t enough holes in the puzzle compared to the amount of pieces"
+  ],
+  [
+   "T1020",
+   "a piece can't reach as many tiles as the minimum asks for"
+  ],
+  [
+   "T1026",
+   "If a piece touches both a Gemini and a delta wall, we know the tiles on the other side of those are different pieces. So they must be walled off."
+  ],
+  [
+   "T1027",
+   "Can’t join"
+  ],
+  [
+   "T1029",
+   "Sizes allowed"
+  ],
+  [
+   "T1129",
+   "a group could not reach enough tiles to be big enough"
+  ],
+  [
+   "T1135",
+   "The solver just blindly checked every way to place this polyomino. Every single one that worked had these edges in common so they must be in a solution."
+  ],
+  [
+   "T1167",
+   "the areas closed in by walls need more (or fewer) pieces than the puzzle allows"
+  ],
+  [
+   "T1168",
+   "Closed in areas"
+  ],
+  [
+   "T1169",
+   "This area is closed in and known to have exactly as many pieces as we currently have. This means the pieces we currently have are all on their own, with walls between them."
+  ],
+  [
+   "T1170",
+   "The solver knows the minimum and maximum amount of total pieces in this puzzle. This closed in spot must be one piece to satisfy that."
+  ],
+  [
+   "T1171",
+   "a piece has no sizes left, all of them got ruled out"
+  ],
+  [
+   "T1173",
+   "The solver reduced the possible size of those two pieces, and none of those match. Since we know they have different size they are different pieces."
+  ],
+  [
+   "T1174",
+   "a piece has no shapes left, all of them got ruled out"
+  ],
+  [
+   "T1175",
+   "Can’t merge"
+  ],
+  [
+   "T1176",
+   "Those two groups when merged would form a shape we know isn’t allowed. They need to be walled off."
+  ],
+  [
+   "T1177",
+   "Closed in area"
+  ],
+  [
+   "T1198",
+   "<b>Windows:</b> Download the setup file for Windows which is <code>glimmith-setup.bat</code> and run it in the folder of your choosing. It will create a folder containing links that point to the puzzles you made and the puzzles you downloaded. If you do not trust blind code you can open it in a text editor, it is a few lines. After that you can open the folder created with the choose folder below and get all of the puzzles you have.<br><b>Linux:</b> Download the setup file for Linux then run <code>sh glimmith-setup.sh</code> in a terminal where you put the file. Same as Windows setup, after it will create a folder that you can open with the choose folder below to get all the puzzles you have."
+  ],
+  [
+   "T1226",
+   "Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color."
+  ],
+  [
+   "T1238",
+   "Two colors in group"
+  ],
+  [
+   "T0726",
+   "Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a wall."
+  ],
+  [
+   "T0733",
+   "Every compass also has a minimum size, and we are getting size limited. Making this edge a wall would force the total size to overflow, it must be a link."
+  ],
+  [
+   "T0932",
+   "The solver just blindly tried every way to place this area number. In every possibility this needs to be a wall."
+  ],
+  [
+   "T1239",
+   "There are exactly two colors, this allows the palisade to have way more impact since now the other side of walls must be the other color. With that in mind we only have one choice for this edge."
+  ],
+  [
+   "T0715",
+   "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was walled, one of those shapes will have no other place left, so the puzzle would be impossible."
+  ],
+  [
+   "T0537",
+   "Unique, exactly one tiling satisfies every rule.{1}{2}"
+  ],
+  [
+   "T1203",
+   "@echo off rem Makes the folder \"Glimmith puzzles\" here, with links to the Glimmith puzzles you downloaded and the ones you made. mkdir \"%~dp0Glimmith puzzles\" mklink /J \"%~dp0Glimmith puzzles\\downloaded\" \"C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\4160210\" mklink /J \"%~dp0Glimmith puzzles\\made\" \"%LOCALAPPDATA%\\Geri\\Saved\\workshop\""
+  ],
+  [
+   "T1208",
+   "#!/bin/sh # Makes the folder \"Glimmith puzzles\" here, with links to the Glimmith puzzles you downloaded and the ones you made. S=\"$HOME/.local/share/Steam/steamapps\" mkdir -p \"Glimmith puzzles\" ln -s \"$S/workshop/content/4160210\" \"Glimmith puzzles/downloaded\" ln -s \"$S/compatdata/4160210/pfx/drive_c/users/steamuser/AppData/Local/Geri/Saved/workshop\" \"Glimmith puzzles/made\""
+  ],
+  [
+   "T0536",
+   "Impossible, no tiling satisfies every rule.{1}{2}"
+  ],
+  [
+   "T0539",
+   "Not unique, found at least two different tilings. Differences are ringed below.{1}"
+  ],
+  [
+   "T0542",
+   "Not unique, exactly 2 different tilings, and these are all of them (the search finished). Differences are ringed below.{1}"
+  ],
+  [
+   "T0547",
+   "Not unique, {1} distinct tilings found{2}.{3}"
+  ],
+  [
+   "T1243",
+   "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was linked, one of those shapes will have no other place left, so the puzzle would be impossible."
+  ],
+  [
+   "T1244",
+   "Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a link."
+  ],
+  [
+   "T1245",
+   "Every compass also has a minimum size, and we are getting size limited. Making this edge a link would force the total size to overflow, it must be a wall."
+  ],
+  [
+   "T1246",
+   "The solver just blindly tried every way to place this area number. In every possibility this needs to be a link."
+  ],
+  [
+   "T0819",
+   "{1} puzzles say a custom rule in their description, so we assumed they use it and turned it on:"
+  ]
  ]
 }

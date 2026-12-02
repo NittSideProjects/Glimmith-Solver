@@ -2,29 +2,29 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 106 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 13.
+Left here: 0 to write, 0 to check again, 4 notes, 3 to put on the page. Done: 101.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
 ### T1174
 - what: message · WHY_TEXT › shape-range · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the shapes ruled out for a piece leave it no shape
-- new: 
+- now: a piece has no shapes left, all of them got ruled out
+- new: A piece has no shapes left, all of them got ruled out
 
 ### T1171
 - what: message · WHY_TEXT › size-range · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the sizes known for the tiles of a piece leave it no size
-- new: 
+- now: a piece has no sizes left, all of them got ruled out
+- new: A piece has no sizes left, all of them got ruled out
 
 ### T1166
 - what: message · WHY_TEXT › piece-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: no number of pieces fits all the rules and clues
-- new: 
+- new: =
 
 ### T1167
 - what: message · WHY_TEXT › piece-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the areas closed in by walls need more pieces than the puzzle allows, or fewer than it needs
-- new: 
+- now: the areas closed in by walls need more (or fewer) pieces than the puzzle allows
+- new: the areas closed in by walls need more (or less) pieces than the puzzle allows.
 
 ### T0330
 - what: message · WHY_TEXT › rose-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -39,12 +39,12 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0990
 - what: message · WHY_TEXT › rose-grow · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a piece cannot reach a rose it still needs
-- new: 
+- new: =
 
 ### T0991
 - what: message · WHY_TEXT › rose-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a region closed in by walls has the wrong number of roses
-- new: 
+- now: a region closed in by walls has different amounts of roses of a type and roses of another type
+- new: a region closed in by walls has different amount of roses of a type and roses of another type
 
 ### T0332
 - what: message · WHY_TEXT › rose-cut · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -59,7 +59,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0992
 - what: message · WHY_TEXT › gd-clash · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a gemini wall and a delta wall end up between the same two pieces
-- new: 
+- new: =
 
 ### T0334
 - what: message · WHY_TEXT › diff-clash · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -68,8 +68,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0335
 - what: message · WHY_TEXT › diff-small · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the few small pieces (one per shape) can not reach every difference wall
-- new: 
+- now: few pieces are allowed, and they cannot reach every difference wall in a mathematically correct way
+- new: Few pieces are allowed, and they cannot reach every difference wall in a mathematically correct way.
 
 ### T0336
 - what: message · WHY_TEXT › rose-cover · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -78,8 +78,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0337
 - what: message · WHY_TEXT › label · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: some tile can not belong to the piece of any symbol / number
-- new: 
+- now: some tile can not belong to any piece: every piece holds exactly one symbol, and every symbol is walled off or too far away from it
+- new: [explain]
 
 ### T0338
 - what: message · WHY_TEXT › box-hall · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
@@ -118,485 +118,430 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0345
 - what: message · WHY_TEXT › region-merge · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two groups must be one piece: as two pieces they would need more tiles than their closed-in region has
-- new: 
+- now: two groups that must merge for size reasons can’t merge
+- new: Two groups that must merge for size reasons can’t merge.
 
 ### T0994
 - what: message · WHY_TEXT › size-cut · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a part cut off by one tile can not be covered by pieces of the one size every piece has
-- new: 
+- now: every piece has the same size and a part can’t fit in a way that allows that
+- new: Every piece has the same size and a part can’t fit in a way that allows that.
 
 ### T0995
 - what: message · WHY_TEXT › stamp-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a polyomino does not fit the size rules or another symbol
-- new: 
+- new: =
 
 ### T0346
 - what: message · WHY_TEXT › stamp-shape · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: two different polyominoes end up in one piece
-- new: 
+- new: =
 
 ### T0996
 - what: message · WHY_TEXT › shape-fit · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a piece can no longer be the shape of its polyomino
-- new: 
+- new: =
 
 ### T0997
 - what: message · WHY_TEXT › bank-fit · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece can no longer be any shape of the bank
-- new: 
+- now: a piece can no longer be a shape that is in the shape bank
+- new: a piece can no longer be a shape that is in the shape bank
 
 ### T0347
 - what: message · WHY_TEXT › ban-fit · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: tiles that must share a piece already contain a banned shape
-- new: 
+- now: tiles that must share a piece will contain a banned shape
+- new: tiles that must share a piece will contain a banned shape
 
 ### T0348
 - what: message · WHY_TEXT › solitude-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: with Solitude every piece holds exactly one symbol, and the symbols on the grid do not allow that
-- new: 
+- new: [where? Should be covered by T0349 and T0998]
 
 ### T0349
 - what: message · WHY_TEXT › solitude-pair · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two symbols end up in one piece, but Solitude allows one symbol per piece
-- new: 
+- now: two symbols end up in one piece, but Solitude only allows one symbol per piece
+- new: two symbols end up in one piece, but Solitude only allows one symbol per piece
 
 ### T0998
 - what: message · WHY_TEXT › solitude-grow · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece has no symbol yet and cannot reach one
-- new: 
+- now: a piece has no symbol yet and will never reach one
+- new: a piece has no symbol yet and will never reach one
 
 ### T0999
 - what: message · WHY_TEXT › solitude-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a region closed in by walls does not hold one symbol per piece
-- new: 
+- new: [seems covered by T0349 and T0998]
 
 ### T0350
 - what: message · WHY_TEXT › area-hall · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: pieces that must differ in size (or share one size) need more tiles than their region has
-- new: 
+- now: pieces that must differ in size need more tiles than their region has
+- new: pieces that must differ in size need more tiles than their region has
 
 ### T0351
 - what: message · WHY_TEXT › boxy-fit · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with Boxy the tiles that must share a piece need a rectangle around them, and it has a hole or a wall in it
-- new: 
+- now: we need to fill a shape since boxy is active but there is a wall or hole in the way
+- new: We need to fill a shape since boxy is active but there is a wall or hole in the way
 
 ### T0352
 - what: message · WHY_TEXT › boxy-corner · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with Boxy walls run straight: at an inner corner no wall may end in the open or turn a corner
-- new: 
+- now: the walls at a corner force a bend that will never be filled. And as such breaks boxy
+- new: The walls at a corner force a bend that will never be filled. And in such break boxy
 
 ### T1000
 - what: message · WHY_TEXT › boxy-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece that must be a rectangle has no rectangle left to be
-- new: 
+- now: a piece that must be a rectangle has no rectangle left, all of them got tested and failed
+- new: a piece that must be a rectangle has no rectangle left, all of them got tested and failed
 
 ### T0353
 - what: message · WHY_TEXT › boxy-line · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: with Boxy a piece of a prime number of tiles can only be a 1 x n strip, and there is no room for one
-- new: 
+- new: =
 
 ### T0354
 - what: message · WHY_TEXT › nonbox-grow · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with Non-boxy a group that is a rectangle so far must grow, and it has no way to
-- new: 
-
-### T0355
-- what: message · WHY_TEXT › nonbox-fit · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with Non-boxy a group that is a rectangle so far is already as big as a piece can be
-- new: 
-
-### T0356
-- what: message · WHY_TEXT › nonbox-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with Non-boxy a region closed in by walls can only hold rectangles (a straight strip, or one piece that is a rectangle)
-- new: 
+- now: a group is forced to be a rectangle, and so breaks non-boxy
+- new: A group is forced to be a rectangle, and so break non-boxy
 
 ### T0357
 - what: message · WHY_TEXT › box-both · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: Boxy and Non-boxy together: every piece would have to be a rectangle and not be one
-- new: 
+- now: Trivial boxy and non-boxy together
+- new: Trivial boxy and non-boxy together
 
 ### T1001
 - what: message · WHY_TEXT › tower-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a watchtower counts more pieces than it can touch, or the walls and links decided round it leave no way to count its number
-- new: 
+- now: a watchtower has no way to satisfy its number
+- new: A watchtower has no way to satisfy it’s number
 
 ### T0358
 - what: message · WHY_TEXT › tower-wall · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the pieces round a watchtower that must all be different were forced together
-- new: 
+- now: the pieces around a watchtower that must all be different were forced to be together
+- new: the pieces around a watchtower that must all be different were forced to be together
 
 ### T0359
 - what: message · WHY_TEXT › tower-link · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the tiles round a watchtower that must be one piece were separated
-- new: 
+- now: the tiles around a watchtower that must be one piece were forced to be separated
+- new: the tiles around a watchtower that must be one piece were forced to be separated
 
 ### T1002
 - what: message · WHY_TEXT › tower-wrap · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a watchtower can only reach its number if one piece wraps round the corner, and no piece can be that big or find the way
-- new: 
+- new: =
 
 ### T0360
 - what: message · WHY_TEXT › bank-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the board can not be covered by pieces with the sizes of the shapes in the bank
-- new: 
+- new: =
 
 ### T1003
 - what: message · WHY_TEXT › bank-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a region closed in by walls can not be covered by pieces with the sizes of the shapes in the bank
-- new: 
-
-### T1004
-- what: message · WHY_TEXT › bank-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece has no placement of any bank shape left
-- new: 
+- new: =
 
 ### T0361
-- what: message · WHY_TEXT › bank-block · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: every shape of the bank holds a 2 x 2 block, and a tile has none within reach
-- new: 
+- what: message · WHY_TEXT › bank-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: a piece has no placement that would fit one of the bank shapes
+- new: [use T1004]
 
-### T0362
-- what: message · WHY_TEXT › bank-bend · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: every shape of the bank has a bend, and a tile has none within reach
-- new: 
-
-### T1005
+### T0364
 - what: message · WHY_TEXT › pal-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a palisade can not get its number of walls from the sides it has left
-- new: 
+- now: a palisade is forced to break its wall requirement
+- new: [use T1005]
 
 ### T1006
 - what: message · WHY_TEXT › pal-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a palisade needs a bigger piece than the size rules allow (or a 4 that is not alone)
-- new: 
-
-### T0364
-- what: message · WHY_TEXT › pal-two · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with only two pieces the walls round a palisade do not add up
-- new: 
-
-### T1007
-- what: message · WHY_TEXT › wally-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a tile would get 3 neighbours in its own piece (Wally: no T tetromino)
-- new: 
+- new: =
 
 ### T0365
-- what: message · WHY_TEXT › wally-two · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with only two pieces the walls round a tile do not add up (Wally)
-- new: 
+- what: message · WHY_TEXT › wally-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: a tile is forced to get 3 neighbors in its own piece, breaking wally
+- new: [use T1007]
 
 ### T0366
 - what: message · WHY_TEXT › gemini-anchor · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the two pieces of a gemini wall each have one straight line of that length, so the copy sends one onto the other: of the few ways that do, the others fail
-- new: 
+- now: the piece on a side of the Gemini wall contains something the other side can’t have
+- new: The piece on a side of the Gemini wall contain something the other side can’t have
 
 ### T1008
 - what: message · WHY_TEXT › wally-ends · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece is a path with two ends (Wally): it can not get a third end, or the ends already known use up every end the pieces can have
-- new: 
-
-### T0367
-- what: message · WHY_TEXT › gemini-line · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the two pieces of a gemini wall have the same straight lines: this line can only end with a length its twin can have
-- new: 
+- now: with Wally, every piece has at most two dead ends, and there are too many of those compared to the piece amount
+- new: with Wally, every piece has a most two dead ends, and there are too many of those compared to the piece amount
 
 ### T0368
 - what: message · WHY_TEXT › clue-join · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two clues can not be in different pieces
-- new: 
+- now: two clues that must be together are forced apart
+- new: two clues that must be together are forced apart
 
 ### T0369
 - what: message · WHY_TEXT › clue-apart · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two clues can not be in the same piece
-- new: 
+- now: two clues that are forced apart must be together
+- new: two clues that are forced apart must be together
 
 ### T0370
 - what: message · WHY_TEXT › hetero-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the board can not be split into pieces of all different sizes (Heterogeneous)
-- new: 
+- now: the board can not be split into pieces of all different sizes and will break Heterogeneous
+- new: the board can not be split into pieces of all different sizes and break will Heterogeneous
 
 ### T0371
 - what: message · WHY_TEXT › hetero-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two pieces would need the same size (Heterogeneous)
-- new: 
+- now: two pieces must have the same size and break Heterogeneous
+- new: two pieces must have the same size and break Heterogeneous
 
 ### T0372
 - what: message · WHY_TEXT › bri-vertex · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: four walls would meet at one corner (Bricky)
-- new: 
+- now: four walls are forced into the same corner and break bricky
+- new: Four walls are forced into the same corner and break bricky
 
 ### T0373
 - what: message · WHY_TEXT › loo-parity · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: an odd number of walls would meet at one corner (Loopy: the pieces must be two-colourable)
-- new: 
+- now: a corner is forced to have 3 walls and break loopy
+- new: A corner is forced to have 3 wall and break loopy
 
 ### T1009
 - what: message · WHY_TEXT › cmp-reach · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a compass piece could not reach enough tiles on one of its sides (or enough tiles at all)
-- new: 
+- now: a compass piece can’t reach enough tiles on one of its sides (or enough tiles at all)
+- new: a compass piece can’t reach enough tiles on one of its sides (or enough tiles at all)
 
 ### T0374
 - what: message · WHY_TEXT › cmp-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: no way is left for a compass piece to have all its numbers
-- new: 
+- now: no way is left for a compass piece to satisfy all of its numbers
+- new: no way is left for a compass piece to satisfy all of its numbers
 
 ### T0375
 - what: message · WHY_TEXT › cmp-crowd · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the compasses want more tiles than the board has for them (however they are split into pieces)
-- new: 
+- now: the compasses want more tiles than the board has for them
+- new: the compasses want more tiles than the board has for them
 
 ### T1010
 - what: message · WHY_TEXT › cmp-excl · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a tile can not be in the piece of a compass (assuming it is breaks something)
-- new: 
+- now: a tile can’t be in the piece of a compass even if it must be
+- new: a tile can’t be in the piece of a compass even if it must be
 
 ### T0376
 - what: message · WHY_TEXT › gemini-shape · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two different polyomino shapes are pinned on the two sides of a same-shape wall
-- new: 
+- now: two pieces that are different are on both sides of a gemini
+- new: Two pieces that are different are on both sides of a gemini
 
 ### T0377
 - what: message · WHY_TEXT › delta-shape · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the same polyomino shape is pinned on both sides of a different-shape wall
-- new: 
+- now: two pieces that are the same are on both sides of a delta (or difference more than 0) wall
+- new: Two pieces that are the same are on both sides of a delta (or difference more then 0) wall.
 
 ### T0378
 - what: message · WHY_TEXT › ban-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: every shape of a size the rules need contains a banned shape
-- new: 
+- new: =
 
 ### T1011
 - what: message · WHY_TEXT › stamp-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a polyomino has nowhere left to go
-- new: 
+- new: =
 
 ### T0380
 - what: message · WHY_TEXT › mingle-area-single · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: only one piece size is possible, so no two pieces may touch
-- new: 
-
-### T1012
-- what: message · WHY_TEXT › mingle-area-clash · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece has no size left that differs from all its neighbours
-- new: 
+- now: trivial one size allowed with size separation
+- new: Trivial one size allowed with size separation
 
 ### T0381
-- what: message · WHY_TEXT › mingle-area-pocket · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: tiles closed in by pieces of known size are too few for a piece of their own, and joining any of those pieces breaks Mingle Area
-- new: 
-
-### T1013
-- what: message · WHY_TEXT › mingle-area-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece of known size has no place left where it touches no other piece of that size
-- new: 
-
-### T0383
-- what: message · WHY_TEXT › gemini-iso · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the two pieces of a gemini wall can no longer be the same shape
-- new: 
+- what: message · WHY_TEXT › mingle-area-clash · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: a piece has no size left that is still allowed from size separation
+- new: [use T1012]
 
 ### T0384
 - what: message · WHY_TEXT › mingle-area-none · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: no piece can have an allowed size
-- new: 
+- new: =
 
 ### T0387
 - what: message · WHY_TEXT › mingle-area-parity · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with two sizes only, the neighbouring pieces cannot alternate
-- new: 
+- now: with two sizes only, neighbouring pieces can’t alternate
+- new: with two sizes only, neighbouring pieces can’t alternate
 
 ### T0388
 - what: message · WHY_TEXT › mingle-area-corner · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: with two sizes only, three pieces cannot meet at a corner
-- new: 
+- new: =
 
 ### T0389
 - what: message · WHY_TEXT › mingle-shape-single · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: only one piece shape is possible, so no two pieces may touch
-- new: 
+- now: trivial case of mingle shape with a single shape allowed
+- new: Trivial case of mingle shape with a single shape allowed
 
 ### T1014
 - what: message · WHY_TEXT › mingle-shape-clash · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece has no shape left that differs from all its neighbours
-- new: 
+- now: a piece has no shape left that is still allowed from mingle shape
+- new: a piece has no shape left that are still allowed from mingle shape
 
 ### T0390
 - what: message · WHY_TEXT › mingle-shape-none · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: no piece can have an allowed shape
-- new: 
+- new: =
 
 ### T0393
 - what: message · WHY_TEXT › mingle-shape-parity · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with two shapes only, the neighbouring pieces cannot alternate
-- new: 
+- now: with two shapes only, neighbouring pieces can’t alternate
+- new: with two shapes only, neighbouring pieces can’t alternate
 
 ### T0394
 - what: message · WHY_TEXT › mingle-shape-corner · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: with two shapes only, three pieces cannot meet at a corner
-- new: 
+- new: =
 
 ### T0395
 - what: message · WHY_TEXT › match-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: every piece must have the same size, and no size works for the whole board
-- new: 
+- new: Trivial case of size separation with a single size
 
 ### T0396
 - what: message · WHY_TEXT › match-fit · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: no single shape fits every group of tiles that belongs together
-- new: 
+- now: there isn’t a single shape that fits every group of tiles known
+- new: There isn’t a single shape that fits every group of tile known
 
 ### T1015
 - what: message · WHY_TEXT › match-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a region closed in by walls holds exactly one piece
-- new: 
+- new: There isn’t a single shape that fits every group of tile known in a closed region
 
 ### T0397
 - what: message · WHY_TEXT › match-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the one shape every piece must have has no place left
-- new: 
+- new: =
 
 ### T0398
 - what: message · WHY_TEXT › match-compass · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: every piece must have the same shape, and no shape can be the piece of every compass
-- new: 
+- now: compasses are contradictory with the possible match shapes
+- new: Compass are contradictory with the possible match shapes
 
 ### T1016
 - what: message · WHY_TEXT › match-hole · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece that closes around empty cells gives every piece that hole, and the board has too few such holes
-- new: 
+- now: every piece must have a hole inside, and there aren’t enough holes in the puzzle compared to the amount of pieces
+- new: [iirc, this rule was deemed useless and removed. Also check of other rules where removed to not have useless text in the page. If I am wrong and it still exist say : Every piece must have a hole inside, and there aren’t enough hole in the puzzle compared to the amount of pieces]
 
 ### T0399
 - what: message · WHY_TEXT › cross · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: two pieces must each join two parts, and the parts lie round the free area in the order A, B, A, B: the links would cross
-- new: 
+- now: two pieces can’t contain the tile they need without crossing, which isn’t possible
+- new: Two pieces can’t contain the tile they need without crossing, which isn’t possible
 
 ### T0401
 - what: message · WHY_TEXT › pair-join · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the two groups as different pieces lead to a contradiction, so they are one piece
-- new: 
+- new: =
 
 ### T0402
 - what: message · WHY_TEXT › mismatch-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: there are not enough different shapes to cover the board
-- new: 
+- new: =
 
 ### T1017
 - what: message · WHY_TEXT › mismatch-clash · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a piece has no shape left that the other pieces do not already use
-- new: 
+- new: =
 
 ### T0405
 - what: message · WHY_TEXT › mismatch-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the one shape this piece must have has no place left
-- new: 
+- now: the one shape this piece must have can't fit
+- new: the one shape this piece must have can't fit
 
 ### T0406
 - what: message · WHY_TEXT › mismatch-pair · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: pieces that must all differ have fewer shapes between them than there are pieces
-- new: 
+- new: pieces that must all differ don't have enough pieces to satisfy them all
 
 ### T0407
 - what: message · WHY_TEXT › match-mismatch · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: Match and Mismatch together allow only one piece, so the whole board is one piece
-- new: 
+- now: trivial case of match and mismatch together
+- new: trivial case of match and mismatch together
 
 ### T0408
 - what: message · WHY_TEXT › range-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the board can not be covered by pieces of the allowed sizes
-- new: 
+- new: =
 
 ### T1018
 - what: message · WHY_TEXT › range-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a region closed in by walls can not be covered by pieces of the allowed sizes
-- new: 
-
-### T1019
-- what: message · WHY_TEXT › min-grow · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece is smaller than the minimum and has only one way to grow
-- new: 
+- new: =
 
 ### T1020
 - what: message · WHY_TEXT › min-reach · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: a piece can not reach as many tiles as the minimum asks for
-- new: 
+- now: a piece can't reach as many tiles as the minimum asks for
+- new: a piece can't reach as many tiles as the minimum asks for
 
 ### T0409
 - what: message · WHY_TEXT › area-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the numbered pieces do not fit into the tiles of a region closed in by walls
-- new: 
+- now: the area numbers have no way to fit inside this closed in region
+- new: the area number have no way to fit inside this closed in region
 
 ### T0410
 - what: message · WHY_TEXT › area-sum · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the area numbers leave no (or too few) tiles for a piece without a number
-- new: 
+- now: the sum of all area numbers leave not enough tiles for pieces without numbers
+- new: the sum of all area number leave not enough tiles for pieces without numbers
 
 ### T0411
 - what: message · WHY_TEXT › bridge-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the tiles behind a single connection cannot be covered by whole pieces any other way
-- new: 
+- now: the board is held together here by a single connection, and with a wall or a link there the tiles on one side can not be covered by pieces of the allowed sizes
+- new: [explain]
 
 ### T0412
 - what: message · WHY_TEXT › euler-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the walls reaching the border or branching would make more pieces than the puzzle has
-- new: 
+- now: the walls touching the border or branching already go over 2*(amount of pieces - 1), the most the number of pieces allows
+- new: [explain]
 
 ### T0413
 - what: message · WHY_TEXT › colour-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: with so few pieces the walls colour the groups, and two groups of one colour have to be one piece
-- new: 
+- now: there are few pieces allowed and while in the process of assigning colors to each piece some of them have to be one piece even when in different color
+- new: there are few pieces allowed and while in the process of asigning colors to each piece some of them have to be one piece even when in different color
 
 ### T0414
 - what: message · WHY_TEXT › match-iso · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the equal pieces are mirror images / rotations of each other, which fixes which tile belongs to which piece
-- new: 
+- now: while trying to fit rotation and mirror images of pieces in match, some need to overlap, which makes it impossible
+- new: while trying to fit rotation and mirror images of pieces in match, some need to overlap, which makes it impossible
 
 ### T1224
 - what: message · WHY_TEXT › area-pair · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: two area numbers in one area closed in by walls need more tiles than the area has
-- new: 
+- new: =
 
 ### T0415
 - what: message · WHY_TEXT › area-region · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the numbered pieces of a region closed in by walls leave no other way
-- new: 
+- new: =
 
 ### T0416
 - what: message · WHY_TEXT › area-rel · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the walls that compare sizes leave a piece no size it can have
-- new: 
+- new: =
 
 ### T0417
 - what: message · WHY_TEXT › area-chain · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: the pieces on a chain of walls that compare sizes need more tiles than their region has
-- new: 
+- now: the chain of walls that compare sizes at minimum is already too big for the total region
+- new: the chain of wall that compare size at minimum is already too big for the total region
 
 ### T0418
 - what: message · WHY_TEXT › area-parity · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the walls that differ by N need an odd and an even number of tiles on the same piece
-- new: 
+- new: =
 
 ### T1021
 - what: message · WHY_TEXT › size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a piece can not have a size the size rules allow
-- new: 
+- new: =
 
 ### T1022
 - what: message · WHY_TEXT › wall-inside · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a wall runs inside one piece
-- new: 
+- new: =
 
 ### T0419
 - what: message · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
-- now: {1} (Heterogeneous: touching pieces differ in size too)
-- new: 
+- now: {1} (with Heterogeneous every size is used once, so touching pieces differ in size too)
+- new: [explain]
 
 ### T0420
 - what: message · deduceSolve › reason · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: contradictory walls
-- new: 
+- new: [where]
 
 ### T1023
 - what: message · deduceSolve › reason · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a deduction contradicted an earlier one{1}
-- new: 
+- new: [where]

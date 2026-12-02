@@ -2,7 +2,7 @@
 
 The Rules panel: adding a rule and the rule chips (including what it says when there are no rules).
 
-Left here: 0 to write, 0 to check again, 1 notes, 0 to put on the page. Done: 41.
+Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 42.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -193,8 +193,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0495
 - what: message · renderRuleChips · Built by the page while it runs, so it only shows in some situations.
-- now: Minimum {1} and Maximum {2}: every piece has {3} to {4} tiles{5}
-- new: [obsolete?shouldberange]
+- now: Range {1} - {2} {3}
+- new: Range {1} - {2} {5}
 
 ### T0496
 - what: message · renderRuleChips · Built by the page while it runs, so it only shows in some situations.

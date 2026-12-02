@@ -2,7 +2,7 @@
 
 The puzzle list at the top of the Puzzle Grid panel, its buttons, the Fast import box, the import report and the messages an import or export can show.
 
-Left here: 0 to write, 0 to check again, 1 notes, 1 to put on the page. Done: 113.
+Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 115.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -103,8 +103,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T1198
 - what: text (keep the <b>/<i> tags or drop them) · #fastSetup · In the Fast import box, which opens the first time you click Fast import, or with Folders….
-- now: <b>Windows:</b> double-click <code>glimmith-setup.bat</code>. Windows may warn that the file comes from the internet: choose "More info", then "Run anyway". You can open it in Notepad first, it is a few lines.<br><b>Linux:</b> in a terminal, in the folder where you put it, run <code>sh glimmith-setup.sh</code>. It looks for Steam in the usual places (the Flatpak one too).
-- new: <b>Windows:</b> Download the setup file for windows which is <code>glimmith-setup.bat</code> and run it in the folder of your choosing. It will create a folder containing links that points to the puzzles you made and the puzzles you downloaded. If you do not trust blind code you can open it in a text editor, it is 2 lines. After that you can open the folder created with the choose folder below and get all of the puzzles you have.<br><b>Linux:</b> Download the setup file for linux then run <code>sh glimmith-setup.sh</code> in a terminal where you put the file. Same as windows setup, after it will create a folder that you can open with the choose folder below to get all the puzzles you have.
+- now: <b>Windows:</b> Download the setup file for Windows which is <code>glimmith-setup.bat</code> and run it in the folder of your choosing. It will create a folder containing links that point to the puzzles you made and the puzzles you downloaded. If you do not trust blind code you can open it in a text editor, it is a few lines. After that you can open the folder created with the choose folder below and get all of the puzzles you have.<br><b>Linux:</b> Download the setup file for Linux then run <code>sh glimmith-setup.sh</code> in a terminal where you put the file. Same as Windows setup, after it will create a folder that you can open with the choose folder below to get all the puzzles you have.
+- new: <b>Windows:</b> Download the setup file for windows which is <code>glimmith-setup.bat</code> and run it in the folder of your choosing. It will create a folder containing links that points to the puzzles you made and the puzzles you downloaded. If you do not trust blind code you can open it in a text editor, it is a few lines. After that you can open the folder created with the choose folder below and get all of the puzzles you have.<br><b>Linux:</b> Download the setup file for linux then run <code>sh glimmith-setup.sh</code> in a terminal where you put the file. Same as windows setup, after it will create a folder that you can open with the choose folder below to get all the puzzles you have. [response : both. I changed it to a few line but also reduce the size of the code to it’s minimum. When I used it last time I was 2 lines, you can just add one comment line to explain what it does but don't do too much]
 
 ### T1201
 - what: text · #fastSetupBtn · In the Fast import box, which opens the first time you click Fast import, or with Folders….

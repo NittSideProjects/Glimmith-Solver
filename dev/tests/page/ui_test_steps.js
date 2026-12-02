@@ -81,7 +81,7 @@ async function solveAndWait($, maxMs){ $('solveBtn').click(); const t0 = Date.no
     if(!svg || !$('stepsCapText').textContent || !$('stepsCapTitle').textContent) bad.push(i);
     if(i < N){ if(w < prevWalls || l < prevLinks) okMono = false; prevWalls = w; prevLinks = l; }
     if(i < N && sw !== 0) bad.push('search at ' + i);
-    if(i < N && !/Step \d+ of \d+/.test($('stepsCounter').textContent)) bad.push('counter ' + i);
+    if(i < N && !/Step \d+ (?:out )?of \d+/.test($('stepsCounter').textContent)) bad.push('counter ' + i);
   }
   check(`walked all ${N} steps: every step has a board, a title and a description`, bad.length === 0, bad);
   check('walls and links only ever accumulate while stepping', okMono);
@@ -94,7 +94,7 @@ async function solveAndWait($, maxMs){ $('solveBtn').click(); const t0 = Date.no
     check('last step is not a "no tiling" fake: logic walls are a subset of the tiling', [...edgesOf(svg, 'wall')].every(k => want.has(k)));
   }
   check('the story never contradicts itself: the viewer showed several kinds of step or at least one rule', kinds.size >= 1, [...kinds]);
-  $('stepsPrev').click(); check('Previous goes back one step', /Step \d+ of/.test($('stepsCounter').textContent) && !$('stepsNext').disabled);
+  $('stepsPrev').click(); check('Previous goes back one step', /Step \d+ (?:out )?of/.test($('stepsCounter').textContent) && !$('stepsNext').disabled);
   key(window, 'ArrowLeft'); const afterLeft = $('stepsCounter').textContent; key(window, 'ArrowRight'); const afterRight = $('stepsCounter').textContent;
   check('arrow keys move the steps (left back, right forward)', afterLeft !== afterRight, [afterLeft, afterRight]);
   key(window, 'Home'); check('Home goes to the start', /Start/.test($('stepsCounter').textContent));

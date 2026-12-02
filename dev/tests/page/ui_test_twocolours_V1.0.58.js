@@ -33,7 +33,7 @@ const BLUE = '#3f8fd2', ORANGE = '#e39a3b';
     check(`${mode}: solved, unique`, /^Unique/.test($('solverStatus').textContent), $('solverStatus').textContent);
     $('stepsBtn').click();
     for(let i = 0; i < 1500; i++){ await sleep(100); if(!$('stepsViewer').hidden) break; }
-    check(`${mode}: the start text explains the two colours`, mode === 'loopy' ? /blue for the tiles next to the outside/.test($('stepsCapText').textContent) : /two pieces at most/.test($('stepsCapText').textContent), $('stepsCapText').textContent.slice(0, 120));
+    check(`${mode}: the start text (V1.0.65: the author's short text for every puzzle)`, /Go step by step/.test($('stepsCapText').textContent), $('stepsCapText').textContent);
     if(mode === 'loopy') check('loopy: the start text does not say that one colour is one piece', !/share a colour are in one piece/.test($('stepsCapText').textContent));
     const n = +(/(\d+) step/.exec($('stepsCounter').textContent) || [0, 0])[1];
     const tiles = () => { const m = new Map(); doc.querySelectorAll('#stepsGrid rect[data-color]').forEach(r => m.set(`${Math.round(+r.getAttribute('x'))},${Math.round(+r.getAttribute('y'))}`, r.getAttribute('data-color'))); return m; };

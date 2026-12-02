@@ -168,12 +168,12 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0536
 - what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
-- now: Impossible — no tiling satisfies every rule.{1}{2}
+- now: Impossible, no tiling satisfies every rule.{1}{2}
 - new: =
 
 ### T0537
 - what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
-- now: Unique — exactly one tiling satisfies every rule.{1}{2}
+- now: Unique, exactly one tiling satisfies every rule.{1}{2}
 - new: =
 
 ### T0538
@@ -183,7 +183,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0539
 - what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
-- now: Not unique — found at least two different tilings. Differences are ringed below.{1}
+- now: Not unique, found at least two different tilings. Differences are ringed below.{1}
 - new: =
 
 ### T0540
@@ -198,7 +198,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0542
 - what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
-- now: Not unique — exactly 2 different tilings, and these are all of them (the search finished). Differences are ringed below.{1}
+- now: Not unique, exactly 2 different tilings, and these are all of them (the search finished). Differences are ringed below.{1}
 - new: =
 
 ### T0545
@@ -213,7 +213,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0547
 - what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
-- now: Not unique — {1} distinct tilings found{2}.{3}
+- now: Not unique, {1} distinct tilings found{2}.{3}
 - new: =
 
 ### T0548

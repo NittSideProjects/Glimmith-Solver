@@ -55,11 +55,11 @@ function board(seed, mp, wp, W = 6, H = 4){                         // planted t
     // every "(part k of N)" is followed by "(part k+1 of N)" with the same title, until k = N; no run restarts at part 1 under the same title
     let ok = true, prevBase = null, prevK = 0, prevN = 0;
     titles.forEach((t, i) => {
-      const m = /^(.*) \(part (\d+) of (\d+)\)$/.exec(t);
+      const m = /^(.*) \(part (\d+) (?:of|\/) (\d+)\)$/.exec(t);   // V1.0.65: the author's 'part k / N'
       if(m){ const base = m[1], k = +m[2], n = +m[3];
         if(k === 1){ if(prevBase === base && prevK === prevN && prevN > 0) ok = false; runs++; longest = Math.max(longest, n); }
         else if(!(prevBase === base && prevK === k - 1 && prevN === n)) ok = false;
-        if(k > 1 && !/same deduction/i.test(texts[i])) ok = false;
+        if(k > 1 && !/same deduction|same logic/i.test(texts[i])) ok = false;   // V1.0.65: the author's text
         prevBase = base; prevK = k; prevN = n;
       } else { if(prevK && prevK !== prevN) ok = false; if(prevBase === t && prevK === prevN && prevN > 0) ok = false; prevBase = t; prevK = 0; prevN = 0; }
     });

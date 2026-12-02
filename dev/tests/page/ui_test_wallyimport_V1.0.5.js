@@ -44,7 +44,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   for(let i = 0; i < 300; i++){ await sleep(100); if(!$('stepsViewer').hidden) break; }
   const nSteps = +((/(\d+) step/.exec($('stepsCounter').textContent) || [0, 0])[1]); const titles = new Set();
   for(let i = 1; i < nSteps; i++){ $('stepsNext').click(); await sleep(2); titles.add($('stepsCapTitle').textContent); }
-  check('step viewer works on the solved puzzle (Gemini steps among them)', nSteps > 10 && [...titles].some(t => /Gemini/.test(t)), [...titles]);
+  check('step viewer works on the solved puzzle (Gemini steps among them)', nSteps > 10 && [...titles].some(t => /Gemini|Both contain same parts|Tried every placement/.test(t)), [...titles]);
   if(process.env.SHOW) console.log(nSteps, 'steps', [...titles].join(' | '));
   check('no script errors', errors.length === 0, errors);
   console.log(`wallyimport V1.0.5 UI: ${pass} passed, ${fail} failed`);

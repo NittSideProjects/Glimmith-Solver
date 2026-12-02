@@ -373,7 +373,7 @@
       <div id="fastImportBox" class="fast-import" hidden>
         <p id="fastImportIntro"></p>
         <div class="fast-setup" id="fastSetup">
-          <p><b>Windows:</b> double-click <code>glimmith-setup.bat</code>. Windows may warn that the file comes from the internet: choose "More info", then "Run anyway". You can open it in Notepad first, it is a few lines.<br><b>Linux:</b> in a terminal, in the folder where you put it, run <code>sh glimmith-setup.sh</code>. It looks for Steam in the usual places (the Flatpak one too).</p>
+          <p><b>Windows:</b> Download the setup file for Windows which is <code>glimmith-setup.bat</code> and run it in the folder of your choosing. It will create a folder containing links that point to the puzzles you made and the puzzles you downloaded. If you do not trust blind code you can open it in a text editor, it is a few lines. After that you can open the folder created with the choose folder below and get all of the puzzles you have.<br><b>Linux:</b> Download the setup file for Linux then run <code>sh glimmith-setup.sh</code> in a terminal where you put the file. Same as Windows setup, after it will create a folder that you can open with the choose folder below to get all the puzzles you have.</p>
           <div class="fast-row" data-slot="both">
             <div><span class="fast-status" id="fastStatus_both"></span></div>
             <span><button type="button" class="subtle" id="fastSetupBtn">Setup file for Windows</button> <button type="button" class="subtle" id="fastSetupShBtn">Setup file for Linux</button> <button type="button" class="subtle" id="fastPick_both">Choose folder…</button></span>
@@ -596,7 +596,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
   function makeGrid(w,h,val){ return Array.from({length:h}, () => Array.from({length:w}, () => val)); }
 
-  // ================= SOLVER CORE (pure, unit-tested separately; v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
+  // ================= SOLVER CORE (pure, unit-tested separately; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
 
   // ---- shape symmetry helpers ----
 
@@ -2565,22 +2565,22 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   //       stopScan() (return true to skip straight to the final stage)
   // what each 'impossible' tag means (shown when the deduction proves there is no tiling)
   const WHY_TEXT = {
-    'shape-range': 'the shapes ruled out for a piece leave it no shape',
-    'size-range': 'the sizes known for the tiles of a piece leave it no size',
+    'shape-range': `a piece has no shapes left, all of them got ruled out`,
+    'size-range': `a piece has no sizes left, all of them got ruled out`,
     'piece-count': 'no number of pieces fits all the rules and clues',
-    'piece-region': 'the areas closed in by walls need more pieces than the puzzle allows, or fewer than it needs',
+    'piece-region': `the areas closed in by walls need more (or fewer) pieces than the puzzle allows`,
     'rose-count': `rose windows are uneven, there are more of one type.`,
     'rose-pair': `two roses of the same type are forced to be in one piece`,
     'rose-grow': 'a piece cannot reach a rose it still needs',
     'rose-reach': 'a piece cannot reach a rose it still needs',
-    'rose-region': 'a region closed in by walls has the wrong number of roses',
+    'rose-region': `a region closed in by walls has different amounts of roses of a type and roses of another type`,
     'rose-cut': `more rose pieces must squeeze through a narrow passage than that passage has tiles`,
     'area-place': `an area number has no place left to satisfy it's size`,
     'gd-clash': 'a gemini wall and a delta wall end up between the same two pieces',
     'diff-clash': `two piece are forced to go over two difference walls, and those two have different numbers`,
-    'diff-small': 'the few small pieces (one per shape) can not reach every difference wall',
+    'diff-small': `few pieces are allowed, and they cannot reach every difference wall in a mathematically correct way`,
     'rose-cover': `the rose groups can't be split into pieces with one rose of every type`,
-    'label': 'some tile can not belong to the piece of any symbol / number',
+    'label': `some tile can not belong to any piece: every piece holds exactly one symbol, and every symbol is walled off or too far away from it`,
     'box-hall': `There is a group of n tiles that can only hold n-1 possible rectangle shapes, one of them will break`,
     'box-all': `the total puzzle area tells us every rectangle that can be used must be used, but one of them has no placement left`,
     'place-probe': `an area number (or its copy across a gemini) has no possible way to be placed`,
@@ -2588,103 +2588,102 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     'mismatch-hall': `There is a group of n tiles that can only hold n-1 possible shapes, one of them will break`,
     'cmp-box': 'no rectangle fits the numbers of a compass',
     'gemini-place': `a shape near a gemini is a shape that the other side can't be, or a delta that the other side must be`,
-    'region-merge': 'two groups must be one piece: as two pieces they would need more tiles than their closed-in region has',
-    'size-cut': 'a part cut off by one tile can not be covered by pieces of the one size every piece has',
+    'region-merge': `two groups that must merge for size reasons can’t merge`,
+    'size-cut': `every piece has the same size and a part can’t fit in a way that allows that`,
     'stamp-size': 'a polyomino does not fit the size rules or another symbol',
     'stamp-shape': 'two different polyominoes end up in one piece',
     'shape-fit': 'a piece can no longer be the shape of its polyomino',
-    'bank-fit': 'a piece can no longer be any shape of the bank',
-    'ban-fit': 'tiles that must share a piece already contain a banned shape',
+    'bank-fit': `a piece can no longer be a shape that is in the shape bank`,
+    'ban-fit': `tiles that must share a piece will contain a banned shape`,
     'solitude-count': 'with Solitude every piece holds exactly one symbol, and the symbols on the grid do not allow that',
-    'solitude-pair': 'two symbols end up in one piece, but Solitude allows one symbol per piece',
-    'solitude-grow': 'a piece has no symbol yet and cannot reach one',
-    'solitude-reach': 'a piece has no symbol yet and cannot reach one',
+    'solitude-pair': `two symbols end up in one piece, but Solitude only allows one symbol per piece`,
+    'solitude-grow': `a piece has no symbol yet and will never reach one`,
+    'solitude-reach': `a piece has no symbol yet and will never reach one`,
     'solitude-region': 'a region closed in by walls does not hold one symbol per piece',
-    'area-hall': 'pieces that must differ in size (or share one size) need more tiles than their region has',
-    'boxy-fit': 'with Boxy the tiles that must share a piece need a rectangle around them, and it has a hole or a wall in it',
-    'boxy-corner': 'with Boxy walls run straight: at an inner corner no wall may end in the open or turn a corner',
-    'boxy-place': 'a piece that must be a rectangle has no rectangle left to be',
+    'area-hall': `pieces that must differ in size need more tiles than their region has`,
+    'boxy-fit': `we need to fill a shape since boxy is active but there is a wall or hole in the way`,
+    'boxy-corner': `the walls at a corner force a bend that will never be filled. And as such breaks boxy`,
+    'boxy-place': `a piece that must be a rectangle has no rectangle left, all of them got tested and failed`,
     'boxy-line': 'with Boxy a piece of a prime number of tiles can only be a 1 x n strip, and there is no room for one',
-    'nonbox-grow': 'with Non-boxy a group that is a rectangle so far must grow, and it has no way to',
-    'nonbox-fit': 'with Non-boxy a group that is a rectangle so far is already as big as a piece can be',
-    'nonbox-region': 'with Non-boxy a region closed in by walls can only hold rectangles (a straight strip, or one piece that is a rectangle)',
-    'box-both': 'Boxy and Non-boxy together: every piece would have to be a rectangle and not be one',
-    'tower-count': 'a watchtower counts more pieces than it can touch, or the walls and links decided round it leave no way to count its number',
-    'tower-wall': 'the pieces round a watchtower that must all be different were forced together',
-    'tower-link': 'the tiles round a watchtower that must be one piece were separated',
+    'nonbox-grow': `a group is forced to be a rectangle, and so breaks non-boxy`,
+    'nonbox-fit': `a group is forced to be a rectangle, and so breaks non-boxy`,
+    'nonbox-region': `a group is forced to be a rectangle, and so breaks non-boxy`,
+    'box-both': `Trivial boxy and non-boxy together`,
+    'tower-count': `a watchtower has no way to satisfy its number`,
+    'tower-wall': `the pieces around a watchtower that must all be different were forced to be together`,
+    'tower-link': `the tiles around a watchtower that must be one piece were forced to be separated`,
     'tower-wrap': 'a watchtower can only reach its number if one piece wraps round the corner, and no piece can be that big or find the way',
     'bank-count': 'the board can not be covered by pieces with the sizes of the shapes in the bank',
     'bank-region': 'a region closed in by walls can not be covered by pieces with the sizes of the shapes in the bank',
-    'bank-place': 'a piece has no placement of any bank shape left',
-    'bank-block': 'every shape of the bank holds a 2 x 2 block, and a tile has none within reach',
-    'bank-bend': 'every shape of the bank has a bend, and a tile has none within reach',
-    'pal-count': 'a palisade can not get its number of walls from the sides it has left',
+    'bank-place': `a piece has no placement that would fit one of the bank shapes`,
+    'bank-block': `a piece has no placement that would fit one of the bank shapes`,
+    'bank-bend': `a piece has no placement that would fit one of the bank shapes`,
+    'pal-count': `a palisade is forced to break its wall requirement`,
     'pal-size': 'a palisade needs a bigger piece than the size rules allow (or a 4 that is not alone)',
-    'pal-two': 'with only two pieces the walls round a palisade do not add up',
-    'wally-count': 'a tile would get 3 neighbours in its own piece (Wally: no T tetromino)',
-    'wally-two': 'with only two pieces the walls round a tile do not add up (Wally)',
-    'gemini-anchor': 'the two pieces of a gemini wall each have one straight line of that length, so the copy sends one onto the other: of the few ways that do, the others fail',
-    'wally-ends': 'a piece is a path with two ends (Wally): it can not get a third end, or the ends already known use up every end the pieces can have',
-    'gemini-line': 'the two pieces of a gemini wall have the same straight lines: this line can only end with a length its twin can have',
-    'clue-join': 'two clues can not be in different pieces',
-    'clue-apart': 'two clues can not be in the same piece',
-    'hetero-count': 'the board can not be split into pieces of all different sizes (Heterogeneous)',
-    'hetero-size': 'two pieces would need the same size (Heterogeneous)',
-    'bri-vertex': 'four walls would meet at one corner (Bricky)',
-    'loo-parity': 'an odd number of walls would meet at one corner (Loopy: the pieces must be two-colourable)',
-    'cmp-reach': 'a compass piece could not reach enough tiles on one of its sides (or enough tiles at all)',
-    'cmp-place': 'no way is left for a compass piece to have all its numbers',
-    'cmp-crowd': 'the compasses want more tiles than the board has for them (however they are split into pieces)',
-    'cmp-excl': 'a tile can not be in the piece of a compass (assuming it is breaks something)',
-    'gemini-shape': 'two different polyomino shapes are pinned on the two sides of a same-shape wall',
-    'delta-shape': 'the same polyomino shape is pinned on both sides of a different-shape wall',
+    'pal-two': `a palisade is forced to break its wall requirement`,
+    'wally-count': `a tile is forced to get 3 neighbors in its own piece, breaking wally`,
+    'wally-two': `a tile is forced to get 3 neighbors in its own piece, breaking wally`,
+    'gemini-anchor': `the piece on a side of the Gemini wall contains something the other side can’t have`,
+    'wally-ends': `with Wally, every piece has at most two dead ends, and there are too many of those compared to the piece amount`,
+    'gemini-line': `the piece on a side of the Gemini wall contains something the other side can’t have`,
+    'clue-join': `two clues that must be together are forced apart`,
+    'clue-apart': `two clues that are forced apart must be together`,
+    'hetero-count': `the board can not be split into pieces of all different sizes and will break Heterogeneous`,
+    'hetero-size': `two pieces must have the same size and break Heterogeneous`,
+    'bri-vertex': `four walls are forced into the same corner and break bricky`,
+    'loo-parity': `a corner is forced to have 3 walls and break loopy`,
+    'cmp-reach': `a compass piece can’t reach enough tiles on one of its sides (or enough tiles at all)`,
+    'cmp-place': `no way is left for a compass piece to satisfy all of its numbers`,
+    'cmp-crowd': `the compasses want more tiles than the board has for them`,
+    'cmp-excl': `a tile can’t be in the piece of a compass even if it must be`,
+    'gemini-shape': `two pieces that are different are on both sides of a gemini`,
+    'delta-shape': `two pieces that are the same are on both sides of a delta (or difference more than 0) wall`,
     'ban-size': 'every shape of a size the rules need contains a banned shape',
     'stamp-place': 'a polyomino has nowhere left to go',
-    'mingle-area-single': 'only one piece size is possible, so no two pieces may touch',
-    'mingle-area-clash': 'a piece has no size left that differs from all its neighbours',
-    'mingle-area-pocket': 'tiles closed in by pieces of known size are too few for a piece of their own, and joining any of those pieces breaks Mingle Area',
-    'mingle-area-place': 'a piece of known size has no place left where it touches no other piece of that size',
-    'gemini-iso': 'the two pieces of a gemini wall can no longer be the same shape',
+    'mingle-area-single': `trivial one size allowed with size separation`,
+    'mingle-area-clash': `a piece has no size left that is still allowed from size separation`,
+    'mingle-area-pocket': `a piece has no size left that is still allowed from size separation`,
+    'mingle-area-place': `a piece has no size left that is still allowed from size separation`,
+    'gemini-iso': `two pieces that are different are on both sides of a gemini`,
     'mingle-area-none': 'no piece can have an allowed size',
-    'mingle-area-parity': 'with two sizes only, the neighbouring pieces cannot alternate',
+    'mingle-area-parity': `with two sizes only, neighbouring pieces can’t alternate`,
     'mingle-area-corner': 'with two sizes only, three pieces cannot meet at a corner',
-    'mingle-shape-single': 'only one piece shape is possible, so no two pieces may touch',
-    'mingle-shape-clash': 'a piece has no shape left that differs from all its neighbours',
+    'mingle-shape-single': `trivial case of mingle shape with a single shape allowed`,
+    'mingle-shape-clash': `a piece has no shape left that is still allowed from mingle shape`,
     'mingle-shape-none': 'no piece can have an allowed shape',
-    'mingle-shape-parity': 'with two shapes only, the neighbouring pieces cannot alternate',
+    'mingle-shape-parity': `with two shapes only, neighbouring pieces can’t alternate`,
     'mingle-shape-corner': 'with two shapes only, three pieces cannot meet at a corner',
     'match-size': 'every piece must have the same size, and no size works for the whole board',
-    'match-fit': 'no single shape fits every group of tiles that belongs together',
+    'match-fit': `there isn’t a single shape that fits every group of tiles known`,
     'match-region': 'a region closed in by walls holds exactly one piece',
     'match-place': 'the one shape every piece must have has no place left',
-    'match-compass': 'every piece must have the same shape, and no shape can be the piece of every compass',
-    'match-hole': 'a piece that closes around empty cells gives every piece that hole, and the board has too few such holes',
-    'cross': 'two pieces must each join two parts, and the parts lie round the free area in the order A, B, A, B: the links would cross',
+    'match-compass': `compasses are contradictory with the possible match shapes`,
+    'match-hole': `every piece must have a hole inside, and there aren’t enough holes in the puzzle compared to the amount of pieces`,
+    'cross': `two pieces can’t contain the tile they need without crossing, which isn’t possible`,
     'pair-join': 'the two groups as different pieces lead to a contradiction, so they are one piece',
     'mismatch-count': 'there are not enough different shapes to cover the board',
     'mismatch-clash': 'a piece has no shape left that the other pieces do not already use',
-    'mismatch-place': 'the one shape this piece must have has no place left',
+    'mismatch-place': `the one shape this piece must have can't fit`,
     'mismatch-pair': 'pieces that must all differ have fewer shapes between them than there are pieces',
-    'match-mismatch': 'Match and Mismatch together allow only one piece, so the whole board is one piece',
+    'match-mismatch': `trivial case of match and mismatch together`,
     'range-count': 'the board can not be covered by pieces of the allowed sizes',
     'range-region': 'a region closed in by walls can not be covered by pieces of the allowed sizes',
-    'min-grow': 'a piece is smaller than the minimum and has only one way to grow',
-    'min-reach': 'a piece can not reach as many tiles as the minimum asks for',
-    'area-count': 'the numbered pieces do not fit into the tiles of a region closed in by walls',
-    'area-sum': 'the area numbers leave no (or too few) tiles for a piece without a number',
-    'bridge-count': 'the tiles behind a single connection cannot be covered by whole pieces any other way',
-    'euler-count': 'the walls reaching the border or branching would make more pieces than the puzzle has',
-    'colour-count': 'with so few pieces the walls colour the groups, and two groups of one colour have to be one piece',
-    'match-iso': 'the equal pieces are mirror images / rotations of each other, which fixes which tile belongs to which piece',
+    'min-reach': `a piece can't reach as many tiles as the minimum asks for`,
+    'area-count': `the area numbers have no way to fit inside this closed in region`,
+    'area-sum': `the sum of all area numbers leave not enough tiles for pieces without numbers`,
+    'bridge-count': `the board is held together here by a single connection, and with a wall or a link there the tiles on one side can not be covered by pieces of the allowed sizes`,
+    'euler-count': `the walls touching the border or branching already go over 2*(amount of pieces - 1), the most the number of pieces allows`,
+    'colour-count': `there are few pieces allowed and while in the process of assigning colors to each piece some of them have to be one piece even when in different color`,
+    'match-iso': `while trying to fit rotation and mirror images of pieces in match, some need to overlap, which makes it impossible`,
     'area-pair': 'two area numbers in one area closed in by walls need more tiles than the area has',
     'area-region': 'the numbered pieces of a region closed in by walls leave no other way',
     'area-rel': 'the walls that compare sizes leave a piece no size it can have',
-    'area-chain': 'the pieces on a chain of walls that compare sizes need more tiles than their region has',
+    'area-chain': `the chain of walls that compare sizes at minimum is already too big for the total region`,
     'area-parity': 'the walls that differ by N need an odd and an even number of tiles on the same piece',
     'size': 'a piece can not have a size the size rules allow',
     'wall-inside': 'a wall runs inside one piece'
   };
-  for(const k of Object.keys(WHY_TEXT)) if(k.startsWith('mingle-area-')) WHY_TEXT['hetero-' + k.slice(12)] = WHY_TEXT[k].replace('Mingle Area', 'Heterogeneous') + ' (Heterogeneous: touching pieces differ in size too)';   // v90
+  for(const k of Object.keys(WHY_TEXT)) if(k.startsWith('mingle-area-')) WHY_TEXT['hetero-' + k.slice(12)] = `${WHY_TEXT[k].replace('Mingle Area', 'Heterogeneous')} (with Heterogeneous every size is used once, so touching pieces differ in size too)`;   // v90
   // v114: the shared step each rule tag belongs to, and the rule that supplied the fact (for one step name per shared step: needs the author's approval)
   const RULE_FAMILY = {'grow': ['grow', 'size'], 'min-grow': ['grow', 'minimum'], 'rose-grow': ['grow', 'roses'], 'solitude-grow': ['grow', 'solitude'], 'nonbox-grow': ['grow', 'non-boxy'], 'reach': ['reach', 'size'], 'min-reach': ['reach', 'minimum'], 'rose-reach': ['reach', 'roses'], 'solitude-reach': ['reach', 'solitude'], 'cmp-reach': ['reach', 'compasses'], 'range-region': ['region', 'size'], 'bank-region': ['region', 'bank'], 'rose-region': ['region', 'roses'], 'solitude-region': ['region', 'solitude'], 'match-region': ['region', 'match'], 'piece-region': ['region', 'piece-count'], 'region-apart': ['region', 'region-count'], 'area-region': ['region', 'area-numbers'], 'area-pair': ['region', 'area-numbers'], 'nonbox-region': ['region', 'non-boxy'], 'stamp-place': ['place', 'polyomino'], 'bank-place': ['place', 'bank'], 'match-place': ['place', 'match'], 'mismatch-place': ['place', 'mismatch'], 'boxy-place': ['place', 'boxy'], 'gemini-place': ['place', 'gemini'], 'area-place': ['place', 'area-numbers'], 'cmp-place': ['place', 'compasses'], 'cmp-box': ['place', 'compasses'], 'mingle-area-place': ['place', 'mingle-area'], 'bri-three': ['corner', 'bricky'], 'bri-pinch': ['corner', 'bricky'], 'bri-vertex': ['corner', 'bricky'], 'loo-three': ['corner', 'loopy'], 'loo-corner': ['corner', 'loopy'], 'loo-outline': ['corner', 'loopy'], 'pal-wall': ['corner', 'palisades'], 'pal-link': ['corner', 'palisades'], 'wally-wall': ['corner', 'wally'], 'wally-link': ['corner', 'wally']};
   const RULE_TAGS = new Set(['clue-join', 'clue-apart', 'hetero-count', 'hetero-size', 'hetero-single', 'hetero-clash', 'hetero-pocket', 'hetero-place', 'hetero-connect', 'hetero-none', 'hetero-link', 'hetero-merge', 'hetero-parity', 'hetero-corner', 'rose-count', 'rose-pair', 'rose-grow', 'rose-reach', 'rose-region', 'rose-cut', 'cmp-budget', 'diff-clash', 'diff-small', 'rose-cover', 'label', 'box-hall', 'box-all', 'place-probe', 'two-piece', 'mismatch-hall', 'cmp-box', 'gemini-place', 'region-merge', 'size-cut', 'area-place', 'gd-clash', 'stamp-size', 'stamp-shape', 'shape-fit', 'bank-fit', 'stamp-pair', 'stamp-place', 'mingle-area-single', 'mingle-area-clash', 'mingle-area-pocket', 'mingle-area-place', 'gemini-iso', 'mingle-area-none', 'mingle-area-link', 'mingle-area-merge', 'mingle-area-parity', 'mingle-area-corner', 'mingle-shape-single', 'mingle-shape-clash', 'mingle-shape-none', 'mingle-shape-link', 'mingle-shape-merge', 'mingle-shape-parity', 'mingle-shape-corner', 'match-size', 'match-fit', 'match-region', 'match-place', 'match-compass', 'match-hole', 'cross', 'pair-apart', 'pair-join', 'mismatch-count', 'mismatch-stamp', 'mismatch-link', 'mismatch-clash', 'mismatch-place', 'mismatch-pair', 'match-mismatch', 'range-count', 'range-region', 'min-grow', 'min-reach', 'area-count', 'area-region', 'area-rel', 'area-chain', 'area-parity', 'ban-fit', 'ban-size', 'gemini-shape', 'delta-shape', 'area-hall', 'solitude-count', 'solitude-pair', 'solitude-grow', 'solitude-reach', 'solitude-region', 'boxy-fit', 'boxy-corner', 'boxy-place', 'boxy-line', 'boxy-fill', 'nonbox-grow', 'nonbox-fit', 'nonbox-region', 'box-both', 'tower-count', 'tower-wall', 'tower-link', 'tower-wrap', 'bank-count', 'bank-region', 'bank-place', 'bank-block', 'bank-bend', 'pal-count', 'pal-wall', 'pal-link', 'pal-pair', 'pal-size', 'pal-two', 'wally-wall', 'wally-link', 'wally-count', 'wally-two', 'gemini-anchor', 'wally-ends', 'wally-line', 'gemini-line', 'bri-three', 'bri-pinch', 'bri-vertex', 'loo-outline', 'loo-three', 'loo-corner', 'loo-color', 'loo-pal', 'loo-parity', 'cmp-block', 'cmp-reach', 'cmp-wrap', 'cmp-place', 'cmp-crowd', 'cmp-excl', 'area-sum', 'bridge-count', 'euler-count', 'colour-count', 'match-iso', 'piece-count', 'piece-region', 'size-range', 'shape-range', 'region-apart', 'area-pair']);
@@ -12677,7 +12676,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     if(sizeRules.precision != null) entries.push(['precision', `Precision = ${sizeRules.precision}`]);
     if(sizeRules.min != null && sizeRules.max != null){
       const empty = sizeRules.min > sizeRules.max;
-      entries.push(['range', `Range ${sizeRules.min}\u2013${sizeRules.max}`, `Minimum ${sizeRules.min} and Maximum ${sizeRules.max}: every piece has ${sizeRules.min} to ${sizeRules.max} tiles` + (empty ? ` (empty: the minimum is above the maximum)` : ''), empty]);
+      entries.push(['range', `Range ${sizeRules.min}\u2013${sizeRules.max}`, `Range ${sizeRules.min} - ${sizeRules.max} ${empty ? ` (empty: the minimum is above the maximum)` : ''}`, empty]);
     } else {
       if(sizeRules.min != null) entries.push(['min', `Minimum = ${sizeRules.min}`]);
       if(sizeRules.max != null) entries.push(['max', `Maximum = ${sizeRules.max}`]);
@@ -13269,29 +13268,29 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       const note = bank.length>0
         ? ''
         : (banShapes.length ? " (No connected region of the required size exists in the grid, or every one of them contains a banned shape.)" : ' (No connected region of the required size exists in the grid.)');
-      setSolverStatus('Impossible — no tiling satisfies every rule.' + note + underLimits);
+      setSolverStatus('Impossible, no tiling satisfies every rule.' + note + underLimits);
       return;
     }
     if(solutions.length === 1){
-      setSolverStatus('Unique — exactly one tiling satisfies every rule.' + assuming + fileSolutionNote(solutions));
+      setSolverStatus('Unique, exactly one tiling satisfies every rule.' + assuming + fileSolutionNote(solutions));
       addSolutionCard(solutions[0], 'Solution', 520);
       offerSteps(solutions);
       return;
     }
     if(!findAll){
       const diff = computeDiffCells(solutions[0], solutions[1], puzzle.w, puzzle.h);
-      setSolverStatus('Not unique — found at least two different tilings. Differences are ringed below.' + fileSolutionNote(solutions));
+      setSolverStatus('Not unique, found at least two different tilings. Differences are ringed below.' + fileSolutionNote(solutions));
       addSolutionCard(solutions[0], 'Solution A', 420, diff);
       addSolutionCard(solutions[1], 'Solution B', 420, diff);
     } else if(solutions.length === 2 && outcome !== 'cap-reached'){
       // "find all solutions" is on and the search finished: say plainly that these two are ALL of them
       const diff = computeDiffCells(solutions[0], solutions[1], puzzle.w, puzzle.h);
-      setSolverStatus('Not unique — exactly 2 different tilings, and these are all of them (the search finished). Differences are ringed below.' + fileSolutionNote(solutions));
+      setSolverStatus('Not unique, exactly 2 different tilings, and these are all of them (the search finished). Differences are ringed below.' + fileSolutionNote(solutions));
       addSolutionCard(solutions[0], `Solution A`, 420, diff);
       addSolutionCard(solutions[1], `Solution B`, 420, diff);
     } else {
       const capNote = outcome === 'cap-reached' ? ` (stopped at ${ALL_SOLUTIONS_CAP}, there may be more)` : `, all of them (the search finished)`;
-      setSolverStatus(`Not unique — ${solutions.length} distinct tilings found${capNote}.` + fileSolutionNote(solutions));
+      setSolverStatus(`Not unique, ${solutions.length} distinct tilings found${capNote}.` + fileSolutionNote(solutions));
       solutions.forEach((p,i) => addSolutionCard(p, `Solution ${i+1}`, 220));
     }
     offerSteps(solutions);
@@ -13346,9 +13345,9 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     "area-sum": [`Sum just fits`, `The area numbers in this region are exactly the size of the region. This means every tile must belong to an area number.`, null, null],
     "area-region": [`Closed in`, `This space is closed in and there is only one way to fit the pieces inside.`, null, null],
     "area-rel": [`Size from walls`, `There is a wall that compares sizes, it allows us to know information on the size of the piece here.`, null, null],
-    "euler-count": ["Wall budget", null, null, "Few pieces are allowed, and that limits the walls: every wall end on the outline and every corner where walls branch costs one, and the walls already placed use the whole budget. A wall here would cost one more, so the two tiles are in one piece."],
+    "euler-count": ["Wall budget", null, null, `This puzzle has few pieces, we can know the total amount of walls near border is exactly 2*(amount of pieces - 1). Putting a wall here would go over that total so it must be a link. This logic is a bit math heavy but it is similar to maze generation, where N cells need N-1 passages.`],
     "colour-count": [`Color count`, `We know the total amount of piece, and it’s very low. We can use this by assigning colors to each tile, where one color = one piece. If two pieces are the same color they are the same piece, and vice versa.`, null, null],
-    "match-iso": [`Exactly two pieces`, "Every piece has the same shape, so a wall inside one piece has its copy in the other.", null, null],
+    "match-iso": [`Exactly two pieces`, `There are two pieces left, with one being the other turned or flipped. Trying both we can know this edge state is forced.`, null, null],
     "match-place": [`Tried every placement`, null, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`],
     "match-fit": [`Can't merge`, null, `If those two groups are joined they would form a shape that would never work for the match, so they are walled off.`, null],
     "match-mismatch": [`Trivial Match+Mismatch`, null, null, `You thought you were clever by making a puzzle with match and mismatch weren't you...`],
@@ -13374,7 +13373,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     "wally-wall": [`No T`, null, `Wally is exactly like forbidding T shapes, making this link would create one so it's a wall.`, null],
     "wally-link": [`No T`, null, null, `Wally is exactly like forbidding T shapes, making this wall would force it to create one down the line, so it's a link.`],
     "wally-ends": ["Two dead ends per piece", "When wally is active, every piece has at MOST 2 dead ends. If we know two dead ends are part of the same piece or the total amount of dead ends is exactly twice the amount of pieces, we know they must run straight everywhere else.", null, null],
-    "gemini-line": ["Gemini: lines of the same length", null, "The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line ends here, so this edge is a wall.", "The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line goes on through this edge, so the two tiles are in one piece."],
+    "gemini-line": [`Both contain same parts`, null, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a wall.`, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link.`],
     "wally-two": ["Exactly two pieces", "We know there is exactly two pieces, this means any wall has the other shape on the other side. This severely reduces possibilities and forces this edge state.", null, null],
     "pal-size": [`Palisade size minimum`, null, `Palisades are forced to have a certain amount of link, so a minimum size. Grouping those shapes together would break a size limit so they are walled off.`, null],
     "bri-three": [`Can't have 4 walls`, null, null, `We have bricky, and putting a wall here would make the 4th wall, so it's a link.`],
@@ -13383,10 +13382,10 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     "loo-outline": [`Outline is linked`, null, null, `Loopy always forces the outline to be fully connected.`],
     "loo-three": ["Can't have 3 walls", "If a link or a wall would make the corner have exactly 3 walls, then we must do the opposite.", null, null],
     "loo-color": [`2-colorable`, `Loopy puzzle are always 2 colorable, we can use this to always wall off different colors, and merge similar ones.`, null, null],
-    "loo-pal": ["Loopy: palisade colours", "With Loopy the tiles get two colours: a wall changes the colour and an open edge keeps it. A palisade tells which of its sides are walls, so it also tells the colours of the tiles round it: across a straight 2 they have the same colour, across a corner 2 different colours. Following the palisades and the decided edges, these two tiles are known to have the same colour (one piece) or different colours (a wall).", null, null],
+    "loo-pal": ["Two colors in group", "There are exactly two colors, this allows the palisade to have way more impact since now the other side of walls must be the other color. With that in mind we only have one choice for this edge.", null, null],
     "tower-wall": ["Watchtower", null, `This edge is next to a watchtower, and we know from the watchtower digit that it must be a wall.`, null],
     "tower-link": ["Watchtower", null, null, `This edge is next to a watchtower, and we know from the watchtower digit that it must be a link.`],
-    "tower-wrap": ["Watchtower: no wrapping round the corner", "Pieces stay on one side of a watchtower corner: none wraps around it.", null, null],
+    "tower-wrap": [`Too small for wrapping`, `In this puzzle there is no way for a piece to wrap around a watchtower to hit two opposite tiles. This can come from size limitation, shape bank, area number… since we can’t wrap around the count of the watchtower decides this edge.`, null, null],
     "compass": ["Compass: reach", null, `If those two tiles were to join, they would make it impossible for the compass to satisfy a number, so they are walled.`, `If those two tiles were walled off, they would make it impossible for the compass to satisfy a number, so they are linked together.`],
     "cmp-block": [`Can't reach`, null, `This tile will never be reached by a certain compass since it doesn't have enough reach, that means it must be walled off.`, null],
     "cmp-budget": [`Which is grabable`, `This compass needs a rose it's missing, and the path to grab that rose has to go through there or else the number on the compass would need to be broken.`, null, null],
@@ -13394,62 +13393,60 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     "diff-small": [`Not much allowed`, "Every Difference wall of N has a piece of at most (Maximum − N) tiles on one side. With Mismatch every shape is used once, so there are only a few such small pieces. The solver tried every way to place them so that each of those walls has one on a side, and in all of them this edge is the same.", null, null],
     "rose-cover": [`Grouping the roses`, `There are multiple type of roses here, and we tried every grouping. In all of those the two roses here are different pieces.`, null, null],
     "label": ["Which piece each tile belongs to", null, "Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. No matter the arrangement, these two tiles can never hold the same symbol, so they are separate.", "Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. These two tiles are known to be part of the same symbol, so they must be linked."],
-    "box-hall": ["Boxy + Mismatch: shapes taken", "Every piece is a different rectangle. Some pieces can only be a few rectangles, and when there are as many such pieces as rectangles they take all of them (for example four pieces that can only be 1x1 to 1x4). The other pieces lose those rectangles, and the rectangles left for this piece all agree on this edge.", null, null],
-    "mismatch-hall": ["Mismatch: few shapes, all taken", "Every piece has a different shape and the pieces are small, so there are only a few shapes. Some pieces can only be a few of them, and when there are as many such pieces as shapes they take all of them. The other pieces lose those shapes, and the shapes left for this piece all agree on this edge.", null, null],
-    "cmp-box": ["Compass + Boxy: the rectangle", "The piece is a rectangle, so each compass number counts whole rows or columns on that side. The solver listed every rectangle that fits all the numbers, and they all agree on this edge.", null, null],
-    "gemini-anchor": ["Gemini: the one line that can match", null, "Both pieces of the Gemini wall have a closed straight line of the same length, and one of them has room for only that one. So the turn or mirror that copies one shape onto the other sends line onto line. Of those few ways, the ones that still fit after copying the known tiles across all have a wall here.", "Both pieces of the Gemini wall have a closed straight line of the same length, and one of them has room for only that one. So the turn or mirror that copies one shape onto the other sends line onto line. Of those few ways, the ones that still fit after copying the known tiles across all have these two tiles in one piece."],
-    "gemini-place": ["Gemini / Delta: the shapes on both sides", "The solver listed every piece each side of the wall can still become. Across a Gemini wall both sides have the same shape, so each side keeps only the shapes the other side can have too (across a Delta wall, a side left with one shape takes that shape away from the other). The shapes left for this side all agree on this edge.", null, null],
-    "region-merge": ["Two groups, one piece", "An area closed in by walls has only so many tiles. The solver tried every way to split its big groups into pieces with the sizes the Inequality walls ask for, and in every way that fits these two groups are in the same piece. So they are one piece, even where they do not touch yet.", null, null],
-    "size-cut": ["One size, one narrow tile", "Every piece has the same size here. This tile is the only way into a part of the board, so only its own piece reaches in from outside, and it takes exactly what is left of that part after whole pieces: nothing (a wall) or some tiles (open).", null, null],
-    "cmp-wrap": ["Compass: the piece has to go this way", null, null, "The compass piece needs this tile (or edge) to have enough tiles on some side, or in total, so it is part of the piece."],
-    "cmp-place": ["Compass: every way the piece can be", null, "The solver listed every piece that fits all the compass numbers, the size and the walls already decided. Every one of them leaves this tile out, so there is a wall.", "The solver listed every piece that fits all the compass numbers, the size and the walls already decided. Every one of them holds this tile, so the two tiles are in one piece."],
-    "cmp-crowd": ["Compass: room for every compass", "The compasses here each need tiles for their pieces, and there are only so many tiles. Only one choice for this edge leaves enough for all of them.", null, null],
-    "cmp-excl": ["Compass: this tile stays out", "Putting this tile in the compass piece breaks a rule, so it belongs to another piece.", null, null],
+    "box-hall": [`Reserved elsewhere`, `When two places must hold exactly two pieces (for example the 1x1 and 1x2), even if we don’t know which one is where, we know the rest of the puzzle can’t use those. This is true for n tiles holding n pieces, since all of those are reserved for those spots, rest of the puzzle must use other shapes`, null, null],
+    "mismatch-hall": ["All shapes are taken", null, "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was linked, one of those shapes will have no other place left, so the puzzle would be impossible.", "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was walled, one of those shapes will have no other place left, so the puzzle would be impossible."],
+    "cmp-box": [`Rectangles for compasses`, `When every piece is a rectangle, compasses are way more restricted since wrapping around is irrelevant. Knowing this, this edge is forced.`, null, null],
+    "gemini-place": [`Tried every placement`, "The solver listed every piece each side of the wall can still become. Across a Gemini wall both sides have the same shape, so each side keeps only the shapes the other side can have too (across a Delta wall, a side left with one shape takes that shape away from the other). The shapes left for this side all agree on this edge.", null, null],
+    "region-merge": [`Too big to be separate`, `These two pieces must be the same, even if they don’t touch yet, since their size would be too big for the puzzle if they weren’t.`, null, null],
+    "size-cut": ["Choke point", null, "Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a wall.", "Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a link."],
+    "cmp-wrap": [`Reach`, null, null, `This compass must have this tile to have enough for one of its numbers, so it’s a link`],
+    "cmp-place": [`Tried every placement`, null, `The solver just blindly tried every way to place this piece. In all of them this needs to be a wall.`, `The solver just blindly tried every way to place this piece. In all of them this needs to be a link.`],
+    "cmp-crowd": ["Size of compasses", null, "Every compass also has a minimum size, and we are getting size limited. Making this edge a link would force the total size to overflow, it must be a wall.", "Every compass also has a minimum size, and we are getting size limited. Making this edge a wall would force the total size to overflow, it must be a link."],
+    "cmp-excl": [`This tile stays out`, "Putting this tile in the compass piece breaks a rule, so it belongs to another piece.", null, null],
   };
   // V1.0.10: the walls that follow from two clues (or two groups) proven to be in different pieces
-  STEP_INFO['clue-apart'] = ['Two clues, two pieces', null, 'The solver tried these two clues in one piece, and the rules could not all be met that way. So they are in different pieces, with a wall between their groups.', null];
+  STEP_INFO['clue-apart'] = ['Two clues, two pieces', null, `The solver tried these two clues in one piece, and the rules could not all be met that way. So they are in different pieces, and are walled off.`, null];
   for(const k of Object.keys(STEP_INFO)) if(k.startsWith('mingle-area-')){                  // v90: Size Separation logic, run for Heterogeneous
     const v = STEP_INFO[k].slice(); if(typeof v[0] === 'string') v[0] = v[0].replace('Size Separation', 'Heterogeneous'); STEP_INFO['hetero-' + k.slice(12)] = v;
   }
   // V1.0.12: steps that showed their internal name
-  STEP_INFO["shape-range"] = ["Shape ruled out", null, "Earlier steps ruled out some shapes for the pieces of these groups. Joined, they could only take one of those shapes, so they are different pieces, with a wall between them.", null];   // V1.0.28
-  STEP_INFO["region-apart"] = ["Closed-in area: one piece per group", null, "The rules fix how many pieces this area closed in by walls holds, and it has exactly that many groups. So every group is a piece of its own, with walls between them.", null];   // V1.0.30
-  STEP_INFO["size-range"] = ["Different sizes", null, "Earlier steps found the sizes the pieces of these two groups can have, and no size is on both lists. So they are different pieces, with a wall between them.", null];   // V1.0.25
-  STEP_INFO["piece-region"] = ["Number of pieces in closed-in areas", null, "The rules and clues fix how many pieces the board has, at least and at most, and every area closed in by walls holds whole pieces. Added up, the areas leave this one as many pieces as it has groups, so every group here is a piece of its own, with walls between them.", "The rules and clues fix how many pieces the board has, at least and at most, and every area closed in by walls holds whole pieces. Added up, the areas leave this one room for only one piece, so all its tiles are one piece."];   // V1.0.24
-  STEP_INFO["box-all"] = ["Boxy + Mismatch: every rectangle is used", "Every piece is a different rectangle, and the board has exactly as many tiles as all the rectangles still possible put together. So each of those rectangles is used once, and each needs a place on the board.", null, null];
-  STEP_INFO["gd-clash"] = ["Gemini and Delta: never the same two pieces", "A Gemini wall has two pieces of the same shape on its sides and a Delta wall two pieces of different shapes, so a Gemini wall and a Delta wall are always between different pairs of pieces.", null, null];
-  STEP_INFO["mingle-area-place"] = ["Size Separation: a place for the piece", "Touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.", null, null];
+  STEP_INFO["shape-range"] = [`Can’t merge`, null, `Those two groups when merged would form a shape we know isn’t allowed. They need to be walled off.`, null];   // V1.0.28
+  STEP_INFO["region-apart"] = [`Closed in area`, null, `This area is closed in and known to have exactly as many pieces as we currently have. This means the pieces we currently have are all on their own, with walls between them.`, null];   // V1.0.30
+  STEP_INFO["size-range"] = ["Different sizes", null, `The solver reduced the possible size of those two pieces, and none of those match. Since we know they have different size they are different pieces.`, null];   // V1.0.25
+  STEP_INFO["piece-region"] = [`Closed in areas`, null, `This area is closed in and known to have exactly as many pieces as we currently have. This means the pieces we currently have are all on their own, with walls between them.`, `The solver knows the minimum and maximum amount of total pieces in this puzzle. This closed in spot must be one piece to satisfy that.`];   // V1.0.24
+  STEP_INFO["box-all"] = [`All shapes are taken`, `We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle.`, null, null];
+  STEP_INFO["gd-clash"] = [`Gemini != delta`, `If a piece touches both a Gemini and a delta wall, we know the tiles on the other side of those are different pieces. So they must be walled off.`, null, null];
+  STEP_INFO["mingle-area-place"] = [`Where to put this size`, "Touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.", null, null];
   STEP_INFO["hetero-place"] = ["Heterogeneous: a place for the piece", "With Heterogeneous, touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.", null, null];
-  STEP_INFO["area-place"] = ["Area number: every place the piece fits", "The solver listed every place where the piece of this area number still fits with its size. They all agree on this edge.", null, null];
-  STEP_INFO["mingle-area-single"] = ["Size Separation: one size for every piece", null, null, "Only one size is possible, and touching pieces always have different sizes, so no two pieces touch: every edge left is open."];
-  STEP_INFO["mingle-shape-single"] = ["Mingle Shape: one shape for every piece", null, null, "Only one shape is possible, and touching pieces always have different shapes, so no two pieces touch: every edge left is open."];
-  STEP_INFO["hetero-single"] = ["Heterogeneous: one size for every piece", null, null, "Only one size is possible, and with Heterogeneous touching pieces always have different sizes, so no two pieces touch: every edge left is open."];
-  STEP_INFO["mingle-area-corner"] = ["Size Separation: never three walls at a corner", "Only two sizes are possible and touching pieces have different sizes, so three pieces never meet at one corner: a corner never has exactly three walls. The walls already at this corner leave one choice.", null, null];
-  STEP_INFO["mingle-shape-corner"] = ["Mingle Shape: never three walls at a corner", "Only two shapes are possible and touching pieces have different shapes, so three pieces never meet at one corner: a corner never has exactly three walls. The walls already at this corner leave one choice.", null, null];
+  STEP_INFO["area-place"] = ["Tried every placement", null, "The solver just blindly tried every way to place this area number. In every possibility this needs to be a wall.", "The solver just blindly tried every way to place this area number. In every possibility this needs to be a link."];
+  STEP_INFO["mingle-area-single"] = [`Trivial case`, null, null, `There is only one size possible with size separation, the whole puzzle is the piece.`];
+  STEP_INFO["mingle-shape-single"] = [`Trivial case`, null, null, `There is only one shape possible with mingle shape, the whole puzzle is the piece.`];
+  STEP_INFO["hetero-single"] = [`Trivial case`, null, null, `There is only one size possible with heterogeneous, the whole puzzle is the piece.`];
+  STEP_INFO["mingle-area-corner"] = [`Two possible sizes`, `There are exactly two sizes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.`, null, null];
+  STEP_INFO["mingle-shape-corner"] = [`Two shapes possible`, `There are exactly two shapes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.`, null, null];
   STEP_INFO["hetero-corner"] = ["Heterogeneous: never three walls at a corner", "Only two sizes are possible and with Heterogeneous touching pieces have different sizes, so three pieces never meet at one corner: a corner never has exactly three walls. The walls already at this corner leave one choice.", null, null];
-  STEP_INFO["basic"] = [`Already known`, "Some of these tiles are already known to be in one piece, and some groups already have a wall between them somewhere else.", `These two shapes are known to be different pieces, so every edge between the both of them must be a wall.`, `These two shapes are known to be the same, so this edge between them must link them together.`];
-  STEP_INFO["stamp-place"] = [`Tried every placement`, "The solver listed every place where the polyomino's shape still fits. Edges outside all of them are walls; edges inside all of them are open.", `The solver just blindly checked every way to place this polyomino. Every single one that worked had this wall in common so it must be in a solution.`, `The solver just blindly checked every way to place this polyomino. Every single one that worked had those two tiles linked, so they must be in the solution.`];
-  STEP_INFO["bank-place"] = [`Tried every placement`, "The solver listed every placement of every bank shape (all turns and flips) that still fits around this group. Edges outside all of them are walls; edges inside all of them are open.", `The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be a wall.`, `The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be together.`];
-  STEP_INFO["bridge-count"] = [`Choke point`, "The board is held together here by a single connection, and only one choice for it leaves each side with a number of tiles whole pieces of the allowed sizes can cover.", `The board has a choke point here, if it wasn't a wall it would make the remaining area impossible with the size of the pieces.`, `The board has a choke point here, it can't be walled off or the remaining area would be impossible knowing the size of the pieces.`];
-  STEP_INFO["match-place"] = [`Tried every placement`, "Every piece has the same shape, and one shape is left. The solver listed every place it still fits around this group. Edges outside all of them are walls; edges inside all of them are open.", `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
-  STEP_INFO["mismatch-place"] = [`Tried every placement`, "This group can only become one shape. The solver listed every place where that shape still fits. Edges outside all of them are walls; edges inside all of them are open.", `This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
-  STEP_INFO["boxy-place"] = [`Tried every placement`, "Every piece is a rectangle. The solver listed every rectangle of an allowed size that holds this group's tiles. Edges outside all of them are walls; edges inside all of them are open.", `The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
-  STEP_INFO["gemini-line"] = ["Gemini: lines of the same length", "The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long, and the lengths left say where this line ends.", "The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line ends here, so this edge is a wall.", "The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line goes on through this edge, so the two tiles are in one piece."];
-  STEP_INFO["gemini-anchor"] = ["Gemini: the one line that can match", "Both pieces of the Gemini wall have a closed straight line of the same length, and one of them has room for only that one. So the turn or mirror that copies one shape onto the other sends line onto line. Of those few ways, the ones that still fit after copying the known tiles across all agree on these edges.", "Both pieces of the Gemini wall have a closed straight line of the same length, and one of them has room for only that one. So the turn or mirror that copies one shape onto the other sends line onto line. Of those few ways, the ones that still fit after copying the known tiles across all have a wall here.", "Both pieces of the Gemini wall have a closed straight line of the same length, and one of them has room for only that one. So the turn or mirror that copies one shape onto the other sends line onto line. Of those few ways, the ones that still fit after copying the known tiles across all have these two tiles in one piece."];
-  STEP_INFO["cmp-place"] = ["Compass: every way the piece can be", "The solver listed every piece that fits all the compass numbers, the size and the walls already decided. Tiles that none of them holds are cut off by walls; tiles that all of them hold are joined.", "The solver listed every piece that fits all the compass numbers, the size and the walls already decided. Every one of them leaves this tile out, so there is a wall.", "The solver listed every piece that fits all the compass numbers, the size and the walls already decided. Every one of them holds this tile, so the two tiles are in one piece."];
-  STEP_INFO["match-size"] = ["Match: one size for every piece", "Every piece has the same shape, so the same size, and only some sizes still work for the whole board.", "Every piece has the same shape, so the same size, and only some sizes still work for the whole board. Joined, these two groups would have a size outside those, so there is a wall between them.", null];
-  STEP_INFO["mismatch-count"] = ["Mismatch: enough different shapes", "Every piece has a different shape, and each size has only so many shapes, so only some piece sizes still work for the whole board.", "Every piece has a different shape, and each size has only so many shapes, so only some piece sizes still work for the whole board. Joined, these two groups would have a size outside those, so there is a wall between them.", null];
-  STEP_INFO["ban-fit"] = ["Omits: never one of those shapes", null, "Joined, these two groups would hold a shape of the Omits, so there is a wall between them.", null];   // V1.0.13
-  STEP_INFO["range-count"] = ["Sizes that can fill the board", null, "Only some piece sizes can still cover the whole board. Joined, these two groups would have a size outside those, so there is a wall between them.", null];
-  for(const [k, to] of [["min-grow", "grow"], ["min-reach", "reach"], ["rose-reach", "rose-grow"], ["solitude-reach", "solitude-grow"], ["mismatch-link", "mismatch-stamp"], ["loo-corner", "loo-three"], ["range-region", "area-region"], ["match-region", "area-region"]]) STEP_INFO[k] = STEP_INFO[to];   // V1.0.64: steps the author merged (title and text of the other)
+  STEP_INFO["basic"] = [`Already known`, `Some of these shapes are known to be the same piece and some are known to be different pieces, so these edges must follow.`, `These two shapes are known to be different pieces, so every edge between the both of them must be a wall.`, `These two shapes are known to be the same, so this edge between them must link them together.`];
+  STEP_INFO["stamp-place"] = [`Tried every placement`, `The solver just blindly checked every way to place this polyomino. Every single one that worked had these edges in common so they must be in a solution.`, `The solver just blindly checked every way to place this polyomino. Every single one that worked had this wall in common so it must be in a solution.`, `The solver just blindly checked every way to place this polyomino. Every single one that worked had those two tiles linked, so they must be in the solution.`];
+  STEP_INFO["bank-place"] = [`Tried every placement`, `The solver just blindly tried every placement for this group that is in the bank shape. In every one these edges need to be the same.`, `The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be a wall.`, `The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be together.`];
+  STEP_INFO["bridge-count"] = [`Choke point`, `The board has a choke point here, and only one choice for it keeps the remaining area possible with the size of the pieces.`, `The board has a choke point here, if it wasn't a wall it would make the remaining area impossible with the size of the pieces.`, `The board has a choke point here, it can't be walled off or the remaining area would be impossible knowing the size of the pieces.`];
+  STEP_INFO["match-place"] = [`Tried every placement`, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.`, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
+  STEP_INFO["mismatch-place"] = [`Tried every placement`, `This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.`, `This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
+  STEP_INFO["boxy-place"] = [`Tried every placement`, `The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.`, `The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
+  STEP_INFO["gemini-line"] = [`Both contain same parts`, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible these edges are the same.`, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a wall.`, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link.`];
+  STEP_INFO["cmp-place"] = [`Tried every placement`, `The solver just blindly tried every way to place this piece. In all of them these edges are the same.`, `The solver just blindly tried every way to place this piece. In all of them this needs to be a wall.`, `The solver just blindly tried every way to place this piece. In all of them this needs to be a link.`];
+  STEP_INFO["match-size"] = ["Same shape means same size", null, "Since Match forces each shape to be the same, that means each size is the same. Only some of those work with the whole board, and joining those would force it to break, so it’s a wall", null];
+  STEP_INFO["mismatch-count"] = ["All shapes are taken", null, "Only some piece sizes can still cover the whole board. These two groups can’t merge otherwise they would have a size that isn’t allowed.", null];
+  STEP_INFO["ban-fit"] = [`Can’t join`, null, "Joined, these two groups would hold a shape of the Omits, so there is a wall between them.", null];   // V1.0.13
+  STEP_INFO["range-count"] = [`Sizes allowed`, null, `Only some piece sizes can still cover the whole board. These two groups can’t merge otherwise they would have a size that isn’t allowed.`, null];
+  for(const [k, to] of [["min-grow", "grow"], ["min-reach", "reach"], ["rose-reach", "rose-grow"], ["solitude-reach", "solitude-grow"], ["mismatch-link", "mismatch-stamp"], ["loo-corner", "loo-three"], ["range-region", "area-region"], ["match-region", "area-region"], ["gemini-anchor", "gemini-line"]]) STEP_INFO[k] = STEP_INFO[to];   // V1.0.64: steps the author merged (title and text of the other)
   // reasons a check can fail that are not in WHY_TEXT
   const STEP_WHY_EXTRA = {
     'size': 'a piece would get a size the size rules do not allow',
     'wall-inside': 'a wall would lie inside one piece',
     'forbidden': 'two tiles that cannot share a piece would be joined',
     'no-exit': 'a group that still has to grow would have no way out',
-    'reach': 'a group could not reach enough tiles to become a big enough piece',
-    'min-reach': 'a group could not reach the Minimum number of tiles',
+    'reach': `a group could not reach enough tiles to be big enough`,
+    'min-reach': `a group could not reach enough tiles to be big enough`,
     'compass': 'a compass piece could not get all its numbers'
   };
   function stepWhyText(tag){
@@ -13695,12 +13692,12 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   function stepTexts(st, idx, last){                                   // v92: + parts of a split step
     const t = stepTextsBase(st, idx, last);
     if(!st.parts) return t;
-    const out = Object.assign({}, t, { title: `${t.title} (part ${st.part} of ${st.parts})` });
+    const out = Object.assign({}, t, { title: `${t.title} (part ${st.part} / ${st.parts})` });
     if(st.part > 1){
-      out.kicker = 'Same deduction, continued';
-      out.text = st.finishes ? 'The same deduction as the step before also settles every edge round this piece, which finishes it.'
-               : st.again ? 'The same deduction, applied again to what the steps before decided, also decides these edges.'
-               : 'The same deduction as the steps before also decides these remaining edges.';                  // V1.0.40
+      out.kicker = `Same thing as before`;
+      out.text = st.finishes ? `We use the exact same logic here.`
+               : st.again ? `We use the exact same logic here.`
+               : `We use the exact same logic here.`;                  // V1.0.40
     }
     return out;
   }
@@ -13709,10 +13706,10 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     if(st.kind === 'start'){
       const hasLogic = total > 1;
       return { kicker: 'Start', title: 'The puzzle as given',
-        text: hasLogic ? (!twoColourMode ? 'Step through to see what the solver proves, one deduction at a time. Each step outlines the edges it decides. Teal bars are walls, blue links join two tiles of one piece, and tiles that share a colour are in one piece even before they touch. Everything proven here holds in every tiling.'
-                         : twoColourMode === 'loopy' ? 'With Loopy the walls form loops, so every tile is one of two colours: blue for the tiles next to the outside, orange for the others. A wall changes the colour, a link keeps it. A group of linked tiles turns blue or orange as soon as known walls and links tie it to the outline; until then it has a colour of its own. Step through to see what the solver proves, one deduction at a time. Each step outlines the edges it decides. Teal bars are walls, and blue links join two tiles of one piece. Everything proven here holds in every tiling.'
-                         : 'This puzzle has two pieces at most, so every tile belongs to the blue piece or the orange one. A wall changes the colour, a link keeps it. A group of linked tiles turns blue or orange as soon as known walls and links tie it to the first group that got a colour; until then it has a colour of its own. Step through to see what the solver proves, one deduction at a time. Each step outlines the edges it decides. Teal bars are walls, blue links join two tiles of one piece, and tiles that share a colour are in one piece even before they touch. Everything proven here holds in every tiling.')
-                       : 'For this puzzle the solver\u2019s rules decide no edge on their own, so the last step does all the work with an exhaustive search.',
+        text: hasLogic ? (!twoColourMode ? `Go step by step to see what the solver proves one deduction at a time. Everything proven holds in every tiling.`
+                         : twoColourMode === 'loopy' ? `Go step by step to see what the solver proves one deduction at a time. Everything proven holds in every tiling.`
+                         : `Go step by step to see what the solver proves one deduction at a time. Everything proven holds in every tiling.`)
+                       : `Sadly this puzzle stumped the solver so everything is done by an exhaustive search. Or it’s small enough it assumed it would be the fastest.`,
         meta: '' };
     }
     if(st.kind === 'final') return st.texts;
@@ -13721,34 +13718,34 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     const meta = [nWall ? plural(nWall, 'wall', 'walls') : '', nLink ? plural(nLink, 'same-piece link', 'same-piece links') : '', nTriv ? plural(nTriv, 'edge already inside a joined group', 'edges already inside a joined group') : ''].filter(Boolean).join(' \u00b7 ');
     if(st.kind === 'fact'){                                            // v94
       const n = st.facts.length;
-      const mark = ' Every tile known to be in that piece now has the same colour.';           // V1.0.6 (was a letter)
+      const mark = '';                                                   // V1.0.65: the colour sentence removed (the author)
       if(st.rule === 'label-join'){                                      // V1.0.6: core v98
         const what = sizeRules.solitude ? 'one symbol' : (puzzle.roses && puzzle.roses.size ? 'one rose of each type' : 'one of the area numbers');
-        return { kicker: 'Rule', title: 'Only one piece it can be in',
-          text: `Every piece holds exactly ${what}. The ringed tiles have only one piece left they can belong to, so they are in that piece, even though they do not touch yet.${mark}`, meta };
+        return { kicker: 'Rule', title: `Far link`,
+          text: `Every piece holds exactly ${what}. Even if they don’t touch yet, those tiles are the same piece, so they will be marked with the same color.`, meta };
       }
-      if(st.rule === 'area-pair') return { kicker: 'Rule', title: 'Two area numbers, one piece',          // V1.0.43: core v122
-        text: `The ringed tiles carry the same area number, and the area closed in by walls round them has fewer tiles than two pieces of that size need. So they are one piece, even though they do not touch yet.${mark}`, meta };
-      if(st.rule === 'split-cut') return { kicker: 'Rule', title: 'The only way to connect',
-        text: `The parts of one piece that do not touch yet still have to meet, and every way to connect them passes through the ringed tile${n > 1 ? 's' : ''}, so ${n > 1 ? 'they belong' : 'it belongs'} to that piece.${mark}`, meta };
-      if(st.rule !== 'clue-join' && st.rule !== 'pair-join') return { kicker: 'Rule', title: 'Far apart, but one piece',
-        text: `The rule steps so far put the ringed tiles in one piece, even though they do not touch yet.${mark}`, meta };
-      return { kicker: 'Checked by trying the other way', title: 'Far apart, but one piece',
-        text: `The ringed tiles are in one piece, even though they do not touch yet: the solver tried them in different pieces, and the rules could not all be met that way.${mark}`, meta };
+      if(st.rule === 'area-pair') return { kicker: 'Rule', title: `Far link`,          // V1.0.43: core v122
+        text: `Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color.`, meta };
+      if(st.rule === 'split-cut') return { kicker: 'Rule', title: `The only path`,
+        text: `Tiles of one piece that do not touch still have to connect at the end of the day. And every way to link them goes through those tiles, so ${n > 1 ? 'they belong' : 'it belongs'} to that piece as well.`, meta };
+      if(st.rule !== 'clue-join' && st.rule !== 'pair-join') return { kicker: 'Rule', title: `Far link`,
+        text: `Even if far away, those two tiles must be the same piece, we’ll mark them the same color.`, meta };
+      return { kicker: `Far link`, title: `Far link`,
+        text: `The solver tried to make those two tiles different pieces and it breaks some rules on the way. They have to be the same piece and so will be the same color.`, meta };
     }
     if(st.kind === 'probe' || st.kind === 'search'){                   // V1.0.10: what is true first, then what the other way gave
       const same = st.value === 'same';
-      const title = same ? 'These two tiles are in one piece' : 'There is a wall here';
-      const concl = same ? 'The two tiles at the outlined edge are in one piece.' : 'There is a wall at the outlined edge.';
-      const other = same ? 'a wall there' : 'the two tiles in one piece';
+      const title = same ? `These tiles are linked` : `These tiles aren’t linked`;
+      const concl = same ? `There is a link at this edge.` : `There is a wall at this edge.`;
+      const other = same ? 'a wall there' : `a link there`;
       if(st.kind === 'probe'){
         let why = stepWhyText(st.why).trim().replace(/\.+$/, '');
         if(/^[A-Z][a-z]/.test(why)) why = why[0].toLowerCase() + why.slice(1);
         return { kicker: 'Checked by trying the other way', title,
-          text: `${concl} The solver tried ${other} instead and found that ${why || 'the rules could not all be met'}.`, meta };
+          text: `${concl} The solver tried ${other} instead and found that ${why || `it broke by contradiction from other rules`}.`, meta };
       }
       return { kicker: 'Checked by search', title,
-        text: `${concl} The solver tried every way to go on with ${other} instead, and none of them works out. This is a brute-force check, so there is no short rule to quote.`, meta };
+        text: `${concl} The solver tried every way to go on with ${other} instead, and none of them works out. This is a brute-force check, not pretty, but it works.`, meta };
     }
     // a rule
     const info = STEP_INFO[st.rule];
@@ -13762,14 +13759,14 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     }
     if(!body){
       const why = stepWhyText(st.rule);
-      body = onlyLinks ? (why ? `These tiles are in one piece: a wall here would break a rule (${why}).` : 'These tiles are in one piece.')
-                       : (why ? `There is a wall between these groups: joining them would break a rule (${why}).` : 'This follows from the rules already used.');
+      body = onlyLinks ? (why ? `These tiles are linked, otherwise it would break a rule (${why}).` : `These tiles are linked.`)
+                       : (why ? `These tiles are walled off, otherwise it would break a rule (${why}).` : `This also works with the rules already used before.`);
     }
     if(info && nWall === 0 && nLink === 0 && info[3]){ body = info[3]; addResult = false; }
     if(addResult && (nWall || nLink)){
       const res = nWall && nLink ? `This decides the outlined edges: ${plural(nWall, 'wall', 'walls')} and ${plural(nLink, 'open edge', 'open edges')}.`
         : nWall ? (nWall === 1 ? 'So the outlined edge is a wall.' : `So the ${nWall} outlined edges are walls.`)
-        : (nLink === 1 ? 'So the outlined edge is open: the two tiles are in one piece.' : `So the ${nLink} outlined edges are open: their tiles are in one piece.`);
+        : (nLink === 1 ? `So the outlined edge is a link.` : `So the ${nLink} outlined edges are links.`);
       body = `${body} ${res}`;
     }
     return { kicker: st.follows ? 'Follows from the proof above' : 'Rule', title, text: body, meta };
@@ -13782,12 +13779,12 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     let texts;
     if(ctx.unique){
       texts = rest === 0
-        ? { kicker: 'Solved', title: 'Every edge is decided', text: 'The rules above settled every edge, and the exact solver confirmed that no other tiling exists.', meta: '' }
+        ? { kicker: 'Solved', title: 'Every edge is decided', text: `The rules above settled every edge, and the exact solver confirmed that this puzzle is indeed unique !`, meta: '' }
         : { kicker: 'Exhaustive search', title: 'The rest is found by search',
-            text: `The rules above settle ${logicN} of ${spots.length} edges. For the other ${rest} the solver switched to an exhaustive search of the remaining possibilities, and exactly one tiling survives (shown). Edges found by search are drawn in purple.`, meta: '' };
+            text: `The rules before settled ${logicN} out of ${spots.length} edges. For the other ${rest} the solver switched to an exhaustive search, drawn in purple. If you think it didn’t need it you can untick the checkmark next to the find uniqueness button that forces the solver to not go exhaustive unless it has to.`, meta: '' };
     } else {
       texts = { kicker: 'Not unique', title: 'More than one tiling remains',
-        text: `Everything above holds in every tiling. For the other ${rest} of ${spots.length} edges the rules could not decide and the solver found ${ctx.total > 2 ? 'at least ' : ''}two different tilings. They differ at the ringed tiles; switch between them below. Edges found by search are drawn in purple.`, meta: '' };
+        text: `Everything above holds in every tiling. For the other ${rest} of ${spots.length} edges the rules could not decide and the solver found ${ctx.total > 2 ? 'at least ' : ''}two different tilings. Edges found by search are drawn in purple.`, meta: '' };
     }
     return { kind: 'final', edges: [], shapes: [], texts, rest };
   }
@@ -13875,7 +13872,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     const n = stepsList.length, st = stepsList[stepsIdx], isFinal = st.kind === 'final';
     const state = stateAfter(isFinal ? n - 2 : stepsIdx);
     const view = { groupTint: (stepsList[isFinal ? n - 2 : stepsIdx] || {}).groupTint || null, factTiles: st.kind === 'fact' ? st.facts.flatMap(f => [f.a, f.b]) : null, walls: state.walls, links: state.links, shapes: (stepsList[isFinal ? n - 2 : stepsIdx] || {}).closed || [], fresh: new Set(st.edges.map(e => e.spot.key)), probe: null, pieces: null, searchWalls: null, diff: null,
-                   label: `Step ${stepsIdx} of ${n - 1}` };
+                   label: `Step ${stepsIdx} out of ${n - 1}` };
     if(isFinal){
       const pieces = stepsCtx.solutions[Math.min(stepsTiling, stepsCtx.solutions.length - 1)];
       view.pieces = pieces; view.fresh = new Set(); view.links = new Set();
@@ -13894,7 +13891,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     document.getElementById('stepsCapTitle').textContent = t.title;
     document.getElementById('stepsCapText').textContent = t.text;
     const meta = document.getElementById('stepsCapMeta'); meta.textContent = t.meta || ''; meta.hidden = !t.meta;
-    document.getElementById('stepsCounter').textContent = stepsIdx === 0 ? `Start \u00b7 ${n - 1} step${n - 1 === 1 ? '' : 's'}` : (isFinal ? `Result \u00b7 step ${stepsIdx} of ${n - 1}` : `Step ${stepsIdx} of ${n - 1}`);
+    document.getElementById('stepsCounter').textContent = stepsIdx === 0 ? `Start, ${n - 1} step${n - 1 === 1 ? '' : 's'}` : (isFinal ? `Result, step ${stepsIdx} of ${n - 1}` : `Step ${stepsIdx} out of ${n - 1}`);
     document.getElementById('stepsPrev').disabled = stepsIdx === 0; document.getElementById('stepsFirst').disabled = stepsIdx === 0;
     document.getElementById('stepsNext').disabled = stepsIdx === n - 1; document.getElementById('stepsLast').disabled = stepsIdx === n - 1;
     const slider = document.getElementById('stepsSlider'); slider.max = String(n - 1); slider.value = String(stepsIdx);
@@ -14490,8 +14487,8 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   }
   let fastPickSlot = null;
   // V1.0.38 / V1.0.39: the setup files: a folder "Glimmith puzzles" next to them with links to the game's two puzzle folders
-  const FAST_SETUP_BAT = `@echo off\r\nrem Glimmith solver: one-click import setup (Windows).\r\nrem Makes the folder "Glimmith puzzles" next to this file, with two links (junctions) to the game's puzzle folders:\r\nrem   downloaded = the puzzles you downloaded from the Steam workshop, made = the puzzles you made.\r\nrem Nothing is copied or moved. Deleting "Glimmith puzzles" deletes only the links. No administrator rights needed.\r\nsetlocal\r\nset "DEST=%~dp0Glimmith puzzles"\r\nset "STEAM=C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\4160210"\r\nset "OWN=%LOCALAPPDATA%\\Geri\\Saved\\workshop"\r\nif not exist "%DEST%" mkdir "%DEST%"\r\nif exist "%STEAM%" if not exist "%DEST%\\downloaded" mklink /J "%DEST%\\downloaded" "%STEAM%"\r\nif not exist "%STEAM%" echo Not found: the workshop folder "%STEAM%". If Steam is somewhere else, change the STEAM line in this file.\r\nif exist "%OWN%" if not exist "%DEST%\\made" mklink /J "%DEST%\\made" "%OWN%"\r\nif not exist "%OWN%" echo Not found: your own puzzles folder "%OWN%".\r\necho.\r\necho Done. In the Glimmith solver, choose this folder once: "%DEST%"\r\npause\r\n`;
-  const FAST_SETUP_SH = `#!/bin/sh\n# Glimmith solver: one-click import setup (Linux).\n# Makes the folder "Glimmith puzzles" next to this file, with two links (symbolic links) to the game's puzzle folders:\n#   downloaded = the puzzles you downloaded from the Steam workshop, made = the puzzles you made.\n# Nothing is copied or moved. Deleting "Glimmith puzzles" deletes only the links. Run it with: sh glimmith-setup.sh\n# If Steam is somewhere else, put its folder first in the STEAMS line.\nSTEAMS="$HOME/.local/share/Steam $HOME/.steam/steam $HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam"\nAPP=4160210\nDEST="$(cd "$(dirname "$0")" && pwd)/Glimmith puzzles"\nmkdir -p "$DEST"\nlink(){ # name, list of places: the first that exists\n  name="$1"; shift\n  if [ -e "$DEST/$name" ]; then echo "Already there: $DEST/$name"; return; fi\n  for p in "$@"; do if [ -d "$p" ]; then ln -s "$p" "$DEST/$name" && echo "Linked $name -> $p"; return; fi; done\n  echo "Not found: the $name puzzles (looked in: $*)"\n}\nW=""; O=""\nfor s in $STEAMS; do\n  W="$W $s/steamapps/workshop/content/$APP"\n  O="$O $s/steamapps/compatdata/$APP/pfx/drive_c/users/steamuser/AppData/Local/Geri/Saved/workshop"\ndone\nlink downloaded $W\nlink made $O\necho\necho "Done. In the Glimmith solver, choose this folder once: $DEST"\n`;
+  const FAST_SETUP_BAT = `@echo off\r\nrem Makes the folder "Glimmith puzzles" here, with links to the Glimmith puzzles you downloaded and the ones you made.\r\nmkdir "%~dp0Glimmith puzzles"\r\nmklink /J "%~dp0Glimmith puzzles\\downloaded" "C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\4160210"\r\nmklink /J "%~dp0Glimmith puzzles\\made" "%LOCALAPPDATA%\\Geri\\Saved\\workshop"\r\n`;      // V1.0.65: as short as it gets (the author)
+  const FAST_SETUP_SH = `#!/bin/sh\n# Makes the folder "Glimmith puzzles" here, with links to the Glimmith puzzles you downloaded and the ones you made.\nS="$HOME/.local/share/Steam/steamapps"\nmkdir -p "Glimmith puzzles"\nln -s "$S/workshop/content/4160210" "Glimmith puzzles/downloaded"\nln -s "$S/compatdata/4160210/pfx/drive_c/users/steamuser/AppData/Local/Geri/Saved/workshop" "Glimmith puzzles/made"\n`;      // V1.0.65 (the author)
   function fastSetupDownload(name, text){
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); a.download = name;

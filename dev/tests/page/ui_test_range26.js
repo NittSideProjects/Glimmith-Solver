@@ -21,7 +21,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('Minimum + Maximum: ONE chip "Range 3–6"', JSON.stringify(chips()) === '["Range 3\u20136"]', chips());
   check('the saved rules are still min and max', raw().sizeRules.min === 3 && raw().sizeRules.max === 6 && raw().sizeRules.precision === null, raw().sizeRules);
   const chip = $('ruleChips').querySelector('.rule-chip');
-  check('chip has an explaining tooltip', /Minimum 3 and Maximum 6/.test(chip.title), chip.title);
+  check('chip has an explaining tooltip', /Range 3 - 6/.test(chip.title), chip.title);   // V1.0.65: the author's text
   check('a toast tells what happened', /Range 3\u20136/.test($('toast') ? $('toast').textContent : ''), $('toast') && $('toast').textContent);
   // changing one bound updates the chip
   add('maximum', 8);

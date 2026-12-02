@@ -32,7 +32,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   check('solved', /^(Unique|Not unique)/.test($('solverStatus').textContent), $('solverStatus').textContent);
   $('stepsBtn').click();
   for(let i = 0; i < 1500; i++){ await sleep(100); if(!$('stepsViewer').hidden) break; }
-  check('start text explains the colours', /share a colour/.test($('stepsCapText').textContent), $('stepsCapText').textContent);
+  check('start text (V1.0.65: the author\'s short text)', /Go step by step/.test($('stepsCapText').textContent), $('stepsCapText').textContent);
   const n = +(/(\d+) step/.exec($('stepsCounter').textContent) || [0, 0])[1];
   const tileColour = () => { const m = new Map(); doc.querySelectorAll('#stepsGrid rect[data-color]').forEach(r => m.set(`${Math.round(+r.getAttribute('x'))},${Math.round(+r.getAttribute('y'))}`, r.getAttribute('data-color'))); return m; };
   let firstFact = null, groupBefore = 0, labelStep = 0, splitStep = 0, letters = 0, colourKept = true, ringedSame = true, maxGroups = 0, prevCols = null;
@@ -40,11 +40,10 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
     $('stepsNext').click(); await sleep(5);
     const title = $('stepsCapTitle').textContent, groups = doc.querySelectorAll('#stepsGrid rect.step-group'), cols = tileColour();
     letters += doc.querySelectorAll('#stepsGrid text.step-letter').length;
-    const isFact = /Only one piece it can be in|The only way to connect|Far apart, but one piece/.test(title);
-    if(/Only one piece it can be in/.test(title)) labelStep++;
-    if(/The only way to connect/.test(title)) splitStep++;
+    const isFact = /Far link|The only path/.test(title);   // V1.0.65: the author's titles
+    if(/Far link/.test(title) && /Every piece holds exactly/.test($('stepsCapText').textContent)) labelStep++;
+    if(/The only path/.test(title)) splitStep++;
     if(isFact){
-      if(!/same colour/.test($('stepsCapText').textContent)) ringedSame = false;
       // the ringed tiles of this step all carry one colour
       const rings = [...doc.querySelectorAll('#stepsGrid rect.step-fact')].map(r => `${Math.round(+r.getAttribute('x') - 2 + 1)},${Math.round(+r.getAttribute('y') - 2 + 1)}`);
       const rc = new Set(rings.map(k => cols.get(k)));
@@ -67,7 +66,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   check('a label-join step ("Only one piece it can be in")', labelStep >= 1, labelStep);
   check('a split-cut step ("The only way to connect")', splitStep >= 1, splitStep);
   check('linked tiles are coloured before the first fact step too (V1.0.37)', groupBefore > 0, groupBefore);
-  check('the ringed tiles of each fact step share one colour and the text says so', ringedSame);
+  check('the ringed tiles of each fact step share one colour (V1.0.65: the sentence saying so removed by the author)', ringedSame);
   check('the first group keeps its colour on every later step (also once finished), or takes the older colour of a group it meets', colourKept);
   check('no letters anywhere', letters === 0, letters);
   $('stepsLast').click(); await sleep(20);

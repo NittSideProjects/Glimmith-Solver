@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 157 to write, 0 to check again, 8 notes, 3 to put on the page. Done: 124.
+Left here: 0 to write, 0 to check again, 13 notes, 1 to put on the page. Done: 257.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -66,10 +66,10 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: This shape is too small currently, since it has only one way out it expands through there.
 - new: This shape is too small currently, since it has only one way out it expands through there
 
-### T0569
+### T0727
 - what: message · STEP_INFO › reach · Title or explanation of a step in the step-by-step view.
 - now: Reach
-- new: =
+- new: Reach
 
 ### T0570
 - what: message · STEP_INFO › reach · Title or explanation of a step in the step-by-step view.
@@ -96,7 +96,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: Those two shapes both hold the same rose type, so they must be walled off.
 - new: Those two shapes both hold the same rose type, so they must be walled off.
 
-### T0578
+### T0725
 - what: message · STEP_INFO › rose-cut · Title or explanation of a step in the step-by-step view.
 - now: Choke point
 - new: Choke point
@@ -116,7 +116,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: There is one of each rose needed in this area closed in by walls, it must be a single piece.
 - new: There is one of each rose needed in this area closed in by walls, it must be a single piece.
 
-### T0581
+### T0721
 - what: message · STEP_INFO › stamp-place · Title or explanation of a step in the step-by-step view.
 - now: Tried every placement
 - new: Tried every placement
@@ -233,8 +233,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0613
 - what: message · STEP_INFO › euler-count · Title or explanation of a step in the step-by-step view.
-- now: Few pieces are allowed, and that limits the walls: every wall end on the outline and every corner where walls branch costs one, and the walls already placed use the whole budget. A wall here would cost one more, so the two tiles are in one piece.
-- new: This board has no holes, we can know the total amount of walls near border is exactly 2*(amount of pieces - 1). Putting a wall here would go over that total so it must be a link. This logic is a bit math heavy but it is similar to maze generation, where N cell need N-1 passages.
+- now: This puzzle has few pieces, we can know the total amount of walls near border is exactly 2*(amount of pieces - 1). Putting a wall here would go over that total so it must be a link. This logic is a bit math heavy but it is similar to maze generation, where N cells need N-1 passages.
+- new: This puzzle has few pieces, we can know the total amount of walls near border is exactly 2*(amount of pieces - 1). Putting a wall here would go over that total so it must be a link. This logic is a bit math heavy but it is similar to maze generation, where N cell need N-1 passages. [response : changed the beginning, keep the simplified formula, it’s more intuitive even of slightly wrong]
 
 ### T0614
 - what: message · STEP_INFO › colour-count · Title or explanation of a step in the step-by-step view.
@@ -253,8 +253,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0617
 - what: message · STEP_INFO › match-iso · Title or explanation of a step in the step-by-step view.
-- now: Every piece has the same shape, so a wall inside one piece has its copy in the other.
-- new: There is exactly two way to place this piece, with one being the other turned or flipped. trying both we can know this edge state is forced.
+- now: There are two pieces left, with one being the other turned or flipped. Trying both we can know this edge state is forced.
+- new: There are two pieces left, with one being the other turned or flipped. trying both we can know this edge state is forced. [response : changed]
 
 ### T0619
 - what: message · STEP_INFO › match-place · Title or explanation of a step in the step-by-step view.
@@ -488,18 +488,18 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0680
 - what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
-- now: Gemini: lines of the same length
-- new: [remove this version, add the one without Wally to the rewrite]
+- now: Both contain same parts
+- new: Both contain same parts
 
 ### T0678
 - what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
-- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line ends here, so this edge is a wall.
-- new: [remove this version, add the one without Wally to the rewrite]
+- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a wall.
+- new: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found it’s only placement. In every orientation possible this edge is a wall.
 
 ### T0679
 - what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
-- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long. The lengths left say this line goes on through this edge, so the two tiles are in one piece.
-- new: [remove this version, add the one without Wally to the rewrite]
+- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link.
+- new: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found it’s only placement. In every orientation possible this edge is a link.
 
 ### T1241
 - what: message · STEP_INFO › wally-two · Title or explanation of a step in the step-by-step view.
@@ -573,13 +573,13 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T1238
 - what: message · STEP_INFO › loo-pal · Title or explanation of a step in the step-by-step view.
-- now: Loopy: palisade colours
-- new: Two piece in group
+- now: Two colors in group
+- new: Two colors in group [response : changed]
 
 ### T1239
 - what: message · STEP_INFO › loo-pal · Title or explanation of a step in the step-by-step view.
-- now: With Loopy the tiles get two colours: a wall changes the colour and an open edge keeps it. A palisade tells which of its sides are walls, so it also tells the colours of the tiles round it: across a straight 2 they have the same colour, across a corner 2 different colours. Following the palisades and the decided edges, these two tiles are known to have the same colour (one piece) or different colours (a wall).
-- new: [use T0669]
+- now: There are exactly two colors, this allows the palisade to have way more impact since now the other side of walls must be the other color. With that in mind we only have one choice for this edge.
+- new: [use T0669] [response : use T0669 but replace the word pieces with colors]
 
 ### T0696
 - what: message · STEP_INFO › tower-wall · Title or explanation of a step in the step-by-step view.
@@ -598,13 +598,13 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0699
 - what: message · STEP_INFO › tower-wrap · Title or explanation of a step in the step-by-step view.
-- now: Watchtower: no wrapping round the corner
-- new: [explain]
+- now: Too small for wrapping
+- new: Too small for wrapping
 
 ### T0700
 - what: message · STEP_INFO › tower-wrap · Title or explanation of a step in the step-by-step view.
-- now: Pieces stay on one side of a watchtower corner: none wraps around it.
-- new: [explain]
+- now: In this puzzle there is no way for a piece to wrap around a watchtower to hit two opposite tiles. This can come from size limitation, shape bank, area number… since we can’t wrap around the count of the watchtower decides this edge.
+- new: In this puzzle there is no way for a piece to wrap around a watchtower to hit two opposite tiles. This can come from size limitation, shape bank, area number… since we can’t wrap around the count of the watchtower decide this edge
 
 ### T1240
 - what: message · STEP_INFO › compass · Title or explanation of a step in the step-by-step view.
@@ -683,785 +683,680 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0712
 - what: message · STEP_INFO › box-hall · Title or explanation of a step in the step-by-step view.
-- now: Boxy + Mismatch: shapes taken
-- new: 
+- now: Reserved elsewhere
+- new: [is this done without boxy? If no try it, if yes say : Reserved elsewhere]
 
 ### T0713
 - what: message · STEP_INFO › box-hall · Title or explanation of a step in the step-by-step view.
-- now: Every piece is a different rectangle. Some pieces can only be a few rectangles, and when there are as many such pieces as rectangles they take all of them (for example four pieces that can only be 1x1 to 1x4). The other pieces lose those rectangles, and the rectangles left for this piece all agree on this edge.
-- new: 
+- now: When two places must hold exactly two pieces (for example the 1x1 and 1x2), even if we don’t know which one is where, we know the rest of the puzzle can’t use those. This is true for n tiles holding n pieces, since all of those are reserved for those spots, rest of the puzzle must use other shapes
+- new: [is this done without boxy? If no try it, if yes say : When two place must hold exactly two pieces (for exemple the 1x1 and 1x2), even if we don’t know which one is where, we know the rest of the puzzle can’t use those. This is true for n tile holding n pieces, since all of those are reserved for those spot, rest of the puzzle must use other shapes]
 
 ### T0714
 - what: message · STEP_INFO › mismatch-hall · Title or explanation of a step in the step-by-step view.
-- now: Mismatch: few shapes, all taken
+- now: All shapes are taken
+- new: All shapes are taken
+
+### T1243
+- what: message · STEP_INFO › mismatch-hall · Title or explanation of a step in the step-by-step view.
+- now: We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was linked, one of those shapes will have no other place left, so the puzzle would be impossible.
 - new: 
 
 ### T0715
 - what: message · STEP_INFO › mismatch-hall · Title or explanation of a step in the step-by-step view.
-- now: Every piece has a different shape and the pieces are small, so there are only a few shapes. Some pieces can only be a few of them, and when there are as many such pieces as shapes they take all of them. The other pieces lose those shapes, and the shapes left for this piece all agree on this edge.
-- new: 
+- now: We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was walled, one of those shapes will have no other place left, so the puzzle would be impossible.
+- new: We have few piece possible in this puzzle, and with missmatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was walled, one of those shape will have no other place left, so the puzzle would be impossible [make a second version with linked instead of walled]
 
 ### T0716
 - what: message · STEP_INFO › cmp-box · Title or explanation of a step in the step-by-step view.
-- now: Compass + Boxy: the rectangle
-- new: 
+- now: Rectangles for compasses
+- new: Rectangles for compasses
 
 ### T0717
 - what: message · STEP_INFO › cmp-box · Title or explanation of a step in the step-by-step view.
-- now: The piece is a rectangle, so each compass number counts whole rows or columns on that side. The solver listed every rectangle that fits all the numbers, and they all agree on this edge.
-- new: 
-
-### T0718
-- what: message · STEP_INFO › gemini-anchor · Title or explanation of a step in the step-by-step view.
-- now: Gemini: the one line that can match
-- new: 
-
-### T0719
-- what: message · STEP_INFO › gemini-anchor · Title or explanation of a step in the step-by-step view.
-- now: Both pieces of the Gemini wall have a closed straight line of the same length, and one of them has room for only that one. So the turn or mirror that copies one shape onto the other sends line onto line. Of those few ways, the ones that still fit after copying the known tiles across all have a wall here.
-- new: 
-
-### T0720
-- what: message · STEP_INFO › gemini-anchor · Title or explanation of a step in the step-by-step view.
-- now: Both pieces of the Gemini wall have a closed straight line of the same length, and one of them has room for only that one. So the turn or mirror that copies one shape onto the other sends line onto line. Of those few ways, the ones that still fit after copying the known tiles across all have these two tiles in one piece.
-- new: 
-
-### T0721
-- what: message · STEP_INFO › gemini-place · Title or explanation of a step in the step-by-step view.
-- now: Gemini / Delta: the shapes on both sides
-- new: 
+- now: When every piece is a rectangle, compasses are way more restricted since wrapping around is irrelevant. Knowing this, this edge is forced.
+- new: When every piece is a rectangle, compass are way more restricted since wrapping around is irrelevant. Knowing this, this edge is forced.
 
 ### T0722
 - what: message · STEP_INFO › gemini-place · Title or explanation of a step in the step-by-step view.
 - now: The solver listed every piece each side of the wall can still become. Across a Gemini wall both sides have the same shape, so each side keeps only the shapes the other side can have too (across a Delta wall, a side left with one shape takes that shape away from the other). The shapes left for this side all agree on this edge.
-- new: 
+- new: The solver just blindly tried all placement for the piece across that Gemini wall, all of them need this link [ make 3 more, one with delta and link, one with Gemini and wall, one with delta and wall]
 
 ### T0723
 - what: message · STEP_INFO › region-merge · Title or explanation of a step in the step-by-step view.
-- now: Two groups, one piece
-- new: 
+- now: Too big to be separate
+- new: Too big to be separate
 
 ### T0724
 - what: message · STEP_INFO › region-merge · Title or explanation of a step in the step-by-step view.
-- now: An area closed in by walls has only so many tiles. The solver tried every way to split its big groups into pieces with the sizes the Inequality walls ask for, and in every way that fits these two groups are in the same piece. So they are one piece, even where they do not touch yet.
-- new: 
-
-### T0725
-- what: message · STEP_INFO › size-cut · Title or explanation of a step in the step-by-step view.
-- now: One size, one narrow tile
-- new: 
+- now: These two pieces must be the same, even if they don’t touch yet, since their size would be too big for the puzzle if they weren’t.
+- new: These two pieces must be the same, even if they don’t touch yet, since their size would be too big for the puzzle if they weren’t
 
 ### T0726
 - what: message · STEP_INFO › size-cut · Title or explanation of a step in the step-by-step view.
-- now: Every piece has the same size here. This tile is the only way into a part of the board, so only its own piece reaches in from outside, and it takes exactly what is left of that part after whole pieces: nothing (a wall) or some tiles (open).
-- new: 
+- now: Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a wall.
+- new: Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a wall [make another with link]
 
-### T0727
-- what: message · STEP_INFO › cmp-wrap · Title or explanation of a step in the step-by-step view.
-- now: Compass: the piece has to go this way
+### T1244
+- what: message · STEP_INFO › size-cut · Title or explanation of a step in the step-by-step view.
+- now: Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a link.
 - new: 
 
 ### T0728
 - what: message · STEP_INFO › cmp-wrap · Title or explanation of a step in the step-by-step view.
-- now: The compass piece needs this tile (or edge) to have enough tiles on some side, or in total, so it is part of the piece.
-- new: 
-
-### T0729
-- what: message · STEP_INFO › cmp-place · Title or explanation of a step in the step-by-step view.
-- now: Compass: every way the piece can be
-- new: 
+- now: This compass must have this tile to have enough for one of its numbers, so it’s a link
+- new: This compass must have this tile to have enough for one of it’s number, so it’s a link
 
 ### T0730
 - what: message · STEP_INFO › cmp-place · Title or explanation of a step in the step-by-step view.
-- now: The solver listed every piece that fits all the compass numbers, the size and the walls already decided. Every one of them leaves this tile out, so there is a wall.
-- new: 
+- now: The solver just blindly tried every way to place this piece. In all of them this needs to be a wall.
+- new: The solver just blindly tried every way to place this piece. In all of them this needs to be a wall
 
 ### T0731
 - what: message · STEP_INFO › cmp-place · Title or explanation of a step in the step-by-step view.
-- now: The solver listed every piece that fits all the compass numbers, the size and the walls already decided. Every one of them holds this tile, so the two tiles are in one piece.
-- new: 
+- now: The solver just blindly tried every way to place this piece. In all of them this needs to be a link.
+- new: The solver just blindly tried every way to place this piece. In all of them this needs to be a link
 
 ### T0732
 - what: message · STEP_INFO › cmp-crowd · Title or explanation of a step in the step-by-step view.
-- now: Compass: room for every compass
+- now: Size of compasses
+- new: Size of compasses
+
+### T1245
+- what: message · STEP_INFO › cmp-crowd · Title or explanation of a step in the step-by-step view.
+- now: Every compass also has a minimum size, and we are getting size limited. Making this edge a link would force the total size to overflow, it must be a wall.
 - new: 
 
 ### T0733
 - what: message · STEP_INFO › cmp-crowd · Title or explanation of a step in the step-by-step view.
-- now: The compasses here each need tiles for their pieces, and there are only so many tiles. Only one choice for this edge leaves enough for all of them.
-- new: 
+- now: Every compass also has a minimum size, and we are getting size limited. Making this edge a wall would force the total size to overflow, it must be a link.
+- new: Every compass also have a minimum size, and we are getting size limited. Making this edge a wall would force the total size to overflow, it must be a link [make another with wall/link reversed]
 
 ### T0734
 - what: message · STEP_INFO › cmp-excl · Title or explanation of a step in the step-by-step view.
-- now: Compass: this tile stays out
-- new: 
+- now: This tile stays out
+- new: This tile stays out
 
 ### T0735
 - what: message · STEP_INFO › cmp-excl · Title or explanation of a step in the step-by-step view.
 - now: Putting this tile in the compass piece breaks a rule, so it belongs to another piece.
-- new: 
+- new: =
 
 ### T0901
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: Two clues, two pieces
-- new: 
+- new: =
 
 ### T0913
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The solver tried these two clues in one piece, and the rules could not all be met that way. So they are in different pieces, with a wall between their groups.
-- new: 
+- now: The solver tried these two clues in one piece, and the rules could not all be met that way. So they are in different pieces, and are walled off.
+- new: The solver tried these two clues in one piece, and the rules could not all be met that way. So they are in different pieces, and are walled off.
 
 ### T1175
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Shape ruled out
-- new: 
+- now: Can’t merge
+- new: Can’t merge
 
 ### T1176
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Earlier steps ruled out some shapes for the pieces of these groups. Joined, they could only take one of those shapes, so they are different pieces, with a wall between them.
-- new: 
+- now: Those two groups when merged would form a shape we know isn’t allowed. They need to be walled off.
+- new: Those two group when merged would form a shape we know isn’t allowed. They need to be walled off
 
 ### T1177
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Closed-in area: one piece per group
-- new: 
-
-### T1178
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The rules fix how many pieces this area closed in by walls holds, and it has exactly that many groups. So every group is a piece of its own, with walls between them.
-- new: 
-
-### T1173
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Earlier steps found the sizes the pieces of these two groups can have, and no size is on both lists. So they are different pieces, with a wall between them.
-- new: 
-
-### T1168
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Number of pieces in closed-in areas
-- new: 
+- now: Closed in area
+- new: Closed in area
 
 ### T1169
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The rules and clues fix how many pieces the board has, at least and at most, and every area closed in by walls holds whole pieces. Added up, the areas leave this one as many pieces as it has groups, so every group here is a piece of its own, with walls between them.
-- new: 
+- now: This area is closed in and known to have exactly as many pieces as we currently have. This means the pieces we currently have are all on their own, with walls between them.
+- new: [use T1178]
+
+### T1173
+- what: message · Built by the page while it runs, so it only shows in some situations.
+- now: The solver reduced the possible size of those two pieces, and none of those match. Since we know they have different size they are different pieces.
+- new: The solver reduced the possible size of those two pieces, and none of those match. Since we know they have different size they are different pieces.
+
+### T1168
+- what: message · Built by the page while it runs, so it only shows in some situations.
+- now: Closed in areas
+- new: Closed in areas
 
 ### T1170
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The rules and clues fix how many pieces the board has, at least and at most, and every area closed in by walls holds whole pieces. Added up, the areas leave this one room for only one piece, so all its tiles are one piece.
-- new: 
-
-### T0924
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Boxy + Mismatch: every rectangle is used
-- new: 
+- now: The solver knows the minimum and maximum amount of total pieces in this puzzle. This closed in spot must be one piece to satisfy that.
+- new: The solver knows the minimum and maximum amount of total pieces in this puzzle. This closed in spot must be one piece to satisfy that
 
 ### T0925
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Every piece is a different rectangle, and the board has exactly as many tiles as all the rectangles still possible put together. So each of those rectangles is used once, and each needs a place on the board.
-- new: 
+- now: We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle.
+- new: [use All shapes are taken]
 
 ### T0926
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Gemini and Delta: never the same two pieces
-- new: 
+- now: Gemini != delta
+- new: Gemini != delta
 
 ### T1026
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: A Gemini wall has two pieces of the same shape on its sides and a Delta wall two pieces of different shapes, so a Gemini wall and a Delta wall are always between different pairs of pieces.
-- new: 
+- now: If a piece touches both a Gemini and a delta wall, we know the tiles on the other side of those are different pieces. So they must be walled off.
+- new: If a piece touches both a Gemini and a delta wall, we know the tiles on the other side of those are different pieces. So they must be walled off.
 
 ### T0927
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Size Separation: a place for the piece
-- new: 
+- now: Where to put this size
+- new: Where to put this size
 
 ### T0928
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: Touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.
-- new: 
+- new: =
 
 ### T0929
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: Heterogeneous: a place for the piece
-- new: 
+- new: [seems redundant? No piece can be the same size anyway]
 
 ### T0930
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: With Heterogeneous, touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.
-- new: 
-
-### T0931
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Area number: every place the piece fits
-- new: 
+- new: [seems redundant? No piece can be the same size anyway]
 
 ### T0932
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The solver listed every place where the piece of this area number still fits with its size. They all agree on this edge.
+- now: The solver just blindly tried every way to place this area number. In every possibility this needs to be a wall.
+- new: The solver just blindly tried every way to place this area number. In every possibility this needs to be a wall [make one for link]
+
+### T1246
+- what: message · Built by the page while it runs, so it only shows in some situations.
+- now: The solver just blindly tried every way to place this area number. In every possibility this needs to be a link.
 - new: 
 
 ### T0933
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Size Separation: one size for every piece
-- new: 
+- now: Trivial case
+- new: Trivial case
 
 ### T0934
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Only one size is possible, and touching pieces always have different sizes, so no two pieces touch: every edge left is open.
-- new: 
-
-### T0935
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Mingle Shape: one shape for every piece
-- new: 
+- now: There is only one size possible with size separation, the whole puzzle is the piece.
+- new: There is only one size possible with size separation, the whole puzzle is the piece
 
 ### T0936
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Only one shape is possible, and touching pieces always have different shapes, so no two pieces touch: every edge left is open.
-- new: 
-
-### T0937
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Heterogeneous: one size for every piece
-- new: 
+- now: There is only one shape possible with mingle shape, the whole puzzle is the piece.
+- new: There is only one shape possible with mingle shape, the whole puzzle is the piece
 
 ### T0938
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Only one size is possible, and with Heterogeneous touching pieces always have different sizes, so no two pieces touch: every edge left is open.
-- new: 
+- now: There is only one size possible with heterogeneous, the whole puzzle is the piece.
+- new: There is only one size possible with heterogeneous, the whole puzzle is the piece
 
 ### T0939
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Size Separation: never three walls at a corner
-- new: 
+- now: Two possible sizes
+- new: Two possible sizes
 
 ### T0940
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Only two sizes are possible and touching pieces have different sizes, so three pieces never meet at one corner: a corner never has exactly three walls. The walls already at this corner leave one choice.
-- new: 
+- now: There are exactly two sizes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.
+- new: There are exactly two size possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.
 
 ### T0941
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Mingle Shape: never three walls at a corner
-- new: 
+- now: Two shapes possible
+- new: Two shapes possible
 
 ### T0942
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Only two shapes are possible and touching pieces have different shapes, so three pieces never meet at one corner: a corner never has exactly three walls. The walls already at this corner leave one choice.
-- new: 
+- now: There are exactly two shapes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.
+- new: There are exactly two shape possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.
 
 ### T0943
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: Heterogeneous: never three walls at a corner
-- new: 
+- new: [seems redundant, if two size are possible whole puzzle is two pieces]
 
 ### T0944
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: Only two sizes are possible and with Heterogeneous touching pieces have different sizes, so three pieces never meet at one corner: a corner never has exactly three walls. The walls already at this corner leave one choice.
-- new: 
+- new: [seems redundant, if two size are possible whole puzzle is two pieces]
 
 ### T0945
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Some of these tiles are already known to be in one piece, and some groups already have a wall between them somewhere else.
+- now: Some of these shapes are known to be the same piece and some are known to be different pieces, so these edges must follow.
 - new: 
 
 ### T1135
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The solver listed every place where the polyomino's shape still fits. Edges outside all of them are walls; edges inside all of them are open.
-- new: 
+- now: The solver just blindly checked every way to place this polyomino. Every single one that worked had these edges in common so they must be in a solution.
+- new: [same text as tried every shape but adapted with polymino]
 
 ### T0947
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The solver listed every placement of every bank shape (all turns and flips) that still fits around this group. Edges outside all of them are walls; edges inside all of them are open.
-- new: 
+- now: The solver just blindly tried every placement for this group that is in the bank shape. In every one these edges need to be the same.
+- new: [same text as tried every shape but adapted with bank shape (use "that is in the bank shape"]
 
 ### T0948
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The board is held together here by a single connection, and only one choice for it leaves each side with a number of tiles whole pieces of the allowed sizes can cover.
-- new: 
+- now: The board has a choke point here, and only one choice for it keeps the remaining area possible with the size of the pieces.
+- new: [I think I already wrote this?]
 
 ### T0949
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Every piece has the same shape, and one shape is left. The solver listed every place it still fits around this group. Edges outside all of them are walls; edges inside all of them are open.
-- new: 
+- now: We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.
+- new: [I think I already wrote this?]
 
 ### T0950
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: This group can only become one shape. The solver listed every place where that shape still fits. Edges outside all of them are walls; edges inside all of them are open.
-- new: 
+- now: This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.
+- new: [I think I already wrote this?]
 
 ### T0951
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Every piece is a rectangle. The solver listed every rectangle of an allowed size that holds this group's tiles. Edges outside all of them are walls; edges inside all of them are open.
-- new: 
+- now: The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.
+- new: [I think I already wrote this?]
 
 ### T0952
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the twin could still have a line that long, and the lengths left say where this line ends.
-- new: 
-
-### T0953
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Both pieces of the Gemini wall have a closed straight line of the same length, and one of them has room for only that one. So the turn or mirror that copies one shape onto the other sends line onto line. Of those few ways, the ones that still fit after copying the known tiles across all agree on these edges.
-- new: 
+- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible these edges are the same.
+- new: [I think I already wrote this?]
 
 ### T0954
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The solver listed every piece that fits all the compass numbers, the size and the walls already decided. Tiles that none of them holds are cut off by walls; tiles that all of them hold are joined.
-- new: 
+- now: The solver just blindly tried every way to place this piece. In all of them these edges are the same.
+- new: [same as tried every placement compass?]
 
 ### T0955
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Match: one size for every piece
-- new: 
-
-### T0956
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Every piece has the same shape, so the same size, and only some sizes still work for the whole board.
-- new: 
+- now: Same shape means same size
+- new: Same shape means same size
 
 ### T0957
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Every piece has the same shape, so the same size, and only some sizes still work for the whole board. Joined, these two groups would have a size outside those, so there is a wall between them.
-- new: 
-
-### T0958
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Mismatch: enough different shapes
-- new: 
-
-### T0959
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Every piece has a different shape, and each size has only so many shapes, so only some piece sizes still work for the whole board.
-- new: 
+- now: Since Match forces each shape to be the same, that means each size is the same. Only some of those work with the whole board, and joining those would force it to break, so it’s a wall
+- new: Since Match forces each shape to be the same, that means each size is the same. Only some of those work with the whole board, and joining those would force it to break, so it’s a wall
 
 ### T0960
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Every piece has a different shape, and each size has only so many shapes, so only some piece sizes still work for the whole board. Joined, these two groups would have a size outside those, so there is a wall between them.
-- new: 
+- now: Only some piece sizes can still cover the whole board. These two groups can’t merge otherwise they would have a size that isn’t allowed.
+- new: [I already wrote someone similar]
 
 ### T1027
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Omits: never one of those shapes
-- new: 
+- now: Can’t join
+- new: Can’t join
 
 ### T1028
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: Joined, these two groups would hold a shape of the Omits, so there is a wall between them.
-- new: 
+- new: =
 
 ### T1029
 - what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Sizes that can fill the board
-- new: 
-
-### T1030
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: Only some piece sizes can still cover the whole board. Joined, these two groups would have a size outside those, so there is a wall between them.
-- new: 
+- now: Sizes allowed
+- new: Sizes allowed
 
 ### T1126
 - what: message · STEP_WHY_EXTRA › size · Built by the page while it runs, so it only shows in some situations.
 - now: a piece would get a size the size rules do not allow
-- new: 
+- new: =
 
 ### T1127
 - what: message · STEP_WHY_EXTRA › wall-inside · Built by the page while it runs, so it only shows in some situations.
 - now: a wall would lie inside one piece
-- new: 
+- new: =
 
 ### T0737
 - what: message · STEP_WHY_EXTRA › forbidden · Built by the page while it runs, so it only shows in some situations.
 - now: two tiles that cannot share a piece would be joined
-- new: 
+- new: =
 
 ### T1128
 - what: message · STEP_WHY_EXTRA › no-exit · Built by the page while it runs, so it only shows in some situations.
 - now: a group that still has to grow would have no way out
-- new: 
+- new: =
 
 ### T1129
 - what: message · STEP_WHY_EXTRA › reach · Built by the page while it runs, so it only shows in some situations.
-- now: a group could not reach enough tiles to become a big enough piece
-- new: 
-
-### T1130
-- what: message · STEP_WHY_EXTRA › min-reach · Built by the page while it runs, so it only shows in some situations.
-- now: a group could not reach the Minimum number of tiles
-- new: 
+- now: a group could not reach enough tiles to be big enough
+- new: a group could not reach enough tiles to be big enough
 
 ### T1131
 - what: message · STEP_WHY_EXTRA › compass · Built by the page while it runs, so it only shows in some situations.
 - now: a compass piece could not get all its numbers
-- new: 
+- new: =
 
 ### T0738
 - what: message · out › title · Built by the page while it runs, so it only shows in some situations.
-- now: {1} (part {2} of {3})
-- new: 
+- now: {1} (part {2} / {3})
+- new: {1} (part {2} / {3}
 
 ### T0739
 - what: message · stepTexts · Built by the page while it runs, so it only shows in some situations.
-- now: Same deduction, continued
-- new: 
-
-### T0741
-- what: message · stepTexts · Built by the page while it runs, so it only shows in some situations.
-- now: The same deduction as the step before also settles every edge round this piece, which finishes it.
-- new: 
-
-### T1210
-- what: message · stepTexts · Built by the page while it runs, so it only shows in some situations.
-- now: The same deduction, applied again to what the steps before decided, also decides these edges.
-- new: 
+- now: Same thing as before
+- new: Same thing as before
 
 ### T0740
 - what: message · stepTexts · Built by the page while it runs, so it only shows in some situations.
-- now: The same deduction as the steps before also decides these remaining edges.
-- new: 
+- now: We use the exact same logic here.
+- new: We use the exact same logic here
 
 ### T0742
 - what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.
 - now: Start
-- new: 
+- new: =
 
 ### T0743
 - what: message · stepTextsBase › title · Built by the page while it runs, so it only shows in some situations.
 - now: The puzzle as given
-- new: 
+- new: =
 
 ### T0744
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: Step through to see what the solver proves, one deduction at a time. Each step outlines the edges it decides. Teal bars are walls, blue links join two tiles of one piece, and tiles that share a colour are in one piece even before they touch. Everything proven here holds in every tiling.
-- new: 
-
-### T1236
-- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: With Loopy the walls form loops, so every tile is one of two colours: blue for the tiles next to the outside, orange for the others. A wall changes the colour, a link keeps it. A group of linked tiles turns blue or orange as soon as known walls and links tie it to the outline; until then it has a colour of its own. Step through to see what the solver proves, one deduction at a time. Each step outlines the edges it decides. Teal bars are walls, and blue links join two tiles of one piece. Everything proven here holds in every tiling.
-- new: 
-
-### T1237
-- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: This puzzle has two pieces at most, so every tile belongs to the blue piece or the orange one. A wall changes the colour, a link keeps it. A group of linked tiles turns blue or orange as soon as known walls and links tie it to the first group that got a colour; until then it has a colour of its own. Step through to see what the solver proves, one deduction at a time. Each step outlines the edges it decides. Teal bars are walls, blue links join two tiles of one piece, and tiles that share a colour are in one piece even before they touch. Everything proven here holds in every tiling.
-- new: 
+- now: Go step by step to see what the solver proves one deduction at a time. Everything proven holds in every tiling.
+- new: Go step by step to see what the solver proves one deduction at a time. Everything proven holds in every tiling.
 
 ### T0745
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: For this puzzle the solver’s rules decide no edge on their own, so the last step does all the work with an exhaustive search.
-- new: 
+- now: Sadly this puzzle stumped the solver so everything is done by an exhaustive search. Or it’s small enough it assumed it would be the fastest.
+- new: Sadly this puzzle stumped the solver so everything is done by an exhaustive search. Or it’s small enough it assumed it would be the fastest
 
 ### T0746
 - what: message · meta · Built by the page while it runs, so it only shows in some situations.
 - now: same-piece link
-- new: 
+- new: [where?]
 
 ### T0747
 - what: message · meta · Built by the page while it runs, so it only shows in some situations.
 - now: same-piece links
-- new: 
+- new: [where?]
 
 ### T0748
 - what: message · meta · Built by the page while it runs, so it only shows in some situations.
 - now: edge already inside a joined group
-- new: 
+- new: [where?]
 
 ### T0749
 - what: message · meta · Built by the page while it runs, so it only shows in some situations.
 - now: edges already inside a joined group
-- new: 
-
-### T0750
-- what: message · mark · Built by the page while it runs, so it only shows in some situations.
-- now: Every tile known to be in that piece now has the same colour.
-- new: 
+- new: [where?]
 
 ### T0883
 - what: message · what · Built by the page while it runs, so it only shows in some situations.
 - now: one symbol
-- new: 
+- new: =
 
 ### T0884
 - what: message · what · Built by the page while it runs, so it only shows in some situations.
 - now: one rose of each type
-- new: 
+- new: =
 
 ### T0885
 - what: message · what · Built by the page while it runs, so it only shows in some situations.
 - now: one of the area numbers
-- new: 
+- new: =
 
 ### T0751
 - what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.
 - now: Rule
-- new: 
+- new: =
 
-### T0886
+### T0756
 - what: message · stepTextsBase › title · Built by the page while it runs, so it only shows in some situations.
-- now: Only one piece it can be in
-- new: 
+- now: Far link
+- new: Far link
 
 ### T0887
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: Every piece holds exactly {1}. The ringed tiles have only one piece left they can belong to, so they are in that piece, even though they do not touch yet.{2}
-- new: 
-
-### T1225
-- what: message · stepTextsBase › title · Built by the page while it runs, so it only shows in some situations.
-- now: Two area numbers, one piece
-- new: 
+- now: Every piece holds exactly {1}. Even if they don’t touch yet, those tiles are the same piece, so they will be marked with the same color.
+- new: Every piece holds exactly {1}. Even if they don’t touch yet, those tile are the same piece, so they will be marked with the same color
 
 ### T1226
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: The ringed tiles carry the same area number, and the area closed in by walls round them has fewer tiles than two pieces of that size need. So they are one piece, even though they do not touch yet.{1}
-- new: 
+- now: Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color.
+- new: Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color
 
 ### T0752
 - what: message · stepTextsBase › title · Built by the page while it runs, so it only shows in some situations.
-- now: The only way to connect
-- new: 
+- now: The only path
+- new: The only path
 
 ### T0753
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
 - now: they belong
-- new: 
+- new: =
 
 ### T0754
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
 - now: it belongs
-- new: 
+- new: =
 
 ### T0755
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: The parts of one piece that do not touch yet still have to meet, and every way to connect them passes through the ringed tile{1}, so {2} to that piece.{3}
-- new: 
-
-### T0756
-- what: message · stepTextsBase › title · Built by the page while it runs, so it only shows in some situations.
-- now: Far apart, but one piece
-- new: 
+- now: Tiles of one piece that do not touch still have to connect at the end of the day. And every way to link them goes through those tiles, so {1} to that piece as well.
+- new: Tiles of one piece that do not touch still have to connect at the end of the day. And every way to link them goes through those tiles, so {2} to that piece as well.
 
 ### T0757
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: The rule steps so far put the ringed tiles in one piece, even though they do not touch yet.{1}
-- new: 
-
-### T0758
-- what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.
-- now: Checked by trying the other way
-- new: 
+- now: Even if far away, those two tiles must be the same piece, we’ll mark them the same color.
+- new: Even if far away, those two tiles must be the same piece, we’ll mark them the same color
 
 ### T0759
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: The ringed tiles are in one piece, even though they do not touch yet: the solver tried them in different pieces, and the rules could not all be met that way.{1}
-- new: 
+- now: The solver tried to make those two tiles different pieces and it breaks some rules on the way. They have to be the same piece and so will be the same color.
+- new: The solver tried to make those two tiles different pieces and it breaks some rules on the way. They have to be the same piece and so will be the same color.
 
 ### T0905
 - what: message · title · Built by the page while it runs, so it only shows in some situations.
-- now: These two tiles are in one piece
-- new: 
+- now: These tiles are linked
+- new: These tiles are linked
 
 ### T0906
 - what: message · title · Built by the page while it runs, so it only shows in some situations.
-- now: There is a wall here
-- new: 
+- now: These tiles aren’t linked
+- new: These tiles aren’t linked
 
 ### T0762
 - what: message · concl · Built by the page while it runs, so it only shows in some situations.
-- now: The two tiles at the outlined edge are in one piece.
-- new: 
+- now: There is a link at this edge.
+- new: There is a link at this edge.
 
 ### T0763
 - what: message · concl · Built by the page while it runs, so it only shows in some situations.
-- now: There is a wall at the outlined edge.
-- new: 
+- now: There is a wall at this edge.
+- new: There is a wall at this edge.
 
 ### T1132
 - what: message · other · Built by the page while it runs, so it only shows in some situations.
 - now: a wall there
-- new: 
+- new: =
 
 ### T0907
 - what: message · other · Built by the page while it runs, so it only shows in some situations.
-- now: the two tiles in one piece
-- new: 
+- now: a link there
+- new: a link there
+
+### T0758
+- what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.
+- now: Checked by trying the other way
+- new: Far link
 
 ### T0765
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: the rules could not all be met
-- new: 
+- now: it broke by contradiction from other rules
+- new: it broke by contradiction from other rules
 
 ### T0766
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
 - now: {1} The solver tried {2} instead and found that {3}.
-- new: 
+- new: =
 
 ### T0767
 - what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.
 - now: Checked by search
-- new: 
+- new: =
 
 ### T0768
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: {1} The solver tried every way to go on with {2} instead, and none of them works out. This is a brute-force check, so there is no short rule to quote.
-- new: 
+- now: {1} The solver tried every way to go on with {2} instead, and none of them works out. This is a brute-force check, not pretty, but it works.
+- new: {1} The solver tried every way to go on with {2} instead, and none of them works out. This is a brute-force check, not pretty, but it works.
 
 ### T0769
 - what: message · stepTextsBase · Built by the page while it runs, so it only shows in some situations.
-- now: These tiles are in one piece: a wall here would break a rule ({1}).
-- new: 
+- now: These tiles are linked, otherwise it would break a rule ({1}).
+- new: These tiles are linked, otherwise it would break a rule ({1})
 
 ### T0770
 - what: message · stepTextsBase · Built by the page while it runs, so it only shows in some situations.
-- now: These tiles are in one piece.
-- new: 
+- now: These tiles are linked.
+- new: These tiles are linked
 
 ### T0908
 - what: message · stepTextsBase · Built by the page while it runs, so it only shows in some situations.
-- now: There is a wall between these groups: joining them would break a rule ({1}).
-- new: 
+- now: These tiles are walled off, otherwise it would break a rule ({1}).
+- new: These tiles are walled off, otherwise it would break a rule ({1})
 
 ### T0771
 - what: message · stepTextsBase · Built by the page while it runs, so it only shows in some situations.
-- now: This follows from the rules already used.
-- new: 
+- now: This also works with the rules already used before.
+- new: This also work with the rules already used before.
 
 ### T0915
 - what: message · res · Built by the page while it runs, so it only shows in some situations.
 - now: open edge
-- new: 
+- new: =
 
 ### T0916
 - what: message · res · Built by the page while it runs, so it only shows in some situations.
 - now: open edges
-- new: 
+- new: =
 
 ### T0917
 - what: message · res · Built by the page while it runs, so it only shows in some situations.
 - now: This decides the outlined edges: {1} and {2}.
-- new: 
+- new: =
 
 ### T0918
 - what: message · res · Built by the page while it runs, so it only shows in some situations.
 - now: So the outlined edge is a wall.
-- new: 
+- new: =
 
 ### T0919
 - what: message · res · Built by the page while it runs, so it only shows in some situations.
 - now: So the {1} outlined edges are walls.
-- new: 
+- new: =
 
 ### T0920
 - what: message · res · Built by the page while it runs, so it only shows in some situations.
-- now: So the outlined edge is open: the two tiles are in one piece.
-- new: 
+- now: So the outlined edge is a link.
+- new: So the outlined edge is a link.
 
 ### T0921
 - what: message · res · Built by the page while it runs, so it only shows in some situations.
-- now: So the {1} outlined edges are open: their tiles are in one piece.
-- new: 
+- now: So the {1} outlined edges are links.
+- new: So the {1} outlined edges are links.
 
 ### T0772
 - what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.
 - now: Follows from the proof above
-- new: 
+- new: =
 
 ### T0773
 - what: message · makeFinalStep › kicker · Built by the page while it runs, so it only shows in some situations.
 - now: Solved
-- new: 
+- new: =
 
 ### T0774
 - what: message · makeFinalStep › title · Built by the page while it runs, so it only shows in some situations.
 - now: Every edge is decided
-- new: 
+- new: =
 
 ### T0775
 - what: message · makeFinalStep › text · Built by the page while it runs, so it only shows in some situations.
-- now: The rules above settled every edge, and the exact solver confirmed that no other tiling exists.
-- new: 
+- now: The rules above settled every edge, and the exact solver confirmed that this puzzle is indeed unique !
+- new: The rules above settled every edge, and the exact solver confirmed that this puzzle is indeed unique !
 
 ### T0776
 - what: message · makeFinalStep › kicker · Built by the page while it runs, so it only shows in some situations.
 - now: Exhaustive search
-- new: 
+- new: =
 
 ### T0777
 - what: message · makeFinalStep › title · Built by the page while it runs, so it only shows in some situations.
 - now: The rest is found by search
-- new: 
+- new: =
 
 ### T0778
 - what: message · makeFinalStep › text · Built by the page while it runs, so it only shows in some situations.
-- now: The rules above settle {1} of {2} edges. For the other {3} the solver switched to an exhaustive search of the remaining possibilities, and exactly one tiling survives (shown). Edges found by search are drawn in purple.
-- new: 
+- now: The rules before settled {1} out of {2} edges. For the other {3} the solver switched to an exhaustive search, drawn in purple. If you think it didn’t need it you can untick the checkmark next to the find uniqueness button that forces the solver to not go exhaustive unless it has to.
+- new: The rules before settled {1} out of {2} edges. For the other {3} the solver switched to an exhaustive search, drawn in purple. If you think it didn’t need it you can untick the checkmark next to the find uniqueness button that forces the solver to not go exhaustive unless it has to.
 
 ### T0779
 - what: message · makeFinalStep › kicker · Built by the page while it runs, so it only shows in some situations.
 - now: Not unique
-- new: 
+- new: =
 
 ### T0780
 - what: message · makeFinalStep › title · Built by the page while it runs, so it only shows in some situations.
 - now: More than one tiling remains
-- new: 
+- new: =
 
 ### T0781
 - what: message · makeFinalStep › text · Built by the page while it runs, so it only shows in some situations.
 - now: at least
-- new: 
+- new: =
 
 ### T0782
 - what: message · makeFinalStep › text · Built by the page while it runs, so it only shows in some situations.
-- now: Everything above holds in every tiling. For the other {1} of {2} edges the rules could not decide and the solver found {3}two different tilings. They differ at the ringed tiles; switch between them below. Edges found by search are drawn in purple.
-- new: 
+- now: Everything above holds in every tiling. For the other {1} of {2} edges the rules could not decide and the solver found {3}two different tilings. Edges found by search are drawn in purple.
+- new: Everything above holds in every tiling. For the other {1} of {2} edges the rules could not decide and the solver found {3} two different tilings. Edges found by search are drawn in purple.
 
 ### T0784
 - what: message · view › label · Built by the page while it runs, so it only shows in some situations.
-- now: Step {1} of {2}
-- new: 
+- now: Step {1} out of {2}
+- new: Step {1} out of {2}
 
 ### T0785
 - what: message · renderStepsView · Built by the page while it runs, so it only shows in some situations.
 - now: Final tiling{1}
-- new: 
+- new: =
 
 ### T0786
 - what: message · renderStepsView · Built by the page while it runs, so it only shows in some situations.
-- now: Start · {1} step{2}
-- new: 
+- now: Start, {1} step{2}
+- new: Start, {1} step{2}
 
 ### T0787
 - what: message · renderStepsView · Built by the page while it runs, so it only shows in some situations.
-- now: Result · step {1} of {2}
-- new: 
+- now: Result, step {1} of {2}
+- new: Result, step {1} of {2}
 
 ### T0788
 - what: message · renderStepsView · Built by the page while it runs, so it only shows in some situations.
 - now: Tiling A
-- new: 
+- new: =
 
 ### T0789
 - what: message · renderStepsView · Built by the page while it runs, so it only shows in some situations.
 - now: Tiling B
-- new: 
+- new: =
 
 ### T0790
 - what: message · replayDeductionTrace · Built by the page while it runs, so it only shows in some situations.
 - now: Replaying the solver’s reasoning…
-- new: 
+- new: [where]
 
 ### T0791
 - what: message · replayDeductionTrace · Built by the page while it runs, so it only shows in some situations.
 - now: Replaying the solver’s reasoning… {1} of {2} edges decided
-- new: 
+- new: [where]
 
 ### T0792
 - what: message · replayDeductionTrace · Built by the page while it runs, so it only shows in some situations.
 - now: Cancelled.
-- new: 
+- new: [where]
 
 ### T0793
 - what: message · replayDeductionTrace · Built by the page while it runs, so it only shows in some situations.
 - now: The replay stopped early: {1}
-- new: 
+- new: [where]

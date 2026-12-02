@@ -1,0 +1,543 @@
+{
+ "_": "Typo fixes on the author's rewrites (V1.0.65): spelling, a missing or extra plural / 's', capitals, a missing final full stop ([\"\", \".\"]), a missing closing bracket. The reason texts (WHY_TEXT / STEP_WHY_EXTRA) are read inside a sentence (\"... found that {reason}\"), so their first letter is lowercased and a final full stop dropped (listed as [\"^\", \"lower\"] and [\".$\", \"\"]). Each pair is [what he wrote, what goes on the page].",
+ "T0678": [
+  [
+   "found it’s only placement",
+   "found its only placement"
+  ]
+ ],
+ "T0679": [
+  [
+   "found it’s only placement",
+   "found its only placement"
+  ]
+ ],
+ "T0700": [
+  [
+   "the count of the watchtower decide this edge",
+   "the count of the watchtower decides this edge"
+  ],
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0717": [
+  [
+   "compass are way",
+   "compasses are way"
+  ]
+ ],
+ "T0724": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0728": [
+  [
+   "one of it’s number",
+   "one of its numbers"
+  ]
+ ],
+ "T0730": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0731": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T1176": [
+  [
+   "Those two group ",
+   "Those two groups "
+  ],
+  [
+   "",
+   "."
+  ]
+ ],
+ "T1178": [
+  [
+   "as many piece as",
+   "as many pieces as"
+  ],
+  [
+   "the piece we currently have",
+   "the pieces we currently have"
+  ]
+ ],
+ "T1170": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0934": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0936": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0938": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0940": [
+  [
+   "two size possible",
+   "two sizes possible"
+  ]
+ ],
+ "T0942": [
+  [
+   "two shape possible",
+   "two shapes possible"
+  ]
+ ],
+ "T1030": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0738": [
+  [
+   "{1} (part {2} / {3}",
+   "{1} (part {2} / {3})"
+  ]
+ ],
+ "T0741": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T1210": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0740": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0745": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0887": [
+  [
+   "those tile are",
+   "those tiles are"
+  ],
+  [
+   "",
+   "."
+  ]
+ ],
+ "T1226": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0757": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0769": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0770": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0908": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0771": [
+  [
+   "This also work with",
+   "This also works with"
+  ]
+ ],
+ "T0782": [
+  [
+   "found {3} two different",
+   "found {3}two different"
+  ]
+ ],
+ "T1198": [
+  [
+   "links that points",
+   "links that point"
+  ],
+  [
+   "setup file for windows",
+   "setup file for Windows"
+  ],
+  [
+   "setup file for linux",
+   "setup file for Linux"
+  ],
+  [
+   "Same as windows setup",
+   "Same as Windows setup"
+  ]
+ ],
+ "T0613": [
+  [
+   "N cell need",
+   "N cells need"
+  ]
+ ],
+ "T0617": [
+  [
+   ". trying both",
+   ". Trying both"
+  ]
+ ],
+ "T0713": [
+  [
+   "When two place must",
+   "When two places must"
+  ],
+  [
+   "for exemple",
+   "for example"
+  ],
+  [
+   "for n tile holding",
+   "for n tiles holding"
+  ],
+  [
+   "reserved for those spot,",
+   "reserved for those spots,"
+  ]
+ ],
+ "T0715": [
+  [
+   "We have few piece possible",
+   "We have few pieces possible"
+  ],
+  [
+   "with missmatch",
+   "with mismatch"
+  ],
+  [
+   "one of those shape will",
+   "one of those shapes will"
+  ],
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0726": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0733": [
+  [
+   "Every compass also have",
+   "Every compass also has"
+  ],
+  [
+   "",
+   "."
+  ]
+ ],
+ "T0932": [
+  [
+   "",
+   "."
+  ]
+ ],
+ "T1174": [
+  [
+   "^",
+   "lower"
+  ]
+ ],
+ "T1171": [
+  [
+   "^",
+   "lower"
+  ]
+ ],
+ "T1167": [
+  [
+   "more (or less) pieces",
+   "more (or fewer) pieces"
+  ],
+  [
+   ".$",
+   ""
+  ]
+ ],
+ "T0991": [
+  [
+   "different amount of roses",
+   "different amounts of roses"
+  ]
+ ],
+ "T0335": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   ".$",
+   ""
+  ]
+ ],
+ "T0345": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   ".$",
+   ""
+  ]
+ ],
+ "T0994": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   ".$",
+   ""
+  ]
+ ],
+ "T0351": [
+  [
+   "^",
+   "lower"
+  ]
+ ],
+ "T0352": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "And in such break boxy",
+   "And as such breaks boxy"
+  ]
+ ],
+ "T0354": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "and so break non-boxy",
+   "and so breaks non-boxy"
+  ]
+ ],
+ "T1001": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "it’s number",
+   "its number"
+  ]
+ ],
+ "T1004": [
+  [
+   "one of the bank shape",
+   "one of the bank shapes"
+  ]
+ ],
+ "T1005": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "it’s wall requirement",
+   "its wall requirement"
+  ],
+  [
+   ".$",
+   ""
+  ]
+ ],
+ "T0366": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "Gemini wall contain",
+   "Gemini wall contains"
+  ]
+ ],
+ "T1008": [
+  [
+   "has a most two",
+   "has at most two"
+  ]
+ ],
+ "T0370": [
+  [
+   "and break will Heterogeneous",
+   "and will break Heterogeneous"
+  ]
+ ],
+ "T0372": [
+  [
+   "^",
+   "lower"
+  ]
+ ],
+ "T0373": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "3 wall and",
+   "3 walls and"
+  ]
+ ],
+ "T0376": [
+  [
+   "^",
+   "lower"
+  ]
+ ],
+ "T0377": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "more then 0",
+   "more than 0"
+  ],
+  [
+   ".$",
+   ""
+  ]
+ ],
+ "T0380": [
+  [
+   "^",
+   "lower"
+  ]
+ ],
+ "T1012": [
+  [
+   "no size left that are still",
+   "no size left that is still"
+  ]
+ ],
+ "T0389": [
+  [
+   "^",
+   "lower"
+  ]
+ ],
+ "T1014": [
+  [
+   "no shape left that are still",
+   "no shape left that is still"
+  ]
+ ],
+ "T0396": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "group of tile known",
+   "group of tiles known"
+  ]
+ ],
+ "T0398": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "Compass are contradictory",
+   "Compasses are contradictory"
+  ]
+ ],
+ "T0399": [
+  [
+   "^",
+   "lower"
+  ]
+ ],
+ "T0409": [
+  [
+   "the area number have",
+   "the area numbers have"
+  ]
+ ],
+ "T0410": [
+  [
+   "all area number leave",
+   "all area numbers leave"
+  ]
+ ],
+ "T0413": [
+  [
+   "asigning",
+   "assigning"
+  ]
+ ],
+ "T0417": [
+  [
+   "chain of wall that compare size",
+   "chain of walls that compare sizes"
+  ]
+ ],
+ "T1016": [
+  [
+   "^",
+   "lower"
+  ],
+  [
+   "enough hole in",
+   "enough holes in"
+  ]
+ ]
+}

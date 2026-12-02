@@ -1,0 +1,7 @@
+{
+ "T0715": "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was walled, one of those shapes will have no other place left, so the puzzle would be impossible.",
+ "T0726": "Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a wall.",
+ "T0733": "Every compass also has a minimum size, and we are getting size limited. Making this edge a wall would force the total size to overflow, it must be a link.",
+ "T0932": "The solver just blindly tried every way to place this area number. In every possibility this needs to be a wall.",
+ "T1239": "There are exactly two colors, this allows the palisade to have way more impact since now the other side of walls must be the other color. With that in mind we only have one choice for this edge."
+}

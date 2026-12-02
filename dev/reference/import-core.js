@@ -217,19 +217,33 @@ const IMPORT_TEXT_RULES = [['wally', 'Wally', /\bwally\b/i], ['heterogeneous', '
 
 // workshop "metadata": 20 header bytes, then name, description, author as (int32 length, bytes incl. NUL); negative length = UTF-16
 function parseMetadata(u8){
-  try{
-    const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
-    let off = 20;
-    const str = () => {
-      const len = dv.getInt32(off, true); off += 4;
-      const n = len < 0 ? -len * 2 : len;
-      if(n < 0 || off + n > u8.byteLength) throw new Error('bad metadata');
-      const bytes = u8.subarray(off, off + n); off += n;
-      return new TextDecoder(len < 0 ? 'utf-16le' : 'utf-8').decode(bytes).replace(/\0+$/, '');
-    };
-    const name = str(), description = str(), author = str();
-    return { name, description, author };
-  } catch(e){ return null; }
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const readAt = start => {                          // name, description, author from byte `start` (null when they do not read cleanly)
+    try{
+      let off = start;
+      const str = () => {
+        const len = dv.getInt32(off, true); off += 4;
+        const n = len < 0 ? -len * 2 : len;
+        if(n < 0 || n > 200000 || off + n > u8.byteLength) throw new Error('bad metadata');
+        const bytes = u8.subarray(off, off + n); off += n;
+        const t = new TextDecoder(len < 0 ? 'utf-16le' : 'utf-8', { fatal: true }).decode(bytes).replace(/\0+$/, '');
+        if(/[\0-\x08\x0e-\x1f]/.test(t)) throw new Error('bad metadata');
+        return t;
+      };
+      const name = str(), description = str(), author = str();
+      return { name, description, author, rest: u8.byteLength - off };
+    } catch(e){ return null; }
+  };
+  const clean = m => m && ({ name: m.name, description: m.description, author: m.author });
+  const first = readAt(20);                          // the workshop's layout: 20 header bytes
+  if(first && (first.name || first.description)) return clean(first);
+  // V1.1.1: another header: the first offset where a title and the two other strings read, ending near the end of the file
+  for(let o = 0; o + 12 <= u8.byteLength && o <= 256; o++){ if(o === 20) continue; const m = readAt(o); if(m && m.name.trim() && m.rest <= 64) return clean(m); }
+  if(first) return clean(first);
+  // V1.1.1: no layout reads: the readable text, only to look for the rules it names (raw: never shown)
+  const t8 = new TextDecoder('latin1').decode(u8), t16 = new TextDecoder('utf-16le').decode(u8.subarray(0, u8.byteLength - u8.byteLength % 2));
+  const txt = (t8 + ' ' + t16).replace(/[^\x20-\x7e\u00a0-\u024f]+/g, ' ').trim();
+  return txt ? { name: '', description: txt, author: '', raw: true } : null;
 }
 
 // ---- minimal inflate (RFC 1951), used when the browser has no DecompressionStream ----
@@ -406,6 +420,17 @@ async function importExpand(inputs, problems, depth){
 }
 
 async function collectPuzzles(inputs){
+  // V1.1.1: what a metadata file says about a puzzle: its title, author, description, and the rules the text names
+  const named = new Set();                           // the items whose title came from a metadata file
+  const addMeta = (it, meta) => {
+    if(!meta.raw){
+      if(meta.name && !named.has(it)){ it.name = meta.name; named.add(it); }
+      if(meta.author && !it.author) it.author = meta.author;
+      if(meta.description && !it.description) it.description = meta.description;
+    }
+    const txt = (meta.name || '') + ' ' + (meta.description || '');
+    for(const [key, label, re] of IMPORT_TEXT_RULES) if(re.test(txt) && !it.state.sizeRules[key]){ it.state.sizeRules = Object.assign({}, it.state.sizeRules, { [key]: true }); it.assumedRules.push(label); }
+  };
   const items = [], problems = [], seen = new Set();
   const flat = await importExpand(inputs, problems, 0);
   const dirOf = p => { const k = p.lastIndexOf('/'); return k < 0 ? '' : p.slice(0, k); };
@@ -427,25 +452,26 @@ async function collectPuzzles(inputs){
     let parsed;
     try{ parsed = parsePuzzleFile(text); } catch(e){ problems.push({ source: label, message: e.message }); continue; }
     const sig = importHash(text.replace(/\r/g, ''));
-    if(seen.has(sig)){ problems.push({ source: label, message: 'identical to another puzzle in this import, skipped', duplicate: true }); continue; }
-    seen.add(sig);
     const mf = metaByDir.get(f.container + '|' + dirOf(f.path));
     let meta = null;
     if(mf){ try{ meta = parseMetadata(await mf.getBytes()); } catch(e){ meta = null; } }
+    if(seen.has(sig)){
+      const kept = items.find(it => it.sig === sig);                 // V1.1.1: the copy kept takes what this one says about itself
+      if(kept && meta) addMeta(kept, meta);
+      problems.push({ source: label, message: 'identical to another puzzle in this import, skipped', duplicate: true }); continue;
+    }
+    seen.add(sig);
     const folder = dirOf(f.path).split('/').pop();
     const base = baseOf(f.path).replace(/\.[^.]*$/, '');
     const generic = /^(puzzle|metadata)?$/i.test(base);
     const fallback = !generic ? base : (folder || (f.container || 'Imported puzzle').replace(/\.zip$/i, ''));
     // V1.0.4 / V1.0.5: the game's files have no line for the custom rules; workshop puzzles name them in their title or description
     // ("Special Rule: Wally - ..."). Only rules that are a plain switch are read this way: Links and Omits depend on the grid / on shapes.
-    const assumedRules = [];
-    if(meta){
-      const txt = (meta.name || '') + ' ' + (meta.description || '');
-      for(const [key, label, re] of IMPORT_TEXT_RULES) if(re.test(txt) && !parsed.state.sizeRules[key]){ parsed.state.sizeRules = Object.assign({}, parsed.state.sizeRules, { [key]: true }); assumedRules.push(label); }
-    }
-    items.push({ name: (meta && meta.name) || fallback, author: (meta && meta.author) || '', description: (meta && meta.description) || '', assumedRules,
+    const item = { name: fallback, author: '', description: '', assumedRules: [],
                  folder, source: label, sig, difficulty: parsed.difficulty, w: parsed.w, h: parsed.h,
-                 state: parsed.state, solutionWalls: parsed.solutionWalls, warnings: parsed.warnings });
+                 state: parsed.state, solutionWalls: parsed.solutionWalls, warnings: parsed.warnings };
+    if(meta) addMeta(item, meta);
+    items.push(item);
   }
   if(!items.length && !problems.length) problems.push({ source: '', message: textFiles ? 'no readable puzzle found' : 'no puzzle files found (expected text files starting with "VERSION 1")' });
   items.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }) || a.source.localeCompare(b.source));

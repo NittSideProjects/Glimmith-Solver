@@ -1,4 +1,4 @@
-// V1.0.8: Delete / Backspace on a wall spot removes a wall rule (delta, gemini, inequality, difference, link); a plain wall stays.
+// V1.0.8: Delete / Backspace on a wall spot removes a wall rule (delta, gemini, inequality, difference, link); since V1.1.1 a plain wall too.
 // node ui_test_delwall_V1.0.8.js [page.html]
 const fs = require('fs');
 const { JSDOM } = require('jsdom');
@@ -56,12 +56,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('link placed', walls()['v:5,5'] === 'link', walls());
   key('Delete');
   check('Delete removes a link', !('v:5,5' in walls()), walls());
-  // a plain wall stays
+  // V1.1.1: a plain wall goes too (Delete, and Backspace)
   $('puzzleSvg').dispatchEvent(new window.MouseEvent('pointerdown', { clientX: 7*CS + 0.5, clientY: 7*CS + CS/2, bubbles:true }));
   window.dispatchEvent(new window.MouseEvent('pointerup', { bubbles:true })); await sleep(10);
   check('click places a plain wall', walls()['v:6,7'] === 'wall', walls());
-  seamV(6, 7); key('Delete'); key('Backspace');
-  check('Delete / Backspace leave a plain wall alone', walls()['v:6,7'] === 'wall', walls());
+  seamV(6, 7); key('Delete');
+  check('Delete removes a plain wall', !('v:6,7' in walls()), walls());
+  $('puzzleSvg').dispatchEvent(new window.MouseEvent('pointerdown', { clientX: 7*CS + 0.5, clientY: 7*CS + CS/2, bubbles:true }));
+  window.dispatchEvent(new window.MouseEvent('pointerup', { bubbles:true })); await sleep(10);
+  seamV(6, 7); key('Backspace');
+  check('Backspace removes a plain wall', !('v:6,7' in walls()), walls());
   // an empty spot: nothing happens, nothing breaks
   seamH(8, 8); const n0 = Object.keys(walls()).length; key('Delete');
   check('Delete on an empty spot changes nothing', Object.keys(walls()).length === n0);

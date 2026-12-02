@@ -7,10 +7,15 @@ in V1.0.63 until V1.1.1, the author's call).
 2. Rule examples ("Show example" in the step view, "Show all examples" in the rules footer) and "Show cases" (the cases behind a
    step proved by trying the other way): the code V1.0.63 removed is put back as it was in V1.0.62 (restore_V1.1.1.json), with the
    examples rebuilt for core v146 (rule_examples_V1.1.1.json, dev/tools/examples/). Their texts go back on the rewrite list.
+3. Import (patch_import_V1.1.1.py, also run on dev/reference/import-core.js): a rule named in a puzzle's description is found for
+   the player's own puzzles too (a friend of the author: Fast import missed the Wally of a puzzle he made).
+4. Delete / Backspace on a wall spot removes a plain wall too (a friend of the author: it only removed the other wall kinds).
 Usage: python3 patch_ui_V1.1.1.py glimmith_solver_V1.1.html glimmith_solver_V1.1.1.html --reference dev/reference/solver-core.v146.js"""
-import sys, os, json
+import sys, os, json, importlib.util
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from patch_core146 import patch as core_patch
+_spec = importlib.util.spec_from_file_location('patch_import', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'patch_import_V1.1.1.py'))
+_mod = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_mod); import_patch = _mod.patch
 
 here = os.path.dirname(os.path.abspath(__file__))
 src = open(sys.argv[1], encoding='utf8').read()
@@ -34,6 +39,17 @@ old = "v146 = v145 + far joins last"
 if core.count(old) != 1: raise SystemExit('banner')
 core = core.replace(old, "v146 (V1.1.1) = v145 + far joins last")
 src = src[:a] + core + src[b:]
+
+# 3. import
+a = src.index('  // ================= IMPORT CORE (pure'); b = src.index('  // ================= END IMPORT CORE')
+src = src[:a] + import_patch(src[a:b], '  ') + src[b:]
+
+# 4. Delete removes a plain wall too
+rep("""        if(key === 'backspace' || key === 'delete'){                       // V1.0.8: remove a wall rule (a plain wall stays)
+          const t = puzzle.walls.get(wallKey);
+          if(t && t !== 'wall'){ e.preventDefault(); puzzle.walls.delete(wallKey); renderPuzzle(); scheduleSave(); }""",
+    """        if(key === 'backspace' || key === 'delete'){                       // V1.0.8: remove a wall rule; V1.1.1: a plain wall too
+          if(puzzle.walls.has(wallKey)){ e.preventDefault(); puzzle.walls.delete(wallKey); renderPuzzle(); scheduleSave(); }""", 'delete')
 
 # 2. examples and cases back
 rep('''        <p class="steps-meta" id="stepsCapMeta" hidden></p>

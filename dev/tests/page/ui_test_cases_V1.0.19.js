@@ -1,7 +1,7 @@
 // V1.0.19: "Show cases" on the proofs by contradiction of the step view.
 // node tests/page/ui_test_cases_V1.0.19.js [page.html]
 const { JSDOM } = require('jsdom'); const fs = require('fs'); const path = require('path');
-const file = process.argv[2] || require('../../../pagepath.js')(), pz = path.join(__dirname, '..', '..', '..', 'fixtures', 'colors_V1.0.6.glimmith.json');
+const file = process.argv[2] || require('../../pagepath.js')(), pz = path.join(__dirname, '..', '..', 'fixtures', 'colors_V1.0.6.glimmith.json');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let pass = 0, fail = 0;
 const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n, x !== undefined ? '-> ' + JSON.stringify(x) : ''); } };
@@ -29,7 +29,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   let withCases = 0, ruleWith = 0, opened = 0;
   for(let i = 1; i < n; i++){
     $('stepsNext').click(); await sleep(5);
-    const tried = /trying the other way|by search/i.test($('stepsViewer').textContent.slice(0, 4000)) && /Checked by/.test(doc.querySelector('.steps-kicker') ? doc.querySelector('.steps-kicker').textContent : '');
+    const tried = /trying the other way|contradiction of the other way|by search/i.test($('stepsViewer').textContent.slice(0, 4000)) && /Checked by/.test(doc.querySelector('.steps-kicker') ? doc.querySelector('.steps-kicker').textContent : '');
     if($('stepsCasesBtn').hidden){ if(tried) check('a step checked by trying the other way has the button', false, i); continue; }
     withCases++;
     if(!tried) ruleWith++;

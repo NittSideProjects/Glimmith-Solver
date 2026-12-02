@@ -11,23 +11,17 @@ Notes so far:
 - Done in V1.0.44: Match puzzles get a SAT final search after the deduction steps (idea from https://github.com/ham883/glimmith-solver).
   The author's 12x12 Match puzzle (four pieces of 35 tiles, 8 solutions) went from more than 15 minutes to about 25 s.
 
+- Done in V1.1.1 (core v146): far joins ("far away but one piece") come after every other rule, and the pair probes after the
+  edge by edge scan (the author: "edge by edge is always faster / easier to see, so far away should be last").
+
 The author's call (2 Dec 2026): the reordering done so far is enough for V1.1. If he notes more "B before A" cases, they go here.
 
-## For V1.1.1: bring back the rule examples and "Show cases"
+## Rule examples and "Show cases": back in V1.1.1 (done)
 
-The author's call (2 Dec 2026): both stay out of V1.1 and come back in V1.1.1. They were made and worked up to V1.0.62, then taken
-out of the page in V1.0.63 (`dev/build/patch_ui_V1.0.63.py` lists everything removed):
-- **Rule examples**: "Show example" in the step view and "Show all examples" in the rules footer, one pop-up of tiny boards per rule
-  (`RULE_EXAMPLES`, 89 rules in V1.0.62). The tools that build them are still in `dev/tools/examples/` (`curated.json` keeps the
-  author's choices) and the review state is below.
-- **Show cases**: on a step proved by trying the other way, what the solver tried, what the rules then decided and where it fails
-  (V1.0.19, the walk through the frames V1.0.41). The solver core still has what it needs (`opts.explain`, `preAssume` / `preJoin` /
-  `preApart`, `markAt`, cores v102 / v103); only the page side went.
-To bring them back: take the code from `git show <V1.0.62 commit>:glimmith_solver_V1.0.62.html` (the parts patch_ui_V1.0.63.py cut),
-rebuild `RULE_EXAMPLES` with `dev/tools/examples/` for the solver of that day, put their texts back on the rewrite list, and run the
-parked tests in `dev/tests/page/parked_V1.1.1/` (cases, casewalk, examples).
+Out of the page from V1.0.63 to V1.1 (the author's call), back in V1.1.1 as they were in V1.0.62 (`dev/build/restore_V1.1.1.json`),
+the examples rebuilt for core v146, their texts back on the rewrite list.
 
-## Rule examples to review (the "Show example" / "Show all examples" pop-ups; out of the page until V1.1.1, see above)
+## Rule examples to review (the "Show example" / "Show all examples" pop-ups)
 
 Numbers as the page shows them (`exampleNumber`: the order of `RULE_EXAMPLES` in the page; 92 examples in V1.0.40).
 - **Approved by the author:** 1-9, 11-15.

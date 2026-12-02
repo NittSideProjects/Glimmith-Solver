@@ -103,8 +103,7 @@ Step-by-step text states what is true first (a link, a wall, one piece), then wh
 
 ## Rule examples
 
-**Out of the page since V1.0.63, back in V1.1.1** (the author's call; see `TODO.md`): the page has no "Show example" and no
-RULE_EXAMPLES now, and their texts are not on the rewrite list. What follows is how they work, for when they come back.
+Out of the page from V1.0.63 to V1.1, back since V1.1.1 (`dev/build/restore_V1.1.1.json` holds the code as it was in V1.0.62).
 
 Rule steps have a "Show example" pop-up (and the rules footer a "Show all examples"), fed by `RULE_EXAMPLES`: per rule a one-line
 explanation and up to four tiny synthetic boards. The author's rules for them: an example uses **only the mechanic its rule needs**
@@ -120,12 +119,12 @@ are too simple, earlier decisions that are not the point of the example are left
 A variant of a rule shares the plain rule's example ("Forced growth (Minimum)" opens "Forced growth": `_alias` in `curated.json`),
 and a rule whose only example nobody can read gets none (`_remove`) rather than a confusing one.
 When a solver change can move when rules fire, refresh them with `dev/tools/examples/` (see its README)
-and check with `tests/page/ui_test_examples_V1.0.23.js`.
+and check with `tests/page/ui_test_examples_V1.0.23.js`. Since core v146 far joins come last, so a solver change can also
+move them.
 
 ## "Show cases" on proofs by contradiction
 
-**Out of the page since V1.0.63, back in V1.1.1** (as the examples; the core's `opts.explain` stays). Its tests are parked in
-`tests/page/parked_V1.1.1/`.
+Out of the page from V1.0.63 to V1.1, back since V1.1.1 (as the examples).
 
 A step "checked by trying the other way" (or "by search", or a far join found by a probe) has a "Show cases" button beside "Show
 example". The page replays the position before the step into the solver (`opts.preAssume` / `preJoin` / `preApart`, from the
@@ -140,8 +139,9 @@ GitHub Pages serves the `main` branch. `https://nittsideprojects.github.io/Glimm
 the current **stable** version: since 2 Dec 2026 V1.1, the same file as `glimmith_solver_V1.1.html` on `main`
 (`glimmith_solver_V1.html` stays there as the permanent link to V1). The pages on `Dev/unstable` after it (V1.1.1, ...) are not
 stable and never go on `main`. Only when the author calls a version stable does it replace `index.html` on `main` (and get its own
-`glimmith_solver_V1.x.html` there, next to the older stable ones). The author wants old versions kept downloadable as GitHub Releases
-later: make no release until he says so.
+`glimmith_solver_V1.x.html` there, next to the older stable ones). **No GitHub Releases** (the author's call, 2 Dec 2026: the
+page is the use, there is no CLI to ship). When a Pages build fails (GitHub's own `pages build and deployment` run), a new commit on
+`main` starts a fresh one.
 
 ## How a new version is made
 

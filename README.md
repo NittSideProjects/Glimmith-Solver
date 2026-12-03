@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.10.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.11.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,15 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.11
+
+- **Faster switch to the exhaustive search** (core v150). The edge by edge scan tries each open edge in a short search and keeps
+  it when that search fails. When none of its tests has proved anything yet, it now gives up after 12 tests in a row that run
+  out of time (before: 60), and the exhaustive search takes over about 5 s sooner. Puzzles whose clues only fail once a whole piece is
+  built (area numbers with Mingling, roses, watchtowers, Loopy, size walls) are the ones that gain; a scan that proves an edge early
+  (Gemini, Delta, small Precision, a shape bank) runs as before. Base-game puzzles that reach the scan: 211 s -> 164 s in total, none
+  slower, every answer the same. "Ignore edge by edge if exhaustive would be faster" off still runs the whole scan.
 
 ## V1.1.10
 

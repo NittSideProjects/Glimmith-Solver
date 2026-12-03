@@ -2,7 +2,7 @@
 
 Width and height, the clear buttons, the grid itself and the key of what each key draws.
 
-Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 31.
+Left here: 2 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 31.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -125,6 +125,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: text (keep the <b>/<i> tags or drop them) · #puzzlePanel
 - now: <kbd>Ctrl</kbd>pocket size
 - new: =
+
+### T1270
+- what: text (keep the <b>/<i> tags or drop them) · #puzzlePanel
+- now: <kbd>Ctrl</kbd><kbd>Z</kbd>undo
+- new: 
+
+### T1271
+- what: text (keep the <b>/<i> tags or drop them) · #puzzlePanel
+- now: <kbd>Ctrl</kbd><kbd>Y</kbd>redo
+- new: 
 
 ### T0067
 - what: text (keep the <b>/<i> tags or drop them) · #puzzlePanel · Only shows when custom rules are on (button at the bottom of the page).

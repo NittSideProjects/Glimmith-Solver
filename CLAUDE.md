@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page editor and uniqueness solver for puzzles from the game *The Artisan of Glimmith*. The whole app (editor, solver, importer, UI) is one
-self-contained HTML file, `glimmith_solver_V1.1.2.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
+self-contained HTML file, `glimmith_solver_V1.1.3.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
 
 ## This repository is public: keep game and third-party data out
 
@@ -42,7 +42,7 @@ environment: three timing checks on the live solving animation).
 
 ## Architecture
 
-- **The page is the source of truth.** Inside `glimmith_solver_V1.1.2.html` the main `<script>` contains, in order: the `SOLVER CORE`
+- **The page is the source of truth.** Inside `glimmith_solver_V1.1.3.html` the main `<script>` contains, in order: the `SOLVER CORE`
   block (pure functions; its banner comment is the full core version history), the deduction solver (`deduceSolve`: propagation steps,
   probes, narrow per-edge searches, then an exact final search; for Match that final search is a SAT search since core v123,
   `satNew` / `satMatchCases`, every tiling it finds re-checked by the full rule checker), the import core (puzzle file, zip and workshop folder parsing), then the
@@ -110,7 +110,7 @@ explanation and up to four tiny synthetic boards. The author's rules for them: a
 (area numbers and plain walls are the only helpers), is as small as possible, is possible in the game (one clue per tile), and a rule
 with several kinds of cases gets several tiny boards rather than one big one. The pop-up names only what the board cannot show (rules
 that are on, shape bank, Omits). Rules and boards are numbered (rule 12, boards 12.1, 12.2): the author refers to them
-by number, and the number is the rule's place in the page's `RULE_EXAMPLES` (`exampleNumber`; not the line in `dev/tools/examples/lines.json`), so it moves when a rule gains or loses its examples. Which ones he approved, and which are left to review, is kept in `TODO.md`. Since V1.1.1 he reviews them on the **example review page** (https://claude.ai/artifact/9vbKepLaGPbH38V6zDnTAB, see `dev/tools/examples/review/README.md`): read its database (collection `rules`) for his board verdicts, lines and the boards he exported from the solver, before any work on the examples. Its side panel holds **the rule order** he wants the solver to use (collection `order`, doc `main`); it replaces the old rule order page. 
+by number, and the number is the rule's place in the page's `RULE_EXAMPLES` (`exampleNumber`; not the line in `dev/tools/examples/lines.json`), so it moves when a rule gains or loses its examples. Which ones he approved, and which are left to review, is kept in `TODO.md`. Since V1.1.1 he reviews them on the **example review page** (https://claude.ai/artifact/9vbKepLaGPbH38V6zDnTAB, see `dev/tools/examples/review/README.md`): its database (collection `rules`) holds his board verdicts, lines and the boards he exported from the solver. **Do not read that page or its database unless he asks** (his call, 3 Dec 2026: he says when his edits there are ready). Its side panel holds **the rule order** he wants the solver to use (collection `order`, doc `main`, read it too only when he asks); it replaces the old rule order page. 
 The author reviews the examples by number and sends remarks ("12.1: too small", "use my puzzle, step 2"). Those choices live in
 `dev/tools/examples/curated.json` (a hand-made or author-sent puzzle with the step to show, or edges of earlier steps to leave out of
 the picture) and win over the generated boards; `find.js` searches for a board under such conditions (bigger board, polyominoes of

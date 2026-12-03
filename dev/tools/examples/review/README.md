@@ -16,16 +16,17 @@ collection `rules`. His boards go into `dev/tools/examples/curated.json` as `{ r
 **Refresh after the examples change** (a new release that rebuilds `RULE_EXAMPLES`):
 1. `node capture.js <page.html> <number of rules with an example> cards.json` (Playwright: opens "Show all examples" and keeps each
    board's drawing with its colours inlined);
-2. build `rules.json` from `cards.json`, `dev/build/rule_examples_V1.x.y.json` (keys in order) and `lines.json` (the rules without an
+2. build `rules.json` (its `text`: the step view's text for each rule, `node steptext.js <page.html> rules.json
+   <rule_examples json> texts.json`) from `cards.json`, `dev/build/rule_examples_V1.x.y.json` (keys in order) and `lines.json` (the rules without an
    example, only those with a step title in the page) as done for V1.1.1;
 3. republish `index.html` with `rules.json` to the same URL (the database stays).
 
 ## The rule order (side panel)
 
 The author sorts every rule, first tried at the top; the solver is to use that order. Saved in the page's database, collection
-`order`, document `main`: `{ keys: [rule keys, first tried first], at }`. The panel starts from `order.json`: the solver's order
-today (core v146), each rule placed at the propagation block that decides it most often (`blockStats.js` over the campaign
-puzzles, the example boards for the rules the campaign never shows; four rules never seen sit next to their relatives), far links last.
+`order`, document `main`: `{ keys: [rule keys, first tried first], locked: [the rules he has placed], at }`. The panel starts in the
+order of the examples (rule numbers, then the rules with no example yet), since he places each rule as he reviews its example.
+A locked rule keeps its place while the others move around it.
 
 To use his order in the solver: as core v134 did (`dev/build/patch_core134.py`), each block's place is the mean rank of the rules
 it decides, weighted by how often it decides each (`opts.blockStats`); the fail-only checks and the trivial walls / links stay first,

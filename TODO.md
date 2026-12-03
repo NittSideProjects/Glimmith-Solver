@@ -25,6 +25,10 @@ the examples rebuilt for core v146, their texts back on the rewrite list.
 
 Since V1.1.1 the review happens on the example review page (https://claude.ai/artifact/9vbKepLaGPbH38V6zDnTAB): his verdicts, lines and boards are in its database. The list below is the older review state.
 
+**Next page version:** the example lines in `dev/tools/examples/lines.json` are now the step view's text for each rule (the author,
+3 Dec 2026: "the way I would write example text is very similar to the description the step by step uses"); the page still has the
+old lines until the next release rebuilds `RULE_EXAMPLES` (`curate.js` / `to_page.js`) and puts the changed texts on the rewrite list.
+
 Numbers as the page shows them (`exampleNumber`: the order of `RULE_EXAMPLES` in the page; 92 examples in V1.0.40).
 - **Approved by the author:** 1-9, 11-15.
 - **To change:** 10 "Polyomino: size". Its board (a strip with a 2-tile and a 3-tile polyomino, step 2) only walls off a piece that

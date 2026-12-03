@@ -634,13 +634,13 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
                         '#c1121f','#e9c46a','#264653','#b5838d','#6d597a'];
 
   const NODE_BUDGET = 0;                  // v36: 0 = no node limit, the exhaustive search runs until it is finished (Cancel stops it)
-  const SLOW_NOTICE_MS = 15000;           // v36: after this long a note says it may take longer than expected; it never stops the search
+  const SLOW_NOTICE_MS = 30000;           // v36: after this long a note says it may take longer than expected; it never stops the search (V1.1.2: 30 s of exhaustive search)
   const ALL_SOLUTIONS_CAP = 200;
 
   function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
   function makeGrid(w,h,val){ return Array.from({length:h}, () => Array.from({length:w}, () => val)); }
 
-  // ================= SOLVER CORE (pure, unit-tested separately; v146 (V1.1.1) = v145 + far joins last (held back in a pass until nothing else applies; pair probes after the edge by edge scan); v145 (V1.0.66) = v144 + delta-place (placements across Delta walls named apart), no Heterogeneous corner step, the Solitude count reason split in two; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
+  // ================= SOLVER CORE (pure, unit-tested separately; v147 (V1.1.2) = v146 + each exhaustive search slice announced ({ type: 'search', on }); v146 (V1.1.1) = v145 + far joins last (held back in a pass until nothing else applies; pair probes after the edge by edge scan); v145 (V1.0.66) = v144 + delta-place (placements across Delta walls named apart), no Heterogeneous corner step, the Solitude count reason split in two; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
 
   // ---- shape symmetry helpers ----
 
@@ -10431,7 +10431,13 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
         if(!paused){ const other = SS === plainSearch ? clueSearch : plainSearch; if(other.gen){ try { other.gen.return(); } catch(e){} } }
       }
     }
-    function* runSlice(kind, ms){
+    function* runSlice(kind, ms){                    // v147: announced to the page (the time in exhaustive search)
+      yield { type: 'search', on: true, kind };
+      const r = yield* runSlice0(kind, ms);
+      yield { type: 'search', on: false, result: r };
+      return r;
+    }
+    function* runSlice0(kind, ms){
       if(kind === 'edge') return yield* runEdgeSlice(ms);
       if(kind === 'clue') return yield* runEdgeSlice(ms, clueSearch);                 // v92e
       const hard = opts.deadline != null ? opts.deadline : Infinity, dl = Math.min(hard, nowMs() + ms);
@@ -13004,7 +13010,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       }
     };
   }
-  // v36: shown once the exhaustive search has run for SLOW_NOTICE_MS; hidden again when the run ends (or a new one starts: its time is small)
+  // v36: shown once the exhaustive search has run for SLOW_NOTICE_MS (V1.1.2: its time only, not the edge by edge scan between its slices); hidden again when the run ends
   function updateSlowNote(ms){
     const el = document.getElementById('solverSlowNote');
     if(ms >= SLOW_NOTICE_MS){
@@ -13251,6 +13257,12 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     const tracker = createProgressTracker();
     const st = { total: 0, walls: 0, links: 0, open: 0, tests: 0, proofs: 0, timeouts: 0, found: 0, shapes: 0, early: null };
     let stage = 'scan', outcome = null, finalStart = 0, scanMs = 0, lastPaint = performance.now();
+    // V1.1.2: the time in exhaustive search. The core announces the final stage at its first exhaustive slice, and the edge by edge scan
+    // may run after it: core v147 announces each slice ('search' on / off); a stage event starts it too (the final stage without slices)
+    let searching = false, searchFrom = 0, searchMs = 0;
+    const searchStart = () => { if(!searching){ searching = true; searchFrom = performance.now(); } };
+    const searchStop = () => { if(searching){ searching = false; searchMs += performance.now() - searchFrom; } };
+    const searchNow = () => searchMs + (searching ? performance.now() - searchFrom : 0);
     const startTime = performance.now();
     setSolverStatus('Solver: preparing…');
 
@@ -13269,6 +13281,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
         switch(value.type){
           case 'plan': st.total = value.spots; st.open = value.spots; break;
           case 'testing':
+            searchStop();                                                        // V1.1.2: the scan again
             st.open = value.open; st.walls = value.walls; st.links = value.links;
             // V1.0.4: the edge under test is no longer drawn (it changed every few ms: blinking)
             if(performance.now() - lastPaint > 40) paintNow = true;
@@ -13300,9 +13313,11 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
             dedSetProbe(null);
             if(value.counts && value.counts.open === 0) break;               // V1.0.66: every edge decided: the exact search only reads the tiling back
             stage = 'final'; finalStart = performance.now(); scanMs = finalStart - startTime;
+            searchStart();
             break;
           case 'impossible-early': st.early = value.reason; break;
           case 'progress': lastNodes = value.nodes; tracker.see(value); break;
+          case 'search': if(value.on) searchStart(); else searchStop(); break;                 // V1.1.2: core v147
           case 'solution':
             solutions.push(value.pieces);
             if(solutions.length >= maxSolutions){ outcome = 'cap-reached'; break outer; }
@@ -13314,14 +13329,14 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       if(solverCancelled){ outcome = 'cancelled'; break; }
       const elapsed = performance.now() - startTime;
       const lim = '';
-      if(stage === 'scan'){
+      if(stage === 'scan' || !searching){                                 // V1.1.2: the scan after the first exhaustive slice shows as the scan
         const decided = st.total - st.open;
         setSolverStatus(`Solver: narrow searches (${cfg.testMs} ms each) · ${lim}${decided} of ${st.total} edges decided (${st.walls} walls, ${st.links} same-piece) · ${st.shapes} piece${st.shapes === 1 ? '' : 's'} complete · ${st.tests} tests: ${st.proofs} proofs, ${st.timeouts} timed out, ${st.found} found a tiling · ${(elapsed / 1000).toFixed(1)}s`);
         const bar = document.getElementById('solverProgress'), fill = document.getElementById('solverProgressFill');
         bar.hidden = false; bar.classList.remove('indeterminate');
         fill.style.width = (st.total ? Math.round(100 * decided / st.total) : 0) + '%';
       } else {
-        const fe = performance.now() - finalStart;
+        const fe = searchNow();
         const line = tracker.line(fe);
         setSolverStatus(`Solver: final exact solve on the half-solved puzzle (${st.open} edges left open) · ${lim}${line ? line + ' · ' : ''}${lastNodes.toLocaleString()} nodes explored · ${(fe / 1000).toFixed(1)}s`);
         document.getElementById('skipScanBtn').style.display = 'none';
@@ -13330,7 +13345,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       if(paintNow){ await nextPaint(); lastPaint = performance.now(); }
       else if(starved) await src.wait(100);
       else await new Promise(res => setTimeout(res, 0));
-      updateSlowNote(stage === 'final' ? performance.now() - finalStart : 0);
+      updateSlowNote(searchNow());
     }
 
     src.stop();
@@ -13351,7 +13366,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     finishSolver(outcome, solutions, findAll);
     if(marksUsed && outcome !== 'cancelled')                             // V1.0.52
       setSolverStatus(document.getElementById('solverStatus').textContent + (marksUsed === 1 ? ` The solver considered your solve mark as true, if you were correct then this holds properly.` : ` The solver considered your ${marksUsed} solve marks as true, if you were correct then this holds properly.`));
-    const finalMs = stage === 'final' ? totalMs - scanMs : 0;
+    const finalMs = stage === 'final' ? searchNow() : 0;                 // V1.1.2: the time in exhaustive search only
     const sec = ms => (ms / 1000).toFixed(ms < 10000 ? 2 : 1) + 's';
     // v86 page: one plain sentence (user)
     const verdict = (outcome === 'exhausted' || outcome === 'cap-reached')

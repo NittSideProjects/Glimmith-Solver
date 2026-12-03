@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.1.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.2.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,17 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.2
+
+- **The "this might take longer than expected" note** (which asks to send the puzzle to nittneuk) now shows after **30 s of exhaustive
+  search**, counting only the time actually spent in it (the author: a solver steadily going edge by edge is not missing a logic step;
+  one stuck in exhaustive search may be). Before, it came after 15 s counted from the first exhaustive slice: the page's Solve starts
+  with a 2 s exhaustive slice, then runs the edge by edge scan, and all of that scan was counted as final search. The same fix applies to
+  the status line (it said "final exact solve" while the scan ran) and to the closing "It took ... with ... being the final search".
+- Core v147 (`dev/build/patch_core147.py`): each exhaustive search slice is announced (`{ type: 'search', on }`); no deduction changes.
+  Checked on a difficulty 7 campaign puzzle in Chromium: 31.5 s in all, 16.2 s of it exhaustive; with the threshold lowered to 5 s
+  the note came 5 s into the search (at 20.7 s), not at 6.6 s.
 
 ## V1.1.1
 
@@ -678,7 +689,7 @@ The solver has been run on the 1,225 base game puzzles: it took under 10 min to 
 
 | Path | What |
 |---|---|
-| `glimmith_solver_V1.1.1.html` | The whole application (editor, solver, importer) in one file. |
+| `glimmith_solver_V1.1.2.html` | The whole application (editor, solver, importer) in one file. |
 | `dev/reference/solver-core.v103.js` | The solver core as a Node module, used by the tests and tools: the same code as in the page (four comment lines differ). |
 | `dev/reference/import-core.js` | The puzzle-file reader, same code as in the page. |
 | `dev/tests/solver/`, `dev/fuzz/` | Solver tests and fuzzers. The fuzzers compare the solver with an independent brute force (`oracle.js`) on small boards. |

@@ -331,6 +331,10 @@
   .size-arrow:hover:not(:disabled){ background:#3a332c; }
   .size-arrow:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
   .size-arrow:disabled{ opacity:.3; cursor:default; }
+  /* V1.1.8: dark mode: dark on light */
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .size-arrow{ background:#f4efe6; color:#1d1b19; } :root:not([data-theme="light"]) .size-arrow:hover:not(:disabled){ background:#d9d0c2; } }
+  :root[data-theme="dark"] .size-arrow{ background:#f4efe6; color:#1d1b19; }
+  :root[data-theme="dark"] .size-arrow:hover:not(:disabled){ background:#d9d0c2; }
   .stepper .step{ display:none; min-width:38px; padding:0; font-size:18px; line-height:1; }
   @media (pointer: coarse), (hover: none){
     .stepper .step{ display:inline-flex; align-items:center; justify-content:center; min-height:38px; }
@@ -441,7 +445,7 @@
         <ul id="importLog"></ul>
       </details>
       <div class="controls">
-        <input id="puzzleW" type="number" min="1" max="20" value="10" hidden><input id="puzzleH" type="number" min="1" max="20" value="10" hidden>
+        <input id="puzzleW" type="number" min="1" max="20" value="6" hidden><input id="puzzleH" type="number" min="1" max="20" value="6" hidden>
         <button id="resetPuzzleBtn" class="subtle">Reset grid</button>
         <button id="clearWallsBtn" class="subtle">Clear all walls</button>
         <button id="clearMarkersBtn" class="subtle">Clear all symbols</button>
@@ -11949,7 +11953,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
 
   // ================= APP STATE =================
 
-  let puzzle = { w:10, h:10, active: makeGrid(10,10,1), walls: new Map(), roses: new Map(), polyominoes: new Map(), areaNumbers: new Map(), palisades: new Map(), compasses: new Map(), watchtowers: new Map() };
+  let puzzle = { w:6, h:6, active: makeGrid(6,6,1), walls: new Map(), roses: new Map(), polyominoes: new Map(), areaNumbers: new Map(), palisades: new Map(), compasses: new Map(), watchtowers: new Map() };
   // V1.0.52: solve marks: walls / links the author has already checked. Not part of the puzzle (never exported); the solver takes them
   // as given (solverPuzzle). key 'v:c,r' / 'h:c,r' -> 'wall' | 'link'
   let solveMarks = new Map(), solveMode = false, paintingMarks = false, markPaintValue = null;
@@ -14729,7 +14733,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     return s;
   }
   function blankState(){
-    return { puzzle: { w: 10, h: 10, active: makeGrid(10, 10, 1), walls: [], roses: [], polyominoes: [], areaNumbers: [], palisades: [], compasses: [], watchtowers: [] },
+    return { puzzle: { w: 6, h: 6, active: makeGrid(6, 6, 1), walls: [], roses: [], polyominoes: [], areaNumbers: [], palisades: [], compasses: [], watchtowers: [] },
              shapeBank: [], banShapes: [],
              sizeRules: { precision: null, min: null, max: null, mismatch: false, match: false, mingleShape: false, mingleArea: false, solitude: false,
                           boxy: false, nonBoxy: false, bricky: false, loopy: false, wally: false, heterogeneous: false },

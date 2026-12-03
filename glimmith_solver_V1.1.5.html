@@ -318,6 +318,17 @@
   input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button{ opacity:1; margin-left:2px; }
   .custom-bar{ margin-top:22px; text-align:center; }
   .stepper{ display:inline-flex; align-items:stretch; gap:4px; }
+  /* V1.1.5: the size arrows */
+  .grid-frame{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:auto auto auto; grid-template-areas:". top ." "left grid right" ". bottom ."; align-items:center; justify-items:center; gap:4px; margin-top:6px; }
+  .grid-frame > #puzzleSvg{ grid-area:grid; }
+  .size-side{ display:flex; gap:4px; }
+  .size-top{ grid-area:top; flex-direction:column; } .size-bottom{ grid-area:bottom; flex-direction:column; }
+  .size-left{ grid-area:left; } .size-right{ grid-area:right; }
+  .size-arrow{ width:30px; height:30px; padding:4px; display:inline-flex; align-items:center; justify-content:center; background:var(--panel-2); border:1px solid var(--seam); border-radius:6px; color:var(--ink); cursor:pointer; }
+  .size-arrow svg{ width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; }
+  .size-arrow:hover:not(:disabled){ border-color:var(--accent); color:var(--accent); }
+  .size-arrow:disabled{ opacity:.35; cursor:default; }
+  @media (max-width:520px){ .size-arrow{ width:26px; height:26px; padding:3px; } .size-left, .size-right{ flex-direction:column; } }
   .stepper .step{ display:none; min-width:38px; padding:0; font-size:18px; line-height:1; }
   @media (pointer: coarse), (hover: none){
     .stepper .step{ display:inline-flex; align-items:center; justify-content:center; min-height:38px; }
@@ -428,14 +439,7 @@
         <ul id="importLog"></ul>
       </details>
       <div class="controls">
-        <div class="field">
-          <label for="puzzleW">Width</label>
-          <span class="stepper"><button type="button" class="step" data-for="puzzleW" data-d="-1" aria-label="One less">&minus;</button><input id="puzzleW" type="number" min="1" max="20" value="10"><button type="button" class="step" data-for="puzzleW" data-d="1" aria-label="One more">+</button></span>
-        </div>
-        <div class="field">
-          <label for="puzzleH">Height</label>
-          <span class="stepper"><button type="button" class="step" data-for="puzzleH" data-d="-1" aria-label="One less">&minus;</button><input id="puzzleH" type="number" min="1" max="20" value="10"><button type="button" class="step" data-for="puzzleH" data-d="1" aria-label="One more">+</button></span>
-        </div>
+        <input id="puzzleW" type="number" min="1" max="20" value="10" hidden><input id="puzzleH" type="number" min="1" max="20" value="10" hidden>
         <button id="resetPuzzleBtn" class="subtle">Reset grid</button>
         <button id="clearWallsBtn" class="subtle">Clear all walls</button>
         <button id="clearMarkersBtn" class="subtle">Clear all symbols</button>
@@ -443,12 +447,18 @@
         <button id="clearSolveMarksBtn" class="subtle">Clear solve marks</button>
       </div>
 
+      <div class="grid-frame">                                          <!-- V1.1.5: the size arrows around the grid -->
+        <div class="size-side size-top"><button type="button" class="size-arrow" data-side="top" data-d="1" title="Add a row at the top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(0 10 10)"/></svg></button><button type="button" class="size-arrow" data-side="top" data-d="-1" title="Remove the top row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(180 10 10)"/></svg></button></div>
+        <div class="size-side size-left"><button type="button" class="size-arrow" data-side="left" data-d="1" title="Add a column on the left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(270 10 10)"/></svg></button><button type="button" class="size-arrow" data-side="left" data-d="-1" title="Remove the left column"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(90 10 10)"/></svg></button></div>
+        <div class="size-side size-right"><button type="button" class="size-arrow" data-side="right" data-d="-1" title="Remove the right column"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(270 10 10)"/></svg></button><button type="button" class="size-arrow" data-side="right" data-d="1" title="Add a column on the right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(90 10 10)"/></svg></button></div>
+        <div class="size-side size-bottom"><button type="button" class="size-arrow" data-side="bottom" data-d="-1" title="Remove the bottom row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(0 10 10)"/></svg></button><button type="button" class="size-arrow" data-side="bottom" data-d="1" title="Add a row at the bottom"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(180 10 10)"/></svg></button></div>
       <svg id="puzzleSvg" class="grid-svg" xmlns="http://www.w3.org/2000/svg">
         <g id="puzzleLayer"></g>
         <g id="deduceLayer" pointer-events="none"></g>
         <g id="pocketLayer" pointer-events="none"></g>
         <rect id="puzzleGhost" pointer-events="none" display="none"></rect>
       </svg>
+      </div>
 
       <div class="stats" id="puzzleStats"></div>
       <div class="stats solve-hint" id="solveHint" hidden>Solve marks: On a wall spot, either click or press L to put a wall/link. This new information WILL BE CONSIDERED TRUE by the solver and its check uniqueness. Use it to either prove obvious wrong path faster, or guide the solver with something you think is true.</div>
@@ -12238,6 +12248,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   // ---------------- PUZZLE GRID ----------------
 
   function renderPuzzle(){
+    updateSizeArrows();                                                 // V1.1.5
     if(stepsCtx && stepsCtx.sig !== puzzleSig()) hideStepsUI();            // v47: the step view draws the puzzle: an edited puzzle closes it
     const cs = calcCellSize(puzzle.w, puzzle.h, 520, 14, 42);
     puzzleCellSize = cs;
@@ -12422,6 +12433,38 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     puzzle = {w:newW, h:newH, active:newActive, walls:newWalls, roses:newRoses, polyominoes:newPolyominoes, areaNumbers:newAreaNumbers, palisades:newPal, compasses:newComp, watchtowers:newTow};
     renderPuzzle();
     scheduleSave();
+  }
+
+  // V1.1.5: one row / column more or less on one side; what is on the grid moves with it (what was on a removed row / column goes)
+  function resizeSide(side, d){
+    if(solverRunning){ showToast('Wait for the solver to finish (or cancel it) first'); return; }
+    const across = side === 'left' || side === 'right';
+    const nw = puzzle.w + (across ? d : 0), nh = puzzle.h + (across ? 0 : d);
+    if(nw < 1 || nw > 20 || nh < 1 || nh > 20) return;
+    const dx = side === 'left' ? d : 0, dy = side === 'top' ? d : 0;
+    const cellIn = (c, r) => c >= 0 && r >= 0 && c < nw && r < nh;
+    const at = k => { const [c, r] = k.split(',').map(Number); return [c + dx, r + dy]; };
+    const cells = m => { const o = new Map(); m.forEach((v, k) => { const [c, r] = at(k); if(cellIn(c, r)) o.set(`${c},${r}`, v); }); return o; };
+    const edges = m => { const o = new Map(); m.forEach((v, k) => {
+      const [orient, rest] = k.split(':'); const [c, r] = at(rest);
+      if(orient === 'v' ? (c >= 0 && r >= 0 && c + 1 < nw && r < nh) : (c >= 0 && r >= 0 && c < nw && r + 1 < nh)) o.set(`${orient}:${c},${r}`, v); }); return o; };
+    const active = Array.from({ length: nh }, (_, r) => Array.from({ length: nw }, (_, c) => {
+      const oc = c - dx, or = r - dy; return (oc >= 0 && or >= 0 && oc < puzzle.w && or < puzzle.h) ? puzzle.active[or][oc] : 1; }));
+    const towers = new Map(); puzzle.watchtowers.forEach((v, k) => { const [c, r] = at(k); if(c >= 0 && r >= 0 && c <= nw && r <= nh) towers.set(`${c},${r}`, v); });
+    puzzle = { w: nw, h: nh, active, walls: edges(puzzle.walls), roses: cells(puzzle.roses), polyominoes: cells(puzzle.polyominoes),
+               areaNumbers: cells(puzzle.areaNumbers), palisades: cells(puzzle.palisades), compasses: cells(puzzle.compasses), watchtowers: towers };
+    solveMarks = edges(solveMarks);
+    resetNumberEntry(); lastPuzzleHit = null; puzzleGhost.setAttribute('display', 'none');
+    document.getElementById('puzzleW').value = nw; document.getElementById('puzzleH').value = nh;
+    clearSolverPanel();
+    renderPuzzle();
+    scheduleSave();
+  }
+  function updateSizeArrows(){
+    document.querySelectorAll('.size-arrow').forEach(b => {
+      const across = b.dataset.side === 'left' || b.dataset.side === 'right', n = (across ? puzzle.w : puzzle.h) + Number(b.dataset.d);
+      b.disabled = n < 1 || n > 20;
+    });
   }
 
   // ---------------- SHAPE EDITOR ----------------
@@ -14455,7 +14498,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       list: async () => ({ keys: await keys() })
     });
     try{
-      if(!window.indexedDB) throw new Error('no IndexedDB');
+      if(!window.indexedDB) throw 0;                               // no IndexedDB
       const db = await new Promise((res, rej) => {
         const r = indexedDB.open('glimmith-solver', 1);
         r.onupgradeneeded = () => r.result.createObjectStore('kv');
@@ -14596,6 +14639,9 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     if(it.kind === 'imported'){ it.w = puzzle.w; it.h = puzzle.h; }
   }
   async function loadLibrary(){
+    try{ await loadLibrary0(); } finally { for(const it of library.items) if(it.solutionWalls && !it.origSig && it.state) it.origSig = fileSig(it.state); }   // V1.1.5: before V1.1.5, the state at the first load
+  }
+  async function loadLibrary0(){
     const l = await window.storage.get(K_LIBRARY, false);
     if(!(l && l.value)) return;
     const o = JSON.parse(l.value);
@@ -14759,6 +14805,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   function fileSolutionNote(solutions){
     const it = activeItem();
     if(!it || it.kind !== 'imported' || !it.solutionWalls || !solutions.length) return '';
+    if(modifiedSinceImport(it)) return ` The puzzle has been modified since it was imported, so it is not compared with the solution stored in the file.`;   // V1.1.5
     const target = tilingSignature(fileSolutionPieces(it));
     const idx = solutions.findIndex(p => tilingSignature(p) === target);
     if(solutions.length === 1) return idx === 0 ? " ✓ It is the solution stored in the imported file."
@@ -14770,9 +14817,9 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     const it = activeItem();
     if(!it || !it.solutionWalls) return;
     document.querySelectorAll('#solverResults .solution-card').forEach(card => {
-      const lab = card.querySelector('.solution-label'); if(lab && lab.textContent === FILE_SOLUTION_LABEL) card.remove();
+      const lab = card.querySelector('.solution-label'); if(lab && lab.textContent.startsWith(FILE_SOLUTION_LABEL)) card.remove();
     });
-    addSolutionCard(fileSolutionPieces(it), FILE_SOLUTION_LABEL, 420);
+    addSolutionCard(fileSolutionPieces(it), FILE_SOLUTION_LABEL + (modifiedSinceImport(it) ? ` (the puzzle has been modified since)` : ''), 420);   // V1.1.5
   }
 
   // ---- import ----
@@ -14840,7 +14887,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
         fresh.forEach(it => {
           library.items.push({ id: 'p' + (library.nextId++), kind: it.native ? 'own' : 'imported', name: it.name, author: it.author, difficulty: it.difficulty,
                                folder: it.folder, source: it.source, sig: it.sig, w: it.w, h: it.h, warnings: it.warnings,
-                               solutionWalls: it.solutionWalls, state: it.state });
+                               solutionWalls: it.solutionWalls, state: it.state, origSig: it.solutionWalls ? fileSig(it.state) : undefined });   // V1.1.5
         });
         const first = library.items[library.items.length - fresh.length];
         library.activeId = first.id;
@@ -15004,6 +15051,9 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     return { state: JSON.parse(JSON.stringify(state)) };
   }
   const stateSig = state => { const n = normalizeState(state); return n.state ? 'gx:' + hashText(canonJson(n.state)) : null; };
+  // V1.1.5: the puzzle itself (grid, clues, shape bank, Omits, rules; not the solve marks or the solver limits), to see if it changed since its import
+  const fileSig = state => state ? stateSig(Object.assign({}, state, { solverLimits: {} })) : null;
+  const modifiedSinceImport = it => !!(it && it.origSig && fileSig(liveSnapshot()) !== it.origSig);
   function exportFileText(items){
     return JSON.stringify({ format: EXPORT_FORMAT, version: EXPORT_VERSION, app: 'Glimmith editor v34', exported: new Date().toISOString(),
       puzzles: items.map(it => { const st = Object.assign({}, it.state); delete st.solveMarks; const o = { name: it.name, state: st };  /* V1.0.52: solve marks stay in the page */ if(it.solutionWalls) o.solutionWalls = it.solutionWalls; if(it.author) o.author = it.author; if(it.difficulty != null) o.difficulty = it.difficulty; return o; }) }, null, 1);
@@ -15328,6 +15378,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       });
       el.addEventListener('change', () => { document.getElementById('puzzleW').value = puzzle.w; document.getElementById('puzzleH').value = puzzle.h; });
     });
+    document.querySelectorAll('.size-arrow').forEach(b => b.addEventListener('click', () => resizeSide(b.dataset.side, Number(b.dataset.d))));   // V1.1.5
     document.getElementById('resetPuzzleBtn').addEventListener('click', () => {
       puzzle.active = makeGrid(puzzle.w, puzzle.h, 1);
       puzzle.walls = new Map();

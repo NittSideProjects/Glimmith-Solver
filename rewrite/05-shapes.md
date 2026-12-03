@@ -2,13 +2,23 @@
 
 The side panel next to the grid.
 
-Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 17.
+Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 19.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
 ### T0068
 - what: text · #shapePanel
 - now: Shape Editor
+- new: =
+
+### T0046
+- what: text · #shapePanel
+- now: Width
+- new: =
+
+### T0049
+- what: text · #shapePanel
+- now: Height
 - new: =
 
 ### T0069

@@ -2,7 +2,7 @@
 
 The puzzle list at the top of the Puzzle Grid panel, its buttons, the Fast import box, the import report and the messages an import or export can show.
 
-Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 115.
+Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 114.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -365,11 +365,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · STARTER_PUZZLES › name · Built by the page while it runs, so it only shows in some situations.
 - now: Example Puzzle Non Unique
 - new: Example Puzzle Non Unique
-
-### T0801
-- what: message · switchPuzzle · Built by the page while it runs, so it only shows in some situations.
-- now: Wait for the solver to finish (or cancel it) first
-- new: =
 
 ### T0802
 - what: message · item › name · Built by the page while it runs, so it only shows in some situations.

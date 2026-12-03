@@ -2,19 +2,9 @@
 
 Width and height, the clear buttons, the grid itself and the key of what each key draws.
 
-Left here: 2 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 31.
+Left here: 10 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 29.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
-
-### T0046
-- what: text · #puzzlePanel
-- now: Width
-- new: =
-
-### T0049
-- what: text · #puzzlePanel
-- now: Height
-- new: =
 
 ### T0050
 - what: text · #resetPuzzleBtn
@@ -45,6 +35,46 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: text · #clearSolveMarksBtn
 - now: Clear solve marks
 - new: =
+
+### T1272
+- what: tooltip · #puzzlePanel · Tooltip: shows when you hover over it.
+- now: Add a row at the top
+- new: 
+
+### T1273
+- what: tooltip · #puzzlePanel · Tooltip: shows when you hover over it.
+- now: Remove the top row
+- new: 
+
+### T1274
+- what: tooltip · #puzzlePanel · Tooltip: shows when you hover over it.
+- now: Add a column on the left
+- new: 
+
+### T1275
+- what: tooltip · #puzzlePanel · Tooltip: shows when you hover over it.
+- now: Remove the left column
+- new: 
+
+### T1276
+- what: tooltip · #puzzlePanel · Tooltip: shows when you hover over it.
+- now: Remove the right column
+- new: 
+
+### T1277
+- what: tooltip · #puzzlePanel · Tooltip: shows when you hover over it.
+- now: Add a column on the right
+- new: 
+
+### T1278
+- what: tooltip · #puzzlePanel · Tooltip: shows when you hover over it.
+- now: Remove the bottom row
+- new: 
+
+### T1279
+- what: tooltip · #puzzlePanel · Tooltip: shows when you hover over it.
+- now: Add a row at the bottom
+- new: 
 
 ### T1230
 - what: text · #solveHint

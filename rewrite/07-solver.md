@@ -2,7 +2,7 @@
 
 The Solver panel: buttons, options, progress and the result after a solve.
 
-Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 48.
+Left here: 1 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 48.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -220,6 +220,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
 - now: Solution {1}
 - new: =
+
+### T1280
+- what: message · fileSolutionNote · Built by the page while it runs, so it only shows in some situations.
+- now: The puzzle has been modified since it was imported, so it is not compared with the solution stored in the file.
+- new: 
 
 ### T0810
 - what: message · fileSolutionNote · Built by the page while it runs, so it only shows in some situations.

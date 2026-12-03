@@ -41,7 +41,7 @@ const SECTIONS = [
 ];
 const ORDER = new Map(SECTIONS.map(([k], i) => [k, i]));
 const B = {
-  credits: lineOf('<dialog id="creditsDialog"'), library: lineOf('<section class="panel" id="puzzlePanel"'), grid: lineOf('<label for="puzzleW">') - 2,
+  credits: lineOf('<dialog id="creditsDialog"'), library: lineOf('<section class="panel" id="puzzlePanel"'), grid: HL.some(l => l.includes('<label for="puzzleW">')) ? lineOf('<label for="puzzleW">') - 2 : lineOf('<input id="puzzleW"') - 1,   // V1.1.5: the fields went (hidden inputs)
   shapes: lineOf('<aside class="panel" id="shapePanel"'), rules: lineOf('id="rulesPanel"'), solver: lineOf('<section class="panel solver-panel"'),
   steps: lineOf('<section class="steps-viewer"'), footer: lineOf('<footer class="improved-footer"'), custom: lineOf('<div class="custom-bar">'),
   core0: lineOf('// ================= SOLVER CORE (pure'), import0: lineOf('// ================= IMPORT CORE (pure'), import1: lineOf('// ================= END IMPORT CORE'),

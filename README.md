@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.4.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.5.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,17 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.5
+
+- **Grid size by arrows.** The Width and Height boxes are gone: eight arrows around the grid, two per side, add a row or column on
+  that side (outward arrow) or remove the one on that side (inward arrow). Every clue, wall and solve mark stays where it is on the
+  board; only what sat on a removed row or column goes. Sizes stay within 1 to 20 (an arrow that would go past is greyed out). Each
+  click is one Ctrl+Z step. The shape editor keeps its own size boxes.
+- **Stored solution after a change.** A game file's own solution is kept when the puzzle is changed, but "Show the file's solution"
+  then says "(the puzzle has been modified since)", and the status line no longer compares the solver's answer with it.
+- Ten new texts on the rewrite list (the eight arrow tooltips and the two "modified since" texts).
+- Browser test: `dev/tests/page/browser_test_resize_V1.1.5.js`. No solver change (core v147).
 
 ## V1.1.4
 

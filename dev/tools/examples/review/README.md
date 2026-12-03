@@ -21,6 +21,10 @@ collection `rules`. His boards go into `dev/tools/examples/curated.json` as `{ r
    example, only those with a step title in the page) as done for V1.1.1;
 3. republish `index.html` with `rules.json` to the same URL (the database stays).
 
+**A new rule in the solver** (every time, even with no board yet): read the live `rules.json` (Artifact `read`, `path: "rules.json"`),
+add `{ key, num: null, title, text, boards: [] }` before the `fact:` entries, republish `index.html` with it. First done for
+`half-turn` ("Turned copies", core v149, V1.1.10).
+
 ## The rule order (side panel)
 
 The author sorts every rule, first tried at the top; the solver is to use that order. Saved in the page's database, collection

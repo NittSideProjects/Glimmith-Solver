@@ -112,6 +112,11 @@ explanation and up to four tiny synthetic boards. The author's rules for them: a
 with several kinds of cases gets several tiny boards rather than one big one. The pop-up names only what the board cannot show (rules
 that are on, shape bank, Omits). Rules and boards are numbered (rule 12, boards 12.1, 12.2): the author refers to them
 by number, and the number is the rule's place in the page's `RULE_EXAMPLES` (`exampleNumber`; not the line in `dev/tools/examples/lines.json`), so it moves when a rule gains or loses its examples. Which ones he approved, and which are left to review, is kept in `TODO.md`. Since V1.1.1 he reviews them on the **example review page** (https://claude.ai/artifact/9vbKepLaGPbH38V6zDnTAB, see `dev/tools/examples/review/README.md`): its database (collection `rules`) holds his board verdicts, lines and the boards he exported from the solver. **Do not read that page or its database unless he asks** (his call, 3 Dec 2026: he says when his edits there are ready). Its side panel holds **the rule order** he wants the solver to use (collection `order`, doc `main`, read it too only when he asks); it replaces the old rule order page. 
+**Every rule added to the solver gets a card on the example review page, in the same piece of work** (the author, 3 Dec 2026: he needs
+every rule there to know it exists, even with no example yet). That is every new step tag the step view can show: read the page's live
+`rules.json` (Artifact `read` with `path`, not its database), add `{ key, num: null, title, text, boards: [] }` (title and text as the
+step view shows them) before the `fact:` entries, and republish `dev/tools/examples/review/index.html` with that `rules.json` to the
+same URL. The page puts a rule his saved order does not hold at its end. Note the missing example in `TODO.md`.
 The author reviews the examples by number and sends remarks ("12.1: too small", "use my puzzle, step 2"). Those choices live in
 `dev/tools/examples/curated.json` (a hand-made or author-sent puzzle with the step to show, or edges of earlier steps to leave out of
 the picture) and win over the generated boards; `find.js` searches for a board under such conditions (bigger board, polyominoes of

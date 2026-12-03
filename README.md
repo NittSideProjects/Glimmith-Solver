@@ -12,6 +12,14 @@ is sent anywhere.
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.14
+
+- **Two-piece sizes** (core v153). With at most two pieces their sizes add up to the board (T tiles). A difference wall N then
+  fixes both sizes: (T − N) / 2 and (T + N) / 2 (no fit: the puzzle is impossible); the bigger side of an inequality has more than
+  T / 2 tiles and the smaller side fewer; a known size leaves T minus it to the tiles known to be in the other piece. These sizes
+  feed the existing size rules (forced growth, reach, room). No new step; a new reason: "with two pieces, their sizes add up to
+  the whole board, and no size fits here". The author's idea. Before, the solver only capped the bigger side of a difference wall.
+
 ## V1.1.13
 
 - **New rule: The bigger and the smaller piece** (core v152, `two-sizes`). When there are at most two pieces (two roses of a type,

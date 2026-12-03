@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 3 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
+Left here: 4 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -254,6 +254,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1291
 - what: message · WHY_TEXT › two-sizes · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a tile would have to be in the bigger piece and in the smaller one
+- new: 
+
+### T1297
+- what: message · WHY_TEXT › two-piece-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: with two pieces, their sizes add up to the whole board, and no size fits here
 - new: 
 
 ### T1285

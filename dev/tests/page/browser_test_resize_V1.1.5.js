@@ -20,6 +20,8 @@ fs.writeFileSync(file, JSON.stringify({ format: 'glimmith-puzzle', version: 1, p
   const arrow = (side, d) => p.click(`.size-arrow[data-side="${side}"][data-d="${d}"]`).then(() => p.waitForTimeout(320));
   check(!(await p.isVisible('#puzzleW')) && !(await p.isVisible('#puzzleH')), 'no width / height fields in view');
   check(await p.locator('.size-arrow').count() === 8, 'eight arrows');
+  { const s0 = await S(); check(s0.w === 6 && s0.h === 6, 'a new puzzle is 6x6 (V1.1.8)', [s0.w, s0.h]); }
+  for(let i = 0; i < 4; i++){ await arrow('right', 1); await arrow('bottom', 1); }
   // clues on the corners of a 10x10 grid
   const put = async (c, r, k) => { const bb = await p.locator('#puzzleLayer').boundingBox(), w = (await S()).w, cs = bb.width / w; await p.mouse.move(bb.x + (c + .5) * cs, bb.y + (r + .5) * cs); await p.keyboard.press(k); await p.waitForTimeout(320); };
   await put(0, 0, '5'); await put(9, 9, '7');

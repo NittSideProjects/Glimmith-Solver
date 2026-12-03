@@ -38,6 +38,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const CS = 42;                                    // 10x10 grid -> 42px cells
   const seamV = (c, r) => move((c+1)*CS + 0.5, r*CS + CS/2);
   const seamH = (c, r) => move(c*CS + CS/2, (r+1)*CS + 0.5);
+  { $('puzzleW').value = 10; $('puzzleH').value = 10; $('puzzleW').dispatchEvent(new window.Event('input')); await sleep(20); }   // V1.1.8: a new puzzle is 6x6
   const cell = (c, r) => move(c*CS + CS/2, r*CS + CS/2);
   check('page loaded without script errors', errors.length === 0, errors);
 

@@ -41,6 +41,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const seamH = (c, r) => move(c*CS + CS/2, (r+1)*CS + 0.5);      // horizontal seam between (c,r) and (c,r+1)
   const cell = (c, r) => move(c*CS + CS/2, r*CS + CS/2);
   const resize = async (w, h) => { $('puzzleW').value = w; $('puzzleH').value = h; $('puzzleW').dispatchEvent(new ($('puzzleW').ownerDocument.defaultView.Event)('input')); await sleep(20); };
+  await resize(10, 10);                             // V1.1.8: a new puzzle is 6x6; these checks were written on 10x10
 
   check('page loaded without script errors', errors.length === 0, errors);
   check('new rule options present', ['boxy','nonboxy'].every(v => [...$('ruleType').options].some(o => o.value === v)));

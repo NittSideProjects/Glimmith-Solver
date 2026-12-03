@@ -15,7 +15,7 @@ for(let i = 0; made < N && tried < N * 200; i++){
   tried++;
   const seed = seed0 * 100003 + i, R = L.rng(seed), pick = n => Math.floor(R() * n);
   const w = 3 + pick(3), h = 3 + pick(3);
-  if(w * h > 16) continue;
+  if(w * h > 12) continue;
   const P0 = L.plantedPuzzle(seed, { w, h, loopyColor: R() < 0.7, colorP: [0.3, 0.5, 0.7][pick(3)], maxPiece: 2 + pick(6), rich: R() < 0.5, noSpecials: true, clueP: [0, 0.1, 0.3][pick(3)], wallP: [0, 0, 0.2][pick(3)], bank: false, holes: [0, 0.1, 0.2, 0.3][pick(4)] });
   const owner = new Map(); P0.planted.forEach((p, k) => p.forEach(([c, r]) => owner.set(c + ',' + r, k)));
   if(owner.size < 3 || (R() < 0.9 && !bothOk(owner, w, h))) continue;

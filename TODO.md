@@ -49,3 +49,5 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
 
 - **No example yet:** "The bigger and the smaller piece" (two-sizes, core v152, V1.1.13), as a rule and as a far link: two roses
   of one type and an inequality wall, a tile on the bigger side joined to the other bigger sides.
+- **No example yet:** "Two-piece sizes" (two-piece-size, core v153, V1.1.14): no step of its own, only a reason; two roses of
+  one type and a difference wall, the sizes (board ± N) / 2 forcing growth or a wall.

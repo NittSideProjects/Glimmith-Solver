@@ -14446,7 +14446,39 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     (arr||[]).forEach(([key,value]) => m.set(key, value));
     return m;
   }
+  // V1.1.4: the browser's own storage behind the window.storage interface the page uses (get / set / delete / list, values are text)
+  async function browserStorage(){
+    const wrap = (get, set, del, keys) => ({
+      get: async k => { const v = await get(k); return v == null ? null : { key: k, value: v }; },
+      set: async (k, v) => { await set(k, v); return { key: k, value: v }; },
+      delete: async k => { await del(k); return { key: k, deleted: true }; },
+      list: async () => ({ keys: await keys() })
+    });
+    try{
+      if(!window.indexedDB) throw new Error('no IndexedDB');
+      const db = await new Promise((res, rej) => {
+        const r = indexedDB.open('glimmith-solver', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('kv');
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('blocked'));
+      });
+      const run = (mode, fn) => new Promise((res, rej) => {
+        const t = db.transaction('kv', mode), q = fn(t.objectStore('kv'));
+        t.oncomplete = () => res(q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('aborted'));
+      });
+      await run('readonly', s => s.count());                        // it opens and reads: use it
+      return wrap(k => run('readonly', s => s.get(k)), (k, v) => run('readwrite', s => s.put(v, k)),
+                  k => run('readwrite', s => s.delete(k)), () => run('readonly', s => s.getAllKeys()));
+    } catch(e){}
+    try{
+      const ls = window.localStorage, probe = 'glimmith:probe';
+      ls.setItem(probe, '1'); ls.removeItem(probe);
+      return wrap(async k => ls.getItem(k), async (k, v) => ls.setItem(k, v), async k => ls.removeItem(k),
+                  async () => Object.keys(ls).filter(k => k.startsWith('glimmith:')));
+    } catch(e){}
+    return null;
+  }
   async function loadState(){
+    if(!window.storage){ try{ const s = await browserStorage(); if(s) window.storage = s; } catch(e){} }
     if(!window.storage){ setSavedIndicator('unavailable'); return; }
     try{
       const p = await window.storage.get(K_PUZZLE, false);

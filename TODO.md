@@ -39,8 +39,6 @@ Numbers as the page shows them (`exampleNumber`: the order of `RULE_EXAMPLES` in
 
 When a rule gains or loses its example the numbers after it move: update this list then.
 
-## Autosave does not work on the public page (found 3 Dec 2026)
+## Autosave in a browser: done in V1.1.4
 
-The page saves through `window.storage` (`doSave` / `loadState`), which only existed where the page was first made; a browser has none,
-so the status says "Autosave unavailable" and a reload loses the puzzle list and every change (and the undo history). Could use the
-browser's `localStorage` (or IndexedDB for big imports) instead. Ask the author before changing it.
+The page now saves to the browser's own storage (IndexedDB, else localStorage) when it finds no `window.storage`.

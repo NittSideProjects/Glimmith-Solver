@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 7 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
+Left here: 12 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -519,6 +519,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1287
 - what: message · STEP_INFO › apart-cover · Title or explanation of a step in the step-by-step view.
 - now: Two tiles known to be in different pieces can’t both be in this piece, so one tile of every such pair is outside it. This piece needs so much of the board that the tiles left outside are only just enough for that. With that, this edge has only one possible state.
+- new: 
+
+### T1292
+- what: message · STEP_INFO › two-sizes · Title or explanation of a step in the step-by-step view.
+- now: The bigger and the smaller piece
+- new: 
+
+### T1293
+- what: message · STEP_INFO › two-sizes · Title or explanation of a step in the step-by-step view.
+- now: There are only two pieces, and the inequality walls say which one is bigger: every tile on the bigger side of an inequality is in the bigger piece, every tile on the smaller side is in the smaller one. With that, this edge has only one possible state.
 - new: 
 
 ### T1283
@@ -1125,6 +1135,21 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
 - now: Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color.
 - new: Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color
+
+### T1294
+- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
+- now: these tiles are
+- new: 
+
+### T1295
+- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
+- now: this tile is
+- new: 
+
+### T1296
+- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
+- now: There are only two pieces, and the inequality walls say which one is bigger: every tile on the bigger side of an inequality is in the bigger piece, every tile on the smaller side is in the smaller one. So {1} in the same piece.
+- new: 
 
 ### T1288
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.

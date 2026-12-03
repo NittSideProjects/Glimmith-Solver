@@ -46,3 +46,6 @@ When a rule gains or loses its example the numbers after it move: update this li
 ## Autosave in a browser: done in V1.1.4
 
 The page now saves to the browser's own storage (IndexedDB, else localStorage) when it finds no `window.storage`.
+
+- **No example yet:** "The bigger and the smaller piece" (two-sizes, core v152, V1.1.13), as a rule and as a far link: two roses
+  of one type and an inequality wall, a tile on the bigger side joined to the other bigger sides.

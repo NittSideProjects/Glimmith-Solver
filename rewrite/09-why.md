@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 2 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
+Left here: 3 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -249,6 +249,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1282
 - what: message · WHY_TEXT › half-turn · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the two pieces are not turned copies of each other
+- new: 
+
+### T1291
+- what: message · WHY_TEXT › two-sizes · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: a tile would have to be in the bigger piece and in the smaller one
 - new: 
 
 ### T1285

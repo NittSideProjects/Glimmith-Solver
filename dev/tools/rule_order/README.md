@@ -1,5 +1,7 @@
 # Rule order: which rule would a person use first?
 
+**Replaced (3 Dec 2026)** by the rule order panel of the example review page (`dev/tools/examples/review/`); the old page is deleted, its 235 answers are in `answers_2026-11-26.json`.
+
 Tools behind the author's "Which rule comes first?" page (a private claude.ai artifact). Needs the game puzzles (not in the repository).
 
 1. `python3 patch_alt.py ../../reference/solver-core.v133.js core_alt.js`: an analysis-only core. At every top-level propagation pass that

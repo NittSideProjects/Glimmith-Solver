@@ -21,7 +21,7 @@
   --accent: #7fb0ec; --accent-soft: #22344a; --paper: #f4f1e8; --paper-line: #3a4350;
   --keep: #6cc893; --change: #e3b05a; --remove: #ec817a; --chip: #252c35; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font-body); }
-.wrap { max-width: 980px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
 h1 { font: 600 28px/1.15 var(--font-head); margin: 0; text-wrap: balance; }
 .intro { display: grid; gap: 8px; max-width: 70ch; color: var(--muted); }
 .intro p { margin: 0; }
@@ -75,6 +75,27 @@ details.add[open] summary { margin-bottom: 8px; }
 .small { font-size: 12px; color: var(--muted); }
 .err { color: var(--remove); font-size: 13px; }
 @media (prefers-reduced-motion: no-preference) { .rule { transition: border-color .15s; } }
+/* the rule order: a side panel on wide screens, a fold above the list on narrow ones */
+.cols { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .cols { grid-template-columns: minmax(0, 1fr) 330px; } .cols > aside { order: 2; } }
+aside.order { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 8px; align-self: start; min-width: 0; }
+@media (min-width: 1100px) { aside.order { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); max-height: calc(100vh - 90px); grid-template-rows: auto auto auto minmax(0, 1fr); } }
+aside.order h2 { font: 600 16px var(--font-head); margin: 0; }
+aside.order p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.olist { list-style: none; margin: 0; padding: 0; overflow-y: auto; max-height: 60vh; border-top: 1px solid var(--line); }
+@media (min-width: 1100px) { .olist { max-height: none; } }
+.olist li { display: grid; grid-template-columns: auto 2.4ch minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 4px 2px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.olist li.drag { opacity: .4; }
+.olist li.over { box-shadow: inset 0 2px 0 var(--accent); }
+.olist .grip { cursor: grab; color: var(--muted); user-select: none; padding: 0 2px; }
+.olist .rank { font: 500 11.5px var(--font-mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.olist .ot { background: none; border: 0; padding: 0; font: inherit; color: var(--fg); text-align: left; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.olist .ot small { color: var(--muted); font-family: var(--font-mono); font-size: 11px; margin-left: 4px; }
+.olist .mv { display: inline-flex; gap: 2px; }
+.olist .mv button { font: 12px var(--font-body); width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--muted); cursor: pointer; }
+.olist li:focus-within { background: var(--accent-soft); }
+details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
+@media (min-width: 1100px) { details.ofold > summary { pointer-events: none; list-style: none; } details.ofold > summary::-webkit-details-marker { display: none; } }
 </style>
 
 <div class="wrap">
@@ -93,7 +114,20 @@ details.add[open] summary { margin-bottom: 8px; }
     <span class="count" id="count"></span>
     <span class="status" id="status">Loading the rules…</span>
   </div>
-  <main id="list" aria-live="polite"></main>
+  <div class="cols">
+    <aside class="order" aria-labelledby="oh">
+      <details class="ofold" id="ofold" open>
+        <summary id="oh">Rule order</summary>
+        <div style="display:grid;gap:8px;margin-top:8px">
+          <p>Put the rules a person sees first at the top. The solver will try them in this order. It starts as the solver's order today, with the far links last.</p>
+          <p>Drag a rule by its handle, or use the arrows (Alt + &uarr; / &darr; on a focused rule).</p>
+          <div class="row"><button type="button" class="btn" id="osave" disabled>Save order</button><button type="button" class="btn ghost" id="oreset">Back to the solver's order</button><span class="small" id="omsg"></span></div>
+          <ol class="olist" id="olist" aria-label="Rules, first tried at the top"></ol>
+        </div>
+      </details>
+    </aside>
+    <main id="list" aria-live="polite"></main>
+  </div>
 </div>
 
 <script>
@@ -106,6 +140,7 @@ details.add[open] summary { margin-bottom: 8px; }
   const drafts = new Map();         // key -> unsaved edits { text, boards: {i: {v, note}} }
   const queue = new Map();          // key -> promise chain (one write at a time per document)
   let filter = 'all', query = '';
+  let ORDER0 = [], order = [], orderSaved = null, ocol = null;   // rule keys, first tried first
 
   const status = (t, bad) => { const s = $('status'); s.textContent = t; s.classList.toggle('bad', !!bad); };
   const write = (key, body) => { const prev = queue.get(key) || Promise.resolve(); const p = prev.catch(() => {}).then(() => col.doc(key).set(body)); queue.set(key, p); return p; };
@@ -246,6 +281,46 @@ details.add[open] summary { margin-bottom: 8px; }
     return sec;
   }
 
+  // ---- the rule order (side panel) ----
+  const titleOf = k => { const r = RULES.find(x => x.key === k); return r ? r.title : k; };
+  const withAll = keys => { const known = new Set(RULES.map(r => r.key)), out = keys.filter(k => known.has(k)); for(const k of ORDER0) if(!out.includes(k)) out.push(k); return out; };
+  const odirty = () => JSON.stringify(order) !== JSON.stringify(orderSaved ? withAll(orderSaved) : ORDER0);
+  function oState(){ $('osave').disabled = !odirty() || !ocol; $('omsg').textContent = odirty() ? 'Not saved yet' : (orderSaved ? 'Saved' : ''); }
+  function move(from, to, refocus){
+    if(to < 0 || to >= order.length || from === to) return;
+    const [k] = order.splice(from, 1); order.splice(to, 0, k); renderOrder(); oState();
+    if(refocus){ const b = $('olist').children[to] && $('olist').children[to].querySelector('.ot'); if(b) b.focus(); }
+  }
+  let dragFrom = -1;
+  function renderOrder(){
+    const ol = $('olist');
+    ol.replaceChildren(...order.map((k, i) => {
+      const r = RULES.find(x => x.key === k) || { num: null };
+      const li = el('li', { draggable: 'true' },
+        el('span', { class: 'grip', 'aria-hidden': 'true', text: '\u2807' }),
+        el('span', { class: 'rank', text: String(i + 1) }));
+      const t = el('button', { type: 'button', class: 'ot', title: 'Show this rule' }, titleOf(k), el('small', { text: (r.num != null ? r.num + ' \u00b7 ' : '') + k }));
+      t.addEventListener('click', () => { query = ''; $('q').value = ''; filter = 'all'; for(const x of $('filter').children) x.setAttribute('aria-pressed', String(x.dataset.f === 'all')); render();
+        const c = document.getElementById('r-' + k.replace(/[^a-z0-9-]/gi, '_')); if(c){ c.scrollIntoView({ block: 'start' }); const h = c.querySelector('h2'); if(h){ h.tabIndex = -1; h.focus({ preventScroll: true }); } } });
+      t.addEventListener('keydown', e => { if(e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')){ e.preventDefault(); move(i, i + (e.key === 'ArrowUp' ? -1 : 1), true); } });
+      const up = el('button', { type: 'button', 'aria-label': 'Move ' + titleOf(k) + ' up', text: '\u2191' }), dn = el('button', { type: 'button', 'aria-label': 'Move ' + titleOf(k) + ' down', text: '\u2193' });
+      up.addEventListener('click', () => move(i, i - 1)); dn.addEventListener('click', () => move(i, i + 1));
+      li.append(t, el('span', { class: 'mv' }, up, dn));
+      li.addEventListener('dragstart', e => { dragFrom = i; li.classList.add('drag'); try { e.dataTransfer.setData('text/plain', k); e.dataTransfer.effectAllowed = 'move'; } catch(_){} });
+      li.addEventListener('dragend', () => { li.classList.remove('drag'); for(const x of ol.children) x.classList.remove('over'); });
+      li.addEventListener('dragover', e => { e.preventDefault(); for(const x of ol.children) x.classList.toggle('over', x === li); });
+      li.addEventListener('drop', e => { e.preventDefault(); if(dragFrom >= 0) move(dragFrom, i); dragFrom = -1; });
+      return li;
+    }));
+  }
+  $('oreset').addEventListener('click', () => { order = ORDER0.slice(); renderOrder(); oState(); });
+  $('osave').addEventListener('click', async () => {
+    $('osave').disabled = true; $('omsg').textContent = 'Saving…';
+    try { await ocol.doc('main').set({ keys: order.slice(), at: new Date().toISOString() }); orderSaved = order.slice(); oState(); }
+    catch(e){ $('omsg').textContent = 'Could not save: ' + (e && e.message || e); $('osave').disabled = false; }
+  });
+  try { if(window.matchMedia && !window.matchMedia('(min-width: 1100px)').matches) $('ofold').open = false; } catch(e){}
+
   // ---- list and filters ----
   function matches(r){
     if(filter === 'edited' && !edited(r.key)) return false;
@@ -276,12 +351,15 @@ details.add[open] summary { margin-bottom: 8px; }
     }
   }
 
-  fetch('rules.json').then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(async rules => {
-    RULES = rules; render(); status('Connecting to your saved edits…');
+  const getJSON = u => fetch(u).then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  Promise.all([getJSON('rules.json'), getJSON('order.json')]).then(async ([rules, o]) => {
+    RULES = rules; ORDER0 = withAll(o.map(x => x.key)); order = ORDER0.slice(); renderOrder(); oState(); render(); status('Connecting to your saved edits…');
     try {
       db = window.claude && window.claude.use ? await window.claude.use('db') : null;
       if(!db){ status('Your edits cannot be saved in this view (sign in to claude.ai).', true); render(); return; }
       col = db.collection('rules');
+      ocol = db.collection('order');
+      ocol.doc('main').onSnapshot(snap => { const d = snap.exists ? snap.data() : null; const wasDirty = odirty(); orderSaved = d && Array.isArray(d.keys) ? d.keys.slice() : null; if(!wasDirty || !orderSaved){ order = orderSaved ? withAll(orderSaved) : ORDER0.slice(); renderOrder(); } oState(); }, () => {});
       const t = setTimeout(() => status('Your saved edits cannot be reached yet.', true), 10000);
       col.onSnapshot(snap => { if(!snap.metadata.fromCache){ clearTimeout(t); status('Edits are saved for Claude to read.'); } onDocs(snap); if(!snap.metadata.fromCache && !render.done){ render.done = true; render(); } },
         e => { clearTimeout(t); status('Saving stopped working: ' + (e && e.message || e) + '. Reload the page.', true); });

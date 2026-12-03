@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.5.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.6.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,12 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.6
+
+- **Size buttons as in the game.** The eight size arrows of V1.1.5 are now small dark rectangles with + (add a row or column on that
+  side) and − (remove it), wide and flat above and below the grid, tall and narrow beside it. Same places, tooltips and Ctrl+Z.
+  No text change, no solver change (core v147).
 
 ## V1.1.5
 

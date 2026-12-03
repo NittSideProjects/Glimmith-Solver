@@ -321,14 +321,16 @@
   /* V1.1.5: the size arrows */
   .grid-frame{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:auto auto auto; grid-template-areas:". top ." "left grid right" ". bottom ."; align-items:center; justify-items:center; gap:4px; margin-top:6px; }
   .grid-frame > #puzzleSvg{ grid-area:grid; }
-  .size-side{ display:flex; gap:4px; }
+  .size-side{ display:flex; gap:3px; }
   .size-top{ grid-area:top; flex-direction:column; } .size-bottom{ grid-area:bottom; flex-direction:column; }
   .size-left{ grid-area:left; } .size-right{ grid-area:right; }
-  .size-arrow{ width:30px; height:30px; padding:4px; display:inline-flex; align-items:center; justify-content:center; background:var(--panel-2); border:1px solid var(--seam); border-radius:6px; color:var(--ink); cursor:pointer; }
-  .size-arrow svg{ width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; }
-  .size-arrow:hover:not(:disabled){ border-color:var(--accent); color:var(--accent); }
-  .size-arrow:disabled{ opacity:.35; cursor:default; }
-  @media (max-width:520px){ .size-arrow{ width:26px; height:26px; padding:3px; } .size-left, .size-right{ flex-direction:column; } }
+  /* V1.1.6: + / - rectangles as in the base game, flat above and below the grid, tall beside it */
+  .size-arrow{ display:inline-flex; align-items:center; justify-content:center; padding:0; background:#1d1b19; border:none; border-radius:2px; color:#f4efe6; font:700 15px/1 system-ui, sans-serif; cursor:pointer; }
+  .size-top .size-arrow, .size-bottom .size-arrow{ width:46px; height:15px; }
+  .size-left .size-arrow, .size-right .size-arrow{ width:15px; height:46px; }
+  .size-arrow:hover:not(:disabled){ background:#3a332c; }
+  .size-arrow:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  .size-arrow:disabled{ opacity:.3; cursor:default; }
   .stepper .step{ display:none; min-width:38px; padding:0; font-size:18px; line-height:1; }
   @media (pointer: coarse), (hover: none){
     .stepper .step{ display:inline-flex; align-items:center; justify-content:center; min-height:38px; }
@@ -447,11 +449,11 @@
         <button id="clearSolveMarksBtn" class="subtle">Clear solve marks</button>
       </div>
 
-      <div class="grid-frame">                                          <!-- V1.1.5: the size arrows around the grid -->
-        <div class="size-side size-top"><button type="button" class="size-arrow" data-side="top" data-d="1" title="Add a row at the top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(0 10 10)"/></svg></button><button type="button" class="size-arrow" data-side="top" data-d="-1" title="Remove the top row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(180 10 10)"/></svg></button></div>
-        <div class="size-side size-left"><button type="button" class="size-arrow" data-side="left" data-d="1" title="Add a column on the left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(270 10 10)"/></svg></button><button type="button" class="size-arrow" data-side="left" data-d="-1" title="Remove the left column"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(90 10 10)"/></svg></button></div>
-        <div class="size-side size-right"><button type="button" class="size-arrow" data-side="right" data-d="-1" title="Remove the right column"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(270 10 10)"/></svg></button><button type="button" class="size-arrow" data-side="right" data-d="1" title="Add a column on the right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(90 10 10)"/></svg></button></div>
-        <div class="size-side size-bottom"><button type="button" class="size-arrow" data-side="bottom" data-d="-1" title="Remove the bottom row"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(0 10 10)"/></svg></button><button type="button" class="size-arrow" data-side="bottom" data-d="1" title="Add a row at the bottom"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18 10 L13 10 L13 18 L7 18 L7 10 L2 10 Z" transform="rotate(180 10 10)"/></svg></button></div>
+      <div class="grid-frame">                                          <!-- V1.1.5: the size buttons around the grid (+ / - since V1.1.6) -->
+        <div class="size-side size-top"><button type="button" class="size-arrow" data-side="top" data-d="1" title="Add a row at the top"><span aria-hidden="true">+</span></button><button type="button" class="size-arrow" data-side="top" data-d="-1" title="Remove the top row"><span aria-hidden="true">&minus;</span></button></div>
+        <div class="size-side size-left"><button type="button" class="size-arrow" data-side="left" data-d="1" title="Add a column on the left"><span aria-hidden="true">+</span></button><button type="button" class="size-arrow" data-side="left" data-d="-1" title="Remove the left column"><span aria-hidden="true">&minus;</span></button></div>
+        <div class="size-side size-right"><button type="button" class="size-arrow" data-side="right" data-d="-1" title="Remove the right column"><span aria-hidden="true">&minus;</span></button><button type="button" class="size-arrow" data-side="right" data-d="1" title="Add a column on the right"><span aria-hidden="true">+</span></button></div>
+        <div class="size-side size-bottom"><button type="button" class="size-arrow" data-side="bottom" data-d="-1" title="Remove the bottom row"><span aria-hidden="true">&minus;</span></button><button type="button" class="size-arrow" data-side="bottom" data-d="1" title="Add a row at the bottom"><span aria-hidden="true">+</span></button></div>
       <svg id="puzzleSvg" class="grid-svg" xmlns="http://www.w3.org/2000/svg">
         <g id="puzzleLayer"></g>
         <g id="deduceLayer" pointer-events="none"></g>

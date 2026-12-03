@@ -97,8 +97,6 @@ aside.order p { margin: 0; font-size: 12.5px; color: var(--muted); }
 .olist .lock { font: 13px var(--font-body); width: 24px; height: 22px; padding: 0; border: 1px solid transparent; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; opacity: .55; }
 .olist .lock[aria-pressed="true"] { opacity: 1; border-color: var(--keep); color: var(--keep); }
 .olist li.locked { background: color-mix(in srgb, var(--keep) 9%, transparent); }
-.olist li.locked .grip { visibility: hidden; }
-.olist .mv button:disabled { opacity: .3; cursor: default; }
 .ocount { font-size: 12.5px; color: var(--muted); }
 details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
 @media (min-width: 1100px) { details.ofold > summary { pointer-events: none; list-style: none; } details.ofold > summary::-webkit-details-marker { display: none; } }
@@ -126,8 +124,8 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
         <summary id="oh">Rule order</summary>
         <div style="display:grid;gap:8px;margin-top:8px">
           <p>Put the rules a person sees first at the top. The solver will try them in this order. It starts in the order of the examples.</p>
-          <p>Drag a rule by its handle, or use the arrows (Alt + &uarr; / &darr; on a focused rule). Lock a rule once it is in place: it no longer moves.</p>
-          <div class="row"><button type="button" class="btn" id="osave" disabled>Save order</button><button type="button" class="btn ghost" id="oreset">Back to the example order</button><span class="small" id="omsg"></span></div>
+          <p>Drag a rule by its handle, or use the arrows (Alt + &uarr; / &darr; on a focused rule). Lock a rule once you are done with it: a mark for you, it still moves. Every change is saved.</p>
+          <div class="row"><button type="button" class="btn ghost" id="oreset">Back to the example order</button><span class="small" id="omsg"></span></div>
           <span class="ocount" id="ocount"></span>
           <ol class="olist" id="olist" aria-label="Rules, first tried at the top"></ol>
         </div>
@@ -192,6 +190,24 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
   const normB = bs => JSON.stringify(Object.keys(bs || {}).sort().filter(i => bs[i] && (bs[i].v !== 'keep' || bs[i].note)).map(i => [i, bs[i].v, bs[i].note || '']));   // Keep with no note = untouched
   const dirty = key => { const d = drafts.get(key); if(!d) return false; const s = saved.get(key) || {}; return d.text !== (s.text || '') || d.note !== (s.note || '') || normB(d.boards) !== normB(s.boards); };
 
+  const timers = new Map();         // key -> pending autosave
+  const inflight = new Set();       // keys being written
+  async function flush(key, rule, msg){
+    const d = drafts.get(key); if(!d || !col) return;
+    if(!dirty(key)){ if(msg) msg.textContent = 'Saved'; return; }
+    const body = Object.assign({}, saved.get(key) || {}, { text: d.text, note: d.note, boards: JSON.parse(JSON.stringify(d.boards)), title: rule.title, num: rule.num, at: new Date().toISOString() });
+    inflight.add(key);
+    try { await write(key, body); saved.set(key, body); if(msg) msg.textContent = 'Saved'; setFlag(key); }
+    catch(e){ if(msg) msg.textContent = 'Not saved'; status('Could not save: ' + (e && e.message || e), true); }
+    finally { inflight.delete(key); }
+  }
+  function flushAll(){ for(const [k, t] of timers){ clearTimeout(t); timers.delete(k); const r = RULES.find(x => x.key === k); if(r) flush(k, r, null); } }
+  window.addEventListener('pagehide', flushAll);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden'){ flushAll(); oflush(); } });
+  function setFlag(key){
+    const c = document.getElementById('r-' + key.replace(/[^a-z0-9-]/gi, '_')), f = c && c.querySelector('.flag'), r = RULES.find(x => x.key === key);
+    if(!f || !r) return; const e = edited(key); f.className = 'flag' + (e ? ' edited' : ''); f.textContent = e ? 'Your edits saved' : (r.boards.length ? 'Current' : 'No example yet');
+  }
   function card(rule){
     const key = rule.key, d = draftOf(key), s = saved.get(key) || {};
     const sec = el('section', { class: 'rule', id: 'r-' + key.replace(/[^a-z0-9-]/gi, '_'), 'aria-labelledby': 'h-' + key });
@@ -212,10 +228,10 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
         note.value = st.note || ''; note.hidden = st.v === 'keep' && !st.note;
         for(const [v, label] of [['keep', 'Keep'], ['change', 'Change'], ['remove', 'Remove']]){
           const btn = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String(st.v === v), text: label });
-          btn.addEventListener('click', () => { st.v = v; for(const x of verdict.children) x.setAttribute('aria-pressed', String(x === btn)); note.hidden = v === 'keep' && !note.value; if(!note.hidden && v !== 'keep') note.focus(); refreshSave(); });
+          btn.addEventListener('click', () => { st.v = v; for(const x of verdict.children) x.setAttribute('aria-pressed', String(x === btn)); note.hidden = v === 'keep' && !note.value; if(!note.hidden && v !== 'keep') note.focus(); autosave(0); });
           verdict.appendChild(btn);
         }
-        note.addEventListener('input', () => { st.note = note.value; refreshSave(); });
+        note.addEventListener('input', () => { st.note = note.value; autosave(); });
         row.appendChild(el('div', { class: 'board' }, tile, verdict, note));
       });
       sec.appendChild(row);
@@ -243,21 +259,21 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
     const ta = el('textarea', { id: 't-' + key, placeholder: 'Your line for this rule (leave empty to keep the current one)', 'aria-label': 'Your line for rule ' + rule.title }); ta.value = d.text;
     const nt = el('textarea', { id: 'g-' + key, placeholder: 'Anything else about this example (optional)', 'aria-label': 'Note on rule ' + rule.title }); nt.value = d.note; nt.style.minHeight = '38px';
     const copy = el('button', { type: 'button', class: 'btn ghost', text: 'Start from the current line' });
-    copy.addEventListener('click', () => { ta.value = rule.text; d.text = ta.value; ta.focus(); refreshSave(); });
-    ta.addEventListener('input', () => { d.text = ta.value; refreshSave(); });
-    nt.addEventListener('input', () => { d.note = nt.value; refreshSave(); });
-    const save = el('button', { type: 'button', class: 'btn', text: 'Save' });
-    const msg = el('span', { class: 'small' });
-    function refreshSave(){ save.disabled = !dirty(key) || !col; msg.textContent = dirty(key) ? 'Not saved yet' : ''; }
-    save.addEventListener('click', async () => {
-      save.disabled = true; msg.textContent = 'Saving…';
-      const body = Object.assign({}, saved.get(key) || {}, { text: d.text, note: d.note, boards: JSON.parse(JSON.stringify(d.boards)), title: rule.title, num: rule.num, at: new Date().toISOString() });
-      try { await write(key, body); msg.textContent = 'Saved'; } catch(e){ msg.textContent = ''; status('Could not save: ' + (e && e.message || e), true); refreshSave(); }
-    });
+    copy.addEventListener('click', () => { ta.value = rule.text; d.text = ta.value; ta.focus(); autosave(0); });
+    ta.addEventListener('input', () => { d.text = ta.value; autosave(); });
+    nt.addEventListener('input', () => { d.note = nt.value; autosave(); });
+    const msg = el('span', { class: 'small saved-msg' });
+    // every change is saved by itself: at once for a click, 700 ms after the last key for typing
+    function autosave(ms = 700){
+      if(!col){ msg.textContent = 'Cannot save in this view'; return; }
+      msg.textContent = 'Saving…';
+      clearTimeout(timers.get(key));
+      timers.set(key, setTimeout(() => { timers.delete(key); flush(key, rule, msg); }, ms));
+    }
     sec.appendChild(el('div', { class: 'edit' },
       el('label', { for: 't-' + key, text: 'Your line' }), ta,
       el('label', { for: 'g-' + key, text: 'Note' }), nt,
-      el('div', { class: 'row' }, save, copy, msg)));
+      el('div', { class: 'row' }, copy, msg)));
 
     // add a board
     const det = el('details', { class: 'add' }, el('summary', { text: 'Add a board from the solver' }));
@@ -285,7 +301,7 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
     });
     det.append(el('div', { class: 'addgrid' }, file, step, mode, anote), paste, prev, aerr, el('div', { class: 'row' }, addBtn));
     sec.appendChild(det);
-    refreshSave();
+    sec.dataset.added = JSON.stringify((s.added || []).map(a => a.id));
     return sec;
   }
 
@@ -294,17 +310,14 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
   const withAll = keys => { const known = new Set(RULES.map(r => r.key)), out = keys.filter(k => known.has(k)); for(const k of ORDER0) if(!out.includes(k)) out.push(k); return out; };
   const lockStr = set => JSON.stringify([...set].sort());
   const odirty = () => JSON.stringify(order) !== JSON.stringify(orderSaved ? withAll(orderSaved) : ORDER0) || lockStr(locked) !== lockStr(lockedSaved);
-  function oState(){ $('osave').disabled = !odirty() || !ocol; $('omsg').textContent = odirty() ? 'Not saved yet' : (orderSaved ? 'Saved' : '');
+  function oState(){ $('omsg').textContent = !ocol ? '' : odirty() ? 'Saving…' : (orderSaved ? 'Saved' : '');
     $('ocount').textContent = `${locked.size} of ${order.length} rules locked in place`; }
-  // a locked rule keeps its place: the others move around it (arrows step over it)
   function move(from, to, refocus, step){
-    if(from < 0 || from >= order.length || locked.has(order[from])) return;
-    const slots = order.map((_, i) => i).filter(i => !locked.has(order[i])), U = slots.map(i => order[i]), uf = slots.indexOf(from);
-    let ut = step ? uf + step : to < from ? slots.filter(i => i < to).length : slots.filter(i => i <= to).length - 1;
-    if(ut < 0 || ut >= U.length || ut === uf) return;
-    const [k] = U.splice(uf, 1); U.splice(ut, 0, k); slots.forEach((i, j) => { order[i] = U[j]; });
-    renderOrder(); oState();
-    const li = $('olist').children[slots[ut]]; if(li) li.scrollIntoView({ block: 'nearest' });
+    if(step) to = from + step;
+    if(from < 0 || to < 0 || to >= order.length || from === to) return;
+    const [k] = order.splice(from, 1); order.splice(to, 0, k);
+    renderOrder(); oState(); osave();
+    const li = $('olist').children[to]; if(li) li.scrollIntoView({ block: 'nearest' });
     if(refocus){ const b = li && li.querySelector('.ot'); if(b) b.focus({ preventScroll: true }); }
   }
   let dragFrom = -1;
@@ -312,11 +325,11 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
     const ol = $('olist'), top = ol.scrollTop;
     ol.replaceChildren(...order.map((k, i) => {
       const r = RULES.find(x => x.key === k) || { num: null }, lk = locked.has(k);
-      const li = el('li', lk ? { class: 'locked' } : { draggable: 'true' },
+      const li = el('li', lk ? { class: 'locked', draggable: 'true' } : { draggable: 'true' },
         el('span', { class: 'grip', 'aria-hidden': 'true', text: '\u2807' }),
         el('span', { class: 'rank', text: String(i + 1) }));
-      const lock = el('button', { type: 'button', class: 'lock', 'aria-pressed': String(lk), 'aria-label': (lk ? 'Unlock ' : 'Lock ') + titleOf(k), title: lk ? 'Placed: click to unlock' : 'Lock it once it is in place', text: lk ? '\u{1F512}' : '\u{1F513}' });
-      lock.addEventListener('click', () => { if(locked.has(k)) locked.delete(k); else locked.add(k); renderOrder(); oState();
+      const lock = el('button', { type: 'button', class: 'lock', 'aria-pressed': String(lk), 'aria-label': (lk ? 'Unlock ' : 'Lock ') + titleOf(k), title: lk ? 'Done: click to unlock' : 'Lock it once you are done with it', text: lk ? '\u{1F512}' : '\u{1F513}' });
+      lock.addEventListener('click', () => { if(locked.has(k)) locked.delete(k); else locked.add(k); renderOrder(); oState(); osave(0);
         const b = ol.children[i] && ol.children[i].querySelector('.lock'); if(b) b.focus({ preventScroll: true }); });
       li.append(lock);
       const t = el('button', { type: 'button', class: 'ot', title: 'Show this rule' }, titleOf(k), el('small', { text: (r.num != null ? r.num + ' \u00b7 ' : '') + k }));
@@ -324,10 +337,9 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
         const c = document.getElementById('r-' + k.replace(/[^a-z0-9-]/gi, '_')); if(c){ c.scrollIntoView({ block: 'start' }); const h = c.querySelector('h2'); if(h){ h.tabIndex = -1; h.focus({ preventScroll: true }); } } });
       t.addEventListener('keydown', e => { if(e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')){ e.preventDefault(); move(i, null, true, e.key === 'ArrowUp' ? -1 : 1); } });
       const up = el('button', { type: 'button', 'aria-label': 'Move ' + titleOf(k) + ' up', text: '\u2191' }), dn = el('button', { type: 'button', 'aria-label': 'Move ' + titleOf(k) + ' down', text: '\u2193' });
-      if(lk){ up.disabled = dn.disabled = true; }
       up.addEventListener('click', () => move(i, null, false, -1)); dn.addEventListener('click', () => move(i, null, false, 1));
       li.append(t, el('span', { class: 'mv' }, up, dn));
-      li.addEventListener('dragstart', e => { if(lk){ e.preventDefault(); return; } dragFrom = i; li.classList.add('drag'); try { e.dataTransfer.setData('text/plain', k); e.dataTransfer.effectAllowed = 'move'; } catch(_){} });
+      li.addEventListener('dragstart', e => { dragFrom = i; li.classList.add('drag'); try { e.dataTransfer.setData('text/plain', k); e.dataTransfer.effectAllowed = 'move'; } catch(_){} });
       li.addEventListener('dragend', () => { li.classList.remove('drag'); for(const x of ol.children) x.classList.remove('over'); });
       li.addEventListener('dragover', e => { e.preventDefault(); for(const x of ol.children) x.classList.toggle('over', x === li); });
       li.addEventListener('drop', e => { e.preventDefault(); if(dragFrom >= 0) move(dragFrom, i); dragFrom = -1; });
@@ -335,12 +347,16 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
     }));
     ol.scrollTop = top;
   }
-  $('oreset').addEventListener('click', () => { if(locked.size && !confirm('Put every rule back in the example order and unlock them all? (Nothing is saved until you press Save order.)')) return; order = ORDER0.slice(); locked = new Set(); renderOrder(); oState(); });
-  $('osave').addEventListener('click', async () => {
-    $('osave').disabled = true; $('omsg').textContent = 'Saving…';
-    try { await ocol.doc('main').set({ keys: order.slice(), locked: [...locked], at: new Date().toISOString() }); orderSaved = order.slice(); lockedSaved = new Set(locked); oState(); }
-    catch(e){ $('omsg').textContent = 'Could not save: ' + (e && e.message || e); $('osave').disabled = false; }
-  });
+  $('oreset').addEventListener('click', () => { if(!confirm('Put every rule back in the example order and unlock them all? This is saved at once.')) return; order = ORDER0.slice(); locked = new Set(); renderOrder(); oState(); osave(0); });
+  let otimer = null;
+  function osave(ms = 500){ if(!ocol) return; clearTimeout(otimer); otimer = setTimeout(oflush, ms); }
+  async function oflush(){
+    clearTimeout(otimer); otimer = null; if(!ocol || !odirty()) return;
+    const keys = order.slice(), lk = [...locked];
+    try { await ocol.doc('main').set({ keys, locked: lk, at: new Date().toISOString() }); orderSaved = keys; lockedSaved = new Set(lk); oState(); }
+    catch(e){ $('omsg').textContent = 'Not saved: ' + (e && e.message || e); }
+  }
+  window.addEventListener('pagehide', oflush);
   try { if(window.matchMedia && !window.matchMedia('(min-width: 1100px)').matches) $('ofold').open = false; } catch(e){}
 
   // ---- list and filters ----
@@ -367,8 +383,13 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
     for(const ch of snap.docChanges()){
       const k = ch.doc.id;
       if(ch.type === 'removed') saved.delete(k); else saved.set(k, ch.doc.data());
-      if(!dirty(k)) drafts.delete(k);
-      const old = document.getElementById('r-' + k.replace(/[^a-z0-9-]/gi, '_')); const r = RULES.find(x => x.key === k);
+      const old = document.getElementById('r-' + k.replace(/[^a-z0-9-]/gi, '_')), r = RULES.find(x => x.key === k);
+      const a = document.activeElement, typing = !!(old && a && old.contains(a) && /^(TEXTAREA|INPUT)$/.test(a.tagName));
+      if(timers.has(k) || inflight.has(k) || typing){ setFlag(k); continue; }       // his edit is on its way: keep the card as it is
+      const addedNow = JSON.stringify(((saved.get(k) || {}).added || []).map(x => x.id));
+      if(!dirty(k) && (!old || old.dataset.added === addedNow)){ setFlag(k); continue; }   // the card already shows this
+      const d = drafts.get(k), sv = saved.get(k) || {};
+      if(d){ d.text = sv.text || ''; d.note = sv.note || ''; d.boards = JSON.parse(JSON.stringify(sv.boards || {})); }   // the card's draft takes the saved data
       if(old && r){ const open = old.querySelector('details.add') && old.querySelector('details.add').open; const n = card(r); if(open) n.querySelector('details.add').open = true; old.replaceWith(n); }
     }
   }
@@ -384,7 +405,8 @@ details.ofold > summary { cursor: pointer; font: 600 16px var(--font-head); }
       col = db.collection('rules');
       ocol = db.collection('order');
       ocol.doc('main').onSnapshot(snap => { const d = snap.exists ? snap.data() : null; const wasDirty = odirty(); orderSaved = d && Array.isArray(d.keys) ? d.keys.slice() : null; const ls = new Set(d && Array.isArray(d.locked) ? d.locked : []);
-        if(!wasDirty || !orderSaved){ order = orderSaved ? withAll(orderSaved) : ORDER0.slice(); locked = new Set(ls); renderOrder(); } lockedSaved = ls; oState(); }, () => {});
+        if(!otimer && (!wasDirty || !orderSaved)){ const no = orderSaved ? withAll(orderSaved) : ORDER0.slice();
+          if(JSON.stringify(no) !== JSON.stringify(order) || lockStr(ls) !== lockStr(locked)){ order = no; locked = new Set(ls); renderOrder(); } } lockedSaved = ls; oState(); }, () => {});
       const t = setTimeout(() => status('Your saved edits cannot be reached yet.', true), 10000);
       col.onSnapshot(snap => { if(!snap.metadata.fromCache){ clearTimeout(t); status('Edits are saved for Claude to read.'); } onDocs(snap); if(!snap.metadata.fromCache && !render.done){ render.done = true; render(); } },
         e => { clearTimeout(t); status('Saving stopped working: ' + (e && e.message || e) + '. Reload the page.', true); });

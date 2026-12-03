@@ -26,7 +26,11 @@ collection `rules`. His boards go into `dev/tools/examples/curated.json` as `{ r
 The author sorts every rule, first tried at the top; the solver is to use that order. Saved in the page's database, collection
 `order`, document `main`: `{ keys: [rule keys, first tried first], locked: [the rules he has placed], at }`. The panel starts in the
 order of the examples (rule numbers, then the rules with no example yet), since he places each rule as he reviews its example.
-A locked rule keeps its place while the others move around it.
+A lock is only his "done" mark: a locked rule still moves, and rules go above or between locked ones.
+
+Every change on the page saves itself (a click at once, typing 700 ms after the last key; the order 500 ms after a move). Only a
+board added from the solver still needs its step and the "Save this board" button. A card keeps the author's edit while it is on its
+way (or while he types) and otherwise takes what the database holds.
 
 To use his order in the solver: as core v134 did (`dev/build/patch_core134.py`), each block's place is the mean rank of the rules
 it decides, weighted by how often it decides each (`opts.blockStats`); the fail-only checks and the trivial walls / links stay first,

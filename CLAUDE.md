@@ -139,7 +139,7 @@ should call `markAt` when it knows the group or tiles at fault, so the pop-up ca
 GitHub Pages serves the `main` branch. `https://nittsideprojects.github.io/Glimmith-Solver/` is `index.html` on `main`: always a copy of
 the current **stable** version: since 2 Dec 2026 V1.1, the same file as `glimmith_solver_V1.1.html` on `main`
 (`glimmith_solver_V1.html` stays there as the permanent link to V1). The pages on `Dev/unstable` after it (V1.1.1, ...) are not
-stable and never go on `main`. Only when the author calls a version stable does it replace `index.html` on `main` (and get its own
+stable and never go on `main`: **only V1.x versions (V1.2, V1.3, ...) are stable**, never a V1.x.y patch (the author, 3 Dec 2026). Only when the author calls a version stable does it replace `index.html` on `main` (and get its own
 `glimmith_solver_V1.x.html` there, next to the older stable ones). **No GitHub Releases** (the author's call, 2 Dec 2026: the
 page is the use, there is no CLI to ship). When a Pages build fails (GitHub's own `pages build and deployment` run), a new commit on
 `main` starts a fresh one.

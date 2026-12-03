@@ -23,6 +23,8 @@ the examples rebuilt for core v146, their texts back on the rewrite list.
 
 ## Rule examples to review (the "Show example" / "Show all examples" pop-ups)
 
+Since V1.1.1 the review happens on the example review page (https://claude.ai/artifact/9vbKepLaGPbH38V6zDnTAB): his verdicts, lines and boards are in its database. The list below is the older review state.
+
 Numbers as the page shows them (`exampleNumber`: the order of `RULE_EXAMPLES` in the page; 92 examples in V1.0.40).
 - **Approved by the author:** 1-9, 11-15.
 - **To change:** 10 "Polyomino: size". Its board (a strip with a 2-tile and a 3-tile polyomino, step 2) only walls off a piece that

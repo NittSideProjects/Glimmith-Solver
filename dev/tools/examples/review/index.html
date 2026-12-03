@@ -1,0 +1,291 @@
+<title>Glimmith Rule Examples</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column of rule cards; each card = the rule's line, its boards on paper tiles, then the author's edits. */
+:root {
+  --bg: #eef0f3; --panel: #ffffff; --fg: #1c232c; --muted: #5d6877; --line: #d5dae1;
+  --accent: #2f6db5; --accent-soft: #e3ecf7; --paper: #fbfaf6; --paper-line: #e2ded2;
+  --keep: #2e7d4f; --change: #b0761a; --remove: #b3413b; --chip: #f2f4f7;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14181e; --panel: #1c222a; --fg: #e6e9ee; --muted: #9aa5b3; --line: #2f3843;
+  --accent: #7fb0ec; --accent-soft: #22344a; --paper: #f4f1e8; --paper-line: #3a4350;
+  --keep: #6cc893; --change: #e3b05a; --remove: #ec817a; --chip: #252c35; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14181e; --panel: #1c222a; --fg: #e6e9ee; --muted: #9aa5b3; --line: #2f3843;
+  --accent: #7fb0ec; --accent-soft: #22344a; --paper: #f4f1e8; --paper-line: #3a4350;
+  --keep: #6cc893; --change: #e3b05a; --remove: #ec817a; --chip: #252c35; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+h1 { font: 600 28px/1.15 var(--font-head); margin: 0; text-wrap: balance; }
+.intro { display: grid; gap: 8px; max-width: 70ch; color: var(--muted); }
+.intro p { margin: 0; }
+.intro b { color: var(--fg); font-weight: 600; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.bar input[type=search] { flex: 1 1 200px; min-width: 0; font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; padding: 6px 10px; border: 0; background: var(--panel); color: var(--muted); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--fg); font-weight: 600; }
+.count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.status { font-size: 13px; color: var(--muted); }
+.status.bad { color: var(--remove); }
+.rule { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.rule-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.num { font: 500 13px var(--font-mono); color: var(--accent); min-width: 2.5ch; }
+.rule-head h2 { font: 600 17px/1.25 var(--font-head); margin: 0; }
+.key { font: 12px var(--font-mono); color: var(--muted); }
+.flag { margin-left: auto; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); }
+.flag.edited { background: var(--accent-soft); color: var(--fg); }
+.line { margin: 0; max-width: 70ch; }
+.none { margin: 0; color: var(--muted); font-style: italic; }
+.boards { display: flex; flex-wrap: wrap; gap: 14px; }
+.board { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tile { background: var(--paper); border: 1px solid var(--paper-line); border-radius: 8px; padding: 10px; display: grid; justify-items: center; gap: 4px; }
+.tile svg { max-width: 100%; height: auto; display: block; }
+.tile .bnum { font: 500 12px var(--font-mono); color: #5d6877; justify-self: start; }
+.tile .names { font-size: 12px; color: #4a5563; max-width: 28ch; text-align: center; }
+.verdict { display: inline-flex; gap: 4px; }
+.verdict button { font: 12px var(--font-body); padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
+.verdict button[aria-pressed="true"][data-v="keep"] { border-color: var(--keep); color: var(--keep); font-weight: 600; }
+.verdict button[aria-pressed="true"][data-v="change"] { border-color: var(--change); color: var(--change); font-weight: 600; }
+.verdict button[aria-pressed="true"][data-v="remove"] { border-color: var(--remove); color: var(--remove); font-weight: 600; }
+.board input.bnote { font: 12px var(--font-body); padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--fg); width: 100%; min-width: 0; }
+.edit { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.edit label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+textarea, .edit input[type=number], .edit select, .edit input[type=text] { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); width: 100%; min-width: 0; box-sizing: border-box; }
+textarea { min-height: 54px; resize: vertical; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 500 13px var(--font-body); padding: 7px 12px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details.add { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+details.add summary { cursor: pointer; font-weight: 500; }
+details.add[open] summary { margin-bottom: 8px; }
+.addgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.added { display: flex; flex-wrap: wrap; gap: 12px; }
+.added .board .tile { outline: 2px solid var(--accent-soft); }
+.small { font-size: 12px; color: var(--muted); }
+.err { color: var(--remove); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { .rule { transition: border-color .15s; } }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>Glimmith Rule Examples</h1>
+    <p>Every rule of the solver, with the line and the tiny boards its <b>Show example</b> pop-up shows today (V1.1.1). The outlined edges are the ones the rule decides.</p>
+    <p><b>To change a rule's example:</b> mark each board Keep, Change or Remove (with a note), rewrite the line, or add a board of your own. Make that board in the solver, use <b>Export</b>, then drop the file here (or paste its text) and give the step of the step view that shows the rule. Press <b>Save</b> on the card; Claude reads what you saved from here.</p>
+  </header>
+  <div class="bar" role="toolbar" aria-label="Filter the rules">
+    <input type="search" id="q" placeholder="Search by number, title or text" aria-label="Search the rules">
+    <div class="seg" id="filter">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="edited" aria-pressed="false">With my edits</button>
+      <button type="button" data-f="none" aria-pressed="false">No example yet</button>
+    </div>
+    <span class="count" id="count"></span>
+    <span class="status" id="status">Loading the rules…</span>
+  </div>
+  <main id="list" aria-live="polite"></main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); if(attrs) for(const [k, v] of Object.entries(attrs)){ if(k === 'text') e.textContent = v; else if(k === 'class') e.className = v; else e.setAttribute(k, v); } for(const k of kids) if(k != null) e.append(k); return e; };
+  let RULES = [], db = null, col = null;
+  const saved = new Map();          // key -> stored doc body
+  const drafts = new Map();         // key -> unsaved edits { text, boards: {i: {v, note}} }
+  const queue = new Map();          // key -> promise chain (one write at a time per document)
+  let filter = 'all', query = '';
+
+  const status = (t, bad) => { const s = $('status'); s.textContent = t; s.classList.toggle('bad', !!bad); };
+  const write = (key, body) => { const prev = queue.get(key) || Promise.resolve(); const p = prev.catch(() => {}).then(() => col.doc(key).set(body)); queue.set(key, p); return p; };
+
+  // ---- a pasted or dropped puzzle (the solver's Export) drawn small, to check it is the right one ----
+  function parsePuzzle(text){
+    let j; try { j = JSON.parse(text); } catch(e){ throw new Error('This is not a puzzle file from the solver (it is not JSON).'); }
+    const item = j && Array.isArray(j.puzzles) ? j.puzzles[0] : j;
+    const st = item && (item.state || item);
+    const pz = st && st.puzzle;
+    if(!pz || !pz.w || !pz.h || !Array.isArray(pz.active)) throw new Error('No puzzle found in it. Use the solver’s Export and drop the file it gives.');
+    return { name: (item && item.name) || '', state: st };
+  }
+  function drawPuzzle(st){
+    const pz = st.puzzle, C = 22, W = pz.w * C, H = pz.h * C, NS = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `-2 -2 ${W + 4} ${H + 4}`); s.setAttribute('width', Math.min(W + 4, 260)); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Puzzle preview');
+    const add = (tag, a, text) => { const e = document.createElementNS(NS, tag); for(const [k, v] of Object.entries(a)) e.setAttribute(k, v); if(text != null) e.textContent = text; s.appendChild(e); return e; };
+    for(let r = 0; r < pz.h; r++) for(let c = 0; c < pz.w; c++){
+      const on = pz.active[r] && pz.active[r][c];
+      add('rect', { x: c * C, y: r * C, width: C, height: C, fill: on ? '#ffffff' : '#3b4452', stroke: '#c9ccd2', 'stroke-width': 0.6 });
+    }
+    const TYPE = { wall: '#4b586a', delta: '#c0392b', gemini: '#2e86c1', link: '#1c232c' };
+    for(const [k, t] of (pz.walls || [])){
+      const m = /^([vh]):(\d+),(\d+)$/.exec(k); if(!m) continue; const c = +m[2], r = +m[3];
+      const [x1, y1, x2, y2] = m[1] === 'v' ? [(c + 1) * C, r * C, (c + 1) * C, (r + 1) * C] : [c * C, (r + 1) * C, (c + 1) * C, (r + 1) * C];
+      add('line', { x1, y1, x2, y2, stroke: TYPE[t] || '#8e44ad', 'stroke-width': t === 'link' ? 2 : 3.5, 'stroke-linecap': 'round', 'stroke-dasharray': t === 'link' ? '3 3' : 'none' });
+      if(!TYPE[t]) add('text', { x: (x1 + x2) / 2 + 2, y: (y1 + y2) / 2 - 2, 'font-size': 8, fill: '#8e44ad', 'font-family': 'monospace' }, String(t).replace(/^diff/, 'Δ'));
+    }
+    const at = k => { const m = /^(\d+),(\d+)$/.exec(k); return m ? [+m[1] * C + C / 2, +m[2] * C + C / 2] : null; };
+    for(const [k, n] of (pz.areaNumbers || [])){ const p = at(k); if(p) add('text', { x: p[0], y: p[1] + 4, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#1c232c', 'font-family': 'sans-serif' }, String(n)); }
+    for(const [k] of (pz.roses || [])){ const p = at(k); if(p) add('circle', { cx: p[0], cy: p[1], r: 5, fill: '#d35d8a' }); }
+    const glyph = (list, g, col) => { for(const [k] of (list || [])){ const p = at(k); if(p) add('text', { x: p[0], y: p[1] + 4, 'text-anchor': 'middle', 'font-size': 11, fill: col, 'font-family': 'sans-serif' }, g); } };
+    glyph(pz.polyominoes, 'P', '#2e7d4f'); glyph(pz.palisades, 'Π', '#7d5a2e'); glyph(pz.compasses, '✦', '#2f6db5'); glyph(pz.watchtowers, 'T', '#6b4fa0');
+    return s;
+  }
+  const rulesOn = st => { const r = st.sizeRules || {}; const on = Object.keys(r).filter(k => r[k] === true); if(r.min) on.push('Minimum ' + r.min); if(r.max) on.push('Maximum ' + r.max); if(r.precision) on.push('Size ' + r.precision); if((st.shapeBank || []).length) on.push('shape bank'); return on.join(', '); };
+
+  // ---- one rule card ----
+  function draftOf(key){ if(!drafts.has(key)){ const s = saved.get(key) || {}; drafts.set(key, { text: s.text || '', note: s.note || '', boards: JSON.parse(JSON.stringify(s.boards || {})) }); } return drafts.get(key); }
+  const edited = key => { const s = saved.get(key); return !!s && (!!(s.text && s.text.trim()) || !!(s.note && s.note.trim()) || Object.values(s.boards || {}).some(b => b && b.v && b.v !== 'keep' || (b && b.note)) || (s.added || []).length > 0); };
+  const normB = bs => JSON.stringify(Object.keys(bs || {}).sort().filter(i => bs[i] && (bs[i].v !== 'keep' || bs[i].note)).map(i => [i, bs[i].v, bs[i].note || '']));   // Keep with no note = untouched
+  const dirty = key => { const d = drafts.get(key); if(!d) return false; const s = saved.get(key) || {}; return d.text !== (s.text || '') || d.note !== (s.note || '') || normB(d.boards) !== normB(s.boards); };
+
+  function card(rule){
+    const key = rule.key, d = draftOf(key), s = saved.get(key) || {};
+    const sec = el('section', { class: 'rule', id: 'r-' + key.replace(/[^a-z0-9-]/gi, '_'), 'aria-labelledby': 'h-' + key });
+    const head = el('div', { class: 'rule-head' },
+      el('span', { class: 'num', text: rule.num != null ? String(rule.num) : '—' }),
+      el('h2', { id: 'h-' + key, text: rule.title }), el('span', { class: 'key', text: key }),
+      el('span', { class: 'flag' + (edited(key) ? ' edited' : ''), text: edited(key) ? 'Your edits saved' : (rule.boards.length ? 'Current' : 'No example yet') }));
+    sec.append(head, el('p', { class: 'line', text: rule.text }));
+    if(rule.boards.length){
+      const row = el('div', { class: 'boards' });
+      rule.boards.forEach((b, i) => {
+        const tile = el('div', { class: 'tile' }, el('span', { class: 'bnum', text: b.num }));
+        const holder = el('div'); holder.innerHTML = b.svg; tile.appendChild(holder.firstChild);   // our own captured drawing of the solver page
+        if(b.names) tile.appendChild(el('span', { class: 'names', text: b.names }));
+        const st = d.boards[i] || (d.boards[i] = { v: 'keep', note: '' });
+        const verdict = el('div', { class: 'verdict', role: 'group', 'aria-label': 'Board ' + b.num });
+        const note = el('input', { class: 'bnote', type: 'text', id: `n-${key}-${i}`, placeholder: 'What should change?', 'aria-label': 'Note on board ' + b.num });
+        note.value = st.note || ''; note.hidden = st.v === 'keep' && !st.note;
+        for(const [v, label] of [['keep', 'Keep'], ['change', 'Change'], ['remove', 'Remove']]){
+          const btn = el('button', { type: 'button', 'data-v': v, 'aria-pressed': String(st.v === v), text: label });
+          btn.addEventListener('click', () => { st.v = v; for(const x of verdict.children) x.setAttribute('aria-pressed', String(x === btn)); note.hidden = v === 'keep' && !note.value; if(!note.hidden && v !== 'keep') note.focus(); refreshSave(); });
+          verdict.appendChild(btn);
+        }
+        note.addEventListener('input', () => { st.note = note.value; refreshSave(); });
+        row.appendChild(el('div', { class: 'board' }, tile, verdict, note));
+      });
+      sec.appendChild(row);
+    } else sec.appendChild(el('p', { class: 'none', text: 'No example yet: this rule never fired on the tiny boards. Add one below.' }));
+
+    // the author's boards, saved
+    const added = s.added || [];
+    if(added.length){
+      const row = el('div', { class: 'added' });
+      for(const a of added){
+        let pz = null; try { pz = parsePuzzle(a.puzzle); } catch(e){}
+        const tile = el('div', { class: 'tile' }, el('span', { class: 'bnum', text: (a.mode === 'add' ? 'New board' : 'Replaces ' + a.mode) + (a.step ? ' · step ' + a.step : '') }));
+        if(pz) tile.appendChild(drawPuzzle(pz.state)); else tile.appendChild(el('span', { class: 'err', text: 'This file could not be read.' }));
+        if(pz && rulesOn(pz.state)) tile.appendChild(el('span', { class: 'names', text: rulesOn(pz.state) }));
+        if(a.note) tile.appendChild(el('span', { class: 'names', text: a.note }));
+        const del = el('button', { type: 'button', class: 'btn ghost', text: 'Remove this board' });
+        del.addEventListener('click', async () => { del.disabled = true; const body = Object.assign({}, saved.get(key) || {}); body.added = (body.added || []).filter(x => x.id !== a.id); body.at = new Date().toISOString();
+          try { await write(key, body); status('Saved.'); } catch(e){ status('Could not save: ' + (e && e.message || e), true); del.disabled = false; } });
+        row.appendChild(el('div', { class: 'board' }, tile, del));
+      }
+      sec.appendChild(el('div', { class: 'edit' }, el('label', { text: 'Your boards' }), row));
+    }
+
+    // text, general note, save
+    const ta = el('textarea', { id: 't-' + key, placeholder: 'Your line for this rule (leave empty to keep the current one)', 'aria-label': 'Your line for rule ' + rule.title }); ta.value = d.text;
+    const nt = el('textarea', { id: 'g-' + key, placeholder: 'Anything else about this example (optional)', 'aria-label': 'Note on rule ' + rule.title }); nt.value = d.note; nt.style.minHeight = '38px';
+    const copy = el('button', { type: 'button', class: 'btn ghost', text: 'Start from the current line' });
+    copy.addEventListener('click', () => { ta.value = rule.text; d.text = ta.value; ta.focus(); refreshSave(); });
+    ta.addEventListener('input', () => { d.text = ta.value; refreshSave(); });
+    nt.addEventListener('input', () => { d.note = nt.value; refreshSave(); });
+    const save = el('button', { type: 'button', class: 'btn', text: 'Save' });
+    const msg = el('span', { class: 'small' });
+    function refreshSave(){ save.disabled = !dirty(key) || !col; msg.textContent = dirty(key) ? 'Not saved yet' : ''; }
+    save.addEventListener('click', async () => {
+      save.disabled = true; msg.textContent = 'Saving…';
+      const body = Object.assign({}, saved.get(key) || {}, { text: d.text, note: d.note, boards: JSON.parse(JSON.stringify(d.boards)), title: rule.title, num: rule.num, at: new Date().toISOString() });
+      try { await write(key, body); msg.textContent = 'Saved'; } catch(e){ msg.textContent = ''; status('Could not save: ' + (e && e.message || e), true); refreshSave(); }
+    });
+    sec.appendChild(el('div', { class: 'edit' },
+      el('label', { for: 't-' + key, text: 'Your line' }), ta,
+      el('label', { for: 'g-' + key, text: 'Note' }), nt,
+      el('div', { class: 'row' }, save, copy, msg)));
+
+    // add a board
+    const det = el('details', { class: 'add' }, el('summary', { text: 'Add a board from the solver' }));
+    const file = el('input', { type: 'file', id: 'f-' + key, accept: '.json,application/json', 'aria-label': 'Puzzle file from the solver’s Export' });
+    const paste = el('textarea', { id: 'p-' + key, placeholder: 'Or paste the exported file’s text here', 'aria-label': 'Pasted puzzle' });
+    const step = el('input', { type: 'number', id: 's-' + key, min: '1', placeholder: 'Step to show', 'aria-label': 'Step of the step view that shows the rule' });
+    const mode = el('select', { id: 'm-' + key, 'aria-label': 'Add or replace' }, el('option', { value: 'add', text: 'Adds a board' }), ...rule.boards.map(b => el('option', { value: b.num, text: 'Replaces ' + b.num })));
+    const anote = el('input', { type: 'text', id: 'a-' + key, placeholder: 'Note (optional)', 'aria-label': 'Note on the new board' });
+    const prev = el('div', { class: 'boards' }), aerr = el('span', { class: 'err' });
+    const addBtn = el('button', { type: 'button', class: 'btn', text: 'Save this board', disabled: '' });
+    let text = '';
+    const take = t => { text = t; prev.replaceChildren(); aerr.textContent = ''; addBtn.disabled = true;
+      if(!t.trim()) return;
+      try { const p = parsePuzzle(t); const tile = el('div', { class: 'tile' }, el('span', { class: 'bnum', text: p.name || 'Your puzzle' }), drawPuzzle(p.state)); if(rulesOn(p.state)) tile.appendChild(el('span', { class: 'names', text: rulesOn(p.state) })); prev.appendChild(el('div', { class: 'board' }, tile)); addBtn.disabled = !col; }
+      catch(e){ aerr.textContent = e.message; } };
+    file.addEventListener('change', () => { const f = file.files && file.files[0]; if(!f) return; if(f.size > 200000){ aerr.textContent = 'This file is too big for a tiny example (over 200 KB).'; return; } const r = new FileReader(); r.onload = () => { paste.value = ''; take(String(r.result)); }; r.readAsText(f); });
+    paste.addEventListener('input', () => take(paste.value));
+    addBtn.addEventListener('click', async () => {
+      addBtn.disabled = true;
+      const body = Object.assign({}, saved.get(key) || {}, { title: rule.title, num: rule.num, at: new Date().toISOString() });
+      const id = Math.random().toString(36).slice(2, 10);
+      body.added = (body.added || []).concat([{ id, puzzle: text, step: step.value ? +step.value : null, mode: mode.value, note: anote.value, at: body.at }]);
+      try { await write(key, body); status('Board saved.'); }
+      catch(e){ aerr.textContent = 'Could not save: ' + (e && e.message || e); addBtn.disabled = false; }
+    });
+    det.append(el('div', { class: 'addgrid' }, file, step, mode, anote), paste, prev, aerr, el('div', { class: 'row' }, addBtn));
+    sec.appendChild(det);
+    refreshSave();
+    return sec;
+  }
+
+  // ---- list and filters ----
+  function matches(r){
+    if(filter === 'edited' && !edited(r.key)) return false;
+    if(filter === 'none' && r.boards.length) return false;
+    if(!query) return true;
+    const q = query.toLowerCase();
+    return String(r.num) === q || r.title.toLowerCase().includes(q) || r.text.toLowerCase().includes(q) || r.key.includes(q);
+  }
+  function render(){
+    const list = $('list'), focus = document.activeElement && document.activeElement.id;
+    const shown = RULES.filter(matches);
+    list.replaceChildren(...shown.map(card));
+    if(!shown.length) list.appendChild(el('p', { class: 'none', text: 'No rule matches.' }));
+    $('count').textContent = `${shown.length} of ${RULES.length} rules`;
+    if(focus && $(focus)) $(focus).focus();
+  }
+  $('q').addEventListener('input', e => { query = e.target.value.trim(); render(); });
+  $('filter').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; filter = b.dataset.f; for(const x of $('filter').children) x.setAttribute('aria-pressed', String(x === b)); render(); });
+
+  // re-render one card when its stored doc changes, keeping unsaved edits of the others
+  function onDocs(snap){
+    for(const ch of snap.docChanges()){
+      const k = ch.doc.id;
+      if(ch.type === 'removed') saved.delete(k); else saved.set(k, ch.doc.data());
+      if(!dirty(k)) drafts.delete(k);
+      const old = document.getElementById('r-' + k.replace(/[^a-z0-9-]/gi, '_')); const r = RULES.find(x => x.key === k);
+      if(old && r){ const open = old.querySelector('details.add') && old.querySelector('details.add').open; const n = card(r); if(open) n.querySelector('details.add').open = true; old.replaceWith(n); }
+    }
+  }
+
+  fetch('rules.json').then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(async rules => {
+    RULES = rules; render(); status('Connecting to your saved edits…');
+    try {
+      db = window.claude && window.claude.use ? await window.claude.use('db') : null;
+      if(!db){ status('Your edits cannot be saved in this view (sign in to claude.ai).', true); render(); return; }
+      col = db.collection('rules');
+      const t = setTimeout(() => status('Your saved edits cannot be reached yet.', true), 10000);
+      col.onSnapshot(snap => { if(!snap.metadata.fromCache){ clearTimeout(t); status('Edits are saved for Claude to read.'); } onDocs(snap); if(!snap.metadata.fromCache && !render.done){ render.done = true; render(); } },
+        e => { clearTimeout(t); status('Saving stopped working: ' + (e && e.message || e) + '. Reload the page.', true); });
+    } catch(e){ status('Your edits cannot be saved: ' + (e && e.message || e), true); }
+  }).catch(e => { status('The rules could not be loaded (' + e.message + ').', true); });
+})();
+</script>

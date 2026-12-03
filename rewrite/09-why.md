@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
+Left here: 1 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -245,6 +245,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · WHY_TEXT › pal-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: a palisade needs a bigger piece than the size rules allow (or a 4 that is not alone)
 - new: =
+
+### T1282
+- what: message · WHY_TEXT › half-turn · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: the two pieces are not turned copies of each other
+- new: 
 
 ### T0365
 - what: message · WHY_TEXT › wally-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.

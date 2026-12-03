@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
+Left here: 2 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -510,6 +510,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
 - now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link.
 - new: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found it’s only placement. In every orientation possible this edge is a link.
+
+### T1283
+- what: message · STEP_INFO › half-turn · Title or explanation of a step in the step-by-step view.
+- now: Turned copies
+- new: 
+
+### T1284
+- what: message · STEP_INFO › half-turn · Title or explanation of a step in the step-by-step view.
+- now: The two pieces have the same shape and fill a rectangle, so one is the other turned half a turn around the centre. A tile and its turned copy are always in different pieces: an edge is a wall exactly when its turned copy is one. With that, this edge has only one possible state.
+- new: 
 
 ### T1241
 - what: message · STEP_INFO › wally-two · Title or explanation of a step in the step-by-step view.

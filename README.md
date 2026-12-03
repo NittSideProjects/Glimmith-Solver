@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.9.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.10.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,18 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.10
+
+- **New rule: Turned copies** (core v149, `half-turn`). When the only pieces are two pieces of the same shape (Match, or a Gemini
+  wall, with a Precision / Minimum / region limit that leaves room for two) and they fill a rectangle, one is the other turned half a
+  turn around the centre (Theorem 28 of the author's notes on four congruent pieces in a square: a rectangle cut into two congruent
+  pieces). So a tile and its turned copy are always in different pieces, and an edge is a wall exactly when its turned copy is one.
+  The solver adds this to its two-colour reasoning for two-piece puzzles (the one palisades use). On a 10 x 10 Gemini + palisade
+  puzzle it went from 49 s (nothing decided by logic, all exhaustive search) to 0.8 s with every edge decided by logic.
+- Checked: new fuzzer `fuzz/fuzz_halfturn149.js` (1,500 planted rectangles, about 5,800 half-turn deductions, all against the brute-force
+  oracle: none wrong, no verdict mismatch); solver tests 269/269; palisade, Match and Gemini fuzzers without mismatch.
+- Three new texts on the rewrite list (the step's title and explanation, the failure reason). No example board yet (TODO.md).
 
 ## V1.1.9
 

@@ -36,6 +36,8 @@ Numbers as the page shows them (`exampleNumber`: the order of `RULE_EXAMPLES` in
   big enough that the two together would be bigger than the shape (a 3-tile polyomino whose group has 2 tiles, beside a group of 2
   tiles: joined they would be 4): a wall although neither piece is finished. Find such a board (`dev/tools/examples/find.js`).
 - **Not reviewed yet:** 16-92.
+- **No example yet:** "Turned copies" (half-turn, core v149, V1.1.10): a small rectangle cut into two congruent pieces (Match or a Gemini
+  wall) would show it.
 
 When a rule gains or loses its example the numbers after it move: update this list then.
 

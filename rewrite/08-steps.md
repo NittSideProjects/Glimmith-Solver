@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 2 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
+Left here: 7 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -510,6 +510,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
 - now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link.
 - new: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found it’s only placement. In every orientation possible this edge is a link.
+
+### T1286
+- what: message · STEP_INFO › apart-cover · Title or explanation of a step in the step-by-step view.
+- now: Not enough room outside
+- new: 
+
+### T1287
+- what: message · STEP_INFO › apart-cover · Title or explanation of a step in the step-by-step view.
+- now: Two tiles known to be in different pieces can’t both be in this piece, so one tile of every such pair is outside it. This piece needs so much of the board that the tiles left outside are only just enough for that. With that, this edge has only one possible state.
+- new: 
 
 ### T1283
 - what: message · STEP_INFO › half-turn · Title or explanation of a step in the step-by-step view.
@@ -1115,6 +1125,21 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
 - now: Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color.
 - new: Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color
+
+### T1288
+- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
+- now: these tiles belong
+- new: 
+
+### T1289
+- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
+- now: this tile belongs
+- new: 
+
+### T1290
+- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
+- now: Two tiles known to be in different pieces can’t both be in this piece, so one tile of every such pair is outside it. This piece needs so much of the board that the tiles left outside are only just enough for that, so {1} to the piece as well.
+- new: 
 
 ### T0752
 - what: message · stepTextsBase › title · Built by the page while it runs, so it only shows in some situations.

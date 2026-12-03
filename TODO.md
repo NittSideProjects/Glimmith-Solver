@@ -38,6 +38,8 @@ Numbers as the page shows them (`exampleNumber`: the order of `RULE_EXAMPLES` in
 - **Not reviewed yet:** 16-92.
 - **No example yet:** "Turned copies" (half-turn, core v149, V1.1.10): a small rectangle cut into two congruent pieces (Match or a Gemini
   wall) would show it.
+- **No example yet:** "Not enough room outside" (apart-cover, core v151, V1.1.12), as a rule and as a far link: a piece with a big
+  area number and a few walls far apart, the tiles beside no wall joined to it.
 
 When a rule gains or loses its example the numbers after it move: update this list then.
 

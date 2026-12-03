@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.11.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.12.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,15 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.12
+
+- **New rule: Not enough room outside** (core v151, `apart-cover`). Two tiles known to be in different pieces (a wall, Gemini /
+  Delta, two area numbers, ...) can't both be in one piece, so the tiles outside a piece hold one tile of every such pair. A piece that
+  needs most of the board (an area number 26 on a 6x6) leaves only that many tiles outside: when they are only just enough, every
+  other tile is in the piece (a far link), and a neighbour that would push more tiles out is behind a wall. The author's idea. A 6x6
+  base-game puzzle with one area number and ten walls went from 14 s (exhaustive search) to 0.06 s, solved by logic; another
+  (roses, watchtowers, Loopy) from 20 s to 7 s.
 
 ## V1.1.11
 

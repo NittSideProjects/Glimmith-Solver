@@ -12,6 +12,14 @@ is sent anywhere.
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.15
+
+- **New rule: No wall or two** (core v154, `loo-bri`). With Loopy and Bricky both on, every corner has no wall or exactly two (Loopy
+  forbids one or three, Bricky forbids four), so the two colours of Loopy never alternate around a corner. Before, the two rules
+  never met: at an inward corner of the outline Loopy knew "both inner segments alike" and Bricky "not both walls", and the "both
+  links" in between was only found by the slow look-ahead. The author's idea. A 12x12 compass puzzle with both rules went from 15 s
+  to 0.3 s; the 14 base-game puzzles with both rules from 29 s to 11 s together, two more of them now solved by logic alone.
+
 ## V1.1.14
 
 - **Two-piece sizes** (core v153). With at most two pieces their sizes add up to the board (T tiles). A difference wall N then

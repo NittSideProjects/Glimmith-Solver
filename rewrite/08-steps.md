@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 12 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
+Left here: 14 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -610,6 +610,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · STEP_INFO › loo-color · Title or explanation of a step in the step-by-step view.
 - now: Loopy puzzle are always 2 colorable, we can use this to always wall off different colors, and merge similar ones.
 - new: Loopy puzzle are always 2 colorable, we can use this to always wall of different colors, and merge similar ones.
+
+### T1298
+- what: message · STEP_INFO › loo-bri · Title or explanation of a step in the step-by-step view.
+- now: No wall or two
+- new: 
+
+### T1299
+- what: message · STEP_INFO › loo-bri · Title or explanation of a step in the step-by-step view.
+- now: With Loopy and Bricky, every corner has either no wall or exactly two walls (Loopy forbids one or three, Bricky forbids four). So the two colors of Loopy can never alternate around a corner, and with that this edge has only one possible state.
+- new: 
 
 ### T1238
 - what: message · STEP_INFO › loo-pal · Title or explanation of a step in the step-by-step view.

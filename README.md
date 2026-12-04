@@ -19,6 +19,7 @@ is sent anywhere.
   are together in every way are one piece: a far link when they don't touch yet. The author's case: a group holding four of the
   five types whose only possible partner is a lone rose far away. On the author's "Where the water flows" (20x20) it puts every
   rose in its piece from the start.
+  On the 182 campaign puzzles with roses: 145 s → 128 s in all, no verdict changed; base-game 0999 went from 9.4 s to 1.7 s.
 
 ## V1.1.16
 

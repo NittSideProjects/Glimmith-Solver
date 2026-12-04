@@ -5,11 +5,13 @@ type; watchtowers of value 1 put the four tiles around their corner in one piece
 is added lazily: when a label comes out in several parts, a part without its anchor gets the clause "not all of these, or one of the
 tiles next to them" and the solver runs again. A tiling found is blocked and the search goes on: none left = unique.
 Supported: roses, watchtowers of value 1, plain walls, holes; anything else (other clues, size rules, Mismatch...) stops the tool.
-Usage: python3 dev/tools/sat_unique.py <puzzle.glimmith.json> [index]"""
+Usage: python3 dev/tools/sat_unique.py <puzzle.glimmith.json> [index] [--other]
+--other: forbid the saved solution (solutionWalls) up front and search once for another tiling (found: not unique; none: unique)."""
 import sys, json, time
 from pysat.solvers import Solver
 from pysat.card import CardEnc, EncType
-doc = json.load(open(sys.argv[1])); idx = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+doc = json.load(open(args[0])); idx = int(args[1]) if len(args) > 1 else 0
 entry = doc['puzzles'][idx] if 'puzzles' in doc else doc
 st = entry['state']; P = st['puzzle']; W, H = P['w'], P['h']
 rules = st.get('sizeRules') or {}
@@ -79,9 +81,23 @@ for i in range(len(tiles)):
         for k in range(D - 1): cls.append([-p, -o[j][k], o[i][k + 1]])
         cls.append([-p, -o[j][D - 1]])
     cls.append(ps)
+OTHER = '--other' in sys.argv
+if OTHER and not entry.get('solutionWalls'): sys.exit('--other needs a saved solution (solutionWalls)')
 S = Solver(name='cadical153', bootstrap_with=cls)
+if OTHER:      # the saved solution is known valid: forbid it up front, one search for any other tiling
+    sw = set(entry['solutionWalls']); slab = [None] * len(tiles)
+    def sep(i, o):
+        (c1, r1), (c2, r2) = tiles[i], tiles[o]
+        return wall_between(c1, r1, c2, r2) or (f'v:{min(c1, c2)},{r1}' in sw if r1 == r2 else f'h:{c1},{min(r1, r2)}' in sw)
+    for l, a in enumerate(anchors):
+        slab[a] = l; comp = [a]
+        for u in comp:
+            for o in nbr[u]:
+                if slab[o] is None and not sep(u, o): slab[o] = l; comp.append(o)
+    assert None not in slab, 'saved solution does not cover every tile from the anchors'
+    S.add_clause([-var(i, slab[i]) for i in range(len(tiles))]); print('saved solution forbidden; searching for another', flush=True)
 t0 = time.time(); found = []; cuts = 0; rounds = 0
-while len(found) < 2:
+while len(found) < (1 if OTHER else 2):
     if not S.solve(): break
     m = S.get_model(); lab = [next(l for l in range(L) if m[var(i, l) - 1] > 0) for i in range(len(tiles))]
     bad = False
@@ -101,7 +117,8 @@ while len(found) < 2:
     if bad: continue
     found.append(lab); S.add_clause([-var(i, lab[i]) for i in range(len(tiles))])
 print(f'{len(tiles)} tiles, {L} pieces, {len(types)} rose types; connectivity cuts {cuts}; {time.time() - t0:.1f} s')
-print('tilings found:', len(found), '->', 'UNIQUE' if len(found) == 1 else 'NONE' if not found else 'NOT UNIQUE (at least 2)')
+if OTHER: print('another tiling than the saved solution:', 'none -> UNIQUE' if not found else 'found -> NOT UNIQUE'); found = ([slab] + found) if found else []
+else: print('tilings found:', len(found), '->', 'UNIQUE' if len(found) == 1 else 'NONE' if not found else 'NOT UNIQUE (at least 2)')
 if len(found) == 2:
     a, b = found
     diff = [tiles[i] for i in range(len(tiles)) if a[i] != b[i]]
@@ -110,7 +127,7 @@ if len(found) == 2:
         print(name); A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
         for r in range(H): print(''.join(A[lab[tid[(c, r)]]] if (c, r) in tid else ' ' for c in range(W)))
 sol = entry.get('solutionWalls')
-if sol and found:
+if sol and found and not OTHER:
     sw = set(sol); lab = found[0]
     same = all((lab[i] != lab[o]) == (wall_between(*tiles[i], *tiles[o]) or (f'v:{min(tiles[i][0], tiles[o][0])},{tiles[i][1]}' in sw if tiles[i][1] == tiles[o][1] else f'h:{tiles[i][0]},{min(tiles[i][1], tiles[o][1])}' in sw)) for i in range(len(tiles)) for o in nbr[i] if o > i)
     print('first tiling = the saved solution:', same)

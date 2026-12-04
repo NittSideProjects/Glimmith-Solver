@@ -58,3 +58,6 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
   its card stays on the review page, marked off, until the author removes it).
 - **No example yet:** "Piece sizes from the board's area" (piece-sum, core v155, V1.1.16): no step of its own, only a reason;
   roses giving the piece count, known stamp sizes, and the last piece's size forcing growth or a wall.
+- **No example yet:** "Grouping the roses" (rose-join, core v156, V1.1.17): rose groups that are together in every way of
+  splitting the roses into pieces with one rose of each type, e.g. a group with all types but one whose only possible partner is a
+  lone rose of that type far away (a far link).

@@ -12,6 +12,14 @@ is sent anywhere.
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.17
+
+- **New rule: Grouping the roses, far links** (core v156, `rose-join`). The solver already listed every way to split the rose
+  groups into pieces with one rose of each type, but used it only to wall off the groups that are never together. Now groups that
+  are together in every way are one piece: a far link when they don't touch yet. The author's case: a group holding four of the
+  five types whose only possible partner is a lone rose far away. On the author's "Where the water flows" (20x20) it puts every
+  rose in its piece from the start.
+
 ## V1.1.16
 
 - **New rule: Only some orientations** (core v155, `gemini-iso`). The two pieces of a Gemini wall have the same shape, so one is

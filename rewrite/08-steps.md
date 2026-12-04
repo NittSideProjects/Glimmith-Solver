@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 18 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 265.
+Left here: 20 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 265.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -712,9 +712,14 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - new: =
 
 ### T0708
-- what: message · STEP_INFO › rose-cover · Title or explanation of a step in the step-by-step view.
+- what: message · STEP_INFO › rose-join · Title or explanation of a step in the step-by-step view.
 - now: Grouping the roses
 - new: Grouping the roses
+
+### T1305
+- what: message · STEP_INFO › rose-join · Title or explanation of a step in the step-by-step view.
+- now: There are multiple types of roses here, and we tried every grouping. In all of those, these roses are in the same piece.
+- new: 
 
 ### T0709
 - what: message · STEP_INFO › rose-cover · Title or explanation of a step in the step-by-step view.
@@ -1174,6 +1179,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1290
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
 - now: Two tiles known to be in different pieces can’t both be in this piece, so one tile of every such pair is outside it. This piece needs so much of the board that the tiles left outside are only just enough for that, so {1} to the piece as well.
+- new: 
+
+### T1306
+- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
+- now: There are multiple types of roses here, and we tried every grouping. In all of those, these roses are in the same piece, even if they don’t touch yet. We’ll mark them with the same color.
 - new: 
 
 ### T0752

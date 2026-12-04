@@ -87,7 +87,7 @@ for(let i = 0; i < N; i++){
   const t0 = Date.now();
   const ctx = S.buildSolverContext(Q.puzzle, Q.bank, Q.rules, null, []);
   let n = 0, imp = false, dedBad = 0, sol1 = null, nl = 0; const ded = [];
-  const opts = { stopAtTwo: true, testNodes: 20, deadline: PL ? Date.now() + 3000 : undefined, gemLine: MODE === 'wally' ? undefined : true, gemLineMin: 2, gemLineEarly: !!process.env.EARLY, preJoin };
+  const opts = { stopAtTwo: true, testNodes: 20, deadline: PL ? Date.now() + 3000 : undefined, gemLine: true, gemAnchor: true, gemLineMin: 2, gemLineEarly: !!process.env.EARLY, preJoin };
   for(const ev of S.deduceSolve(w, h, ctx, L.collectSpecialEdges(Q.puzzle.walls), opts)){
     if(ev.type === 'deduce'){ ded.push(ev); if(/-line$|gemini-anchor/.test(ev.rule)) nl++; if(ev.rule === 'gemini-anchor') nAnchor++; }
     if(ev.type === 'solution') n++;

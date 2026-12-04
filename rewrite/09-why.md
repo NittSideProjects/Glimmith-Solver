@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 4 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
+Left here: 5 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -259,6 +259,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1297
 - what: message · WHY_TEXT › two-piece-size · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: with two pieces, their sizes add up to the whole board, and no size fits here
+- new: 
+
+### T1300
+- what: message · WHY_TEXT › piece-sum · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: the sizes of all the pieces add up to the whole board, and no size fits here
 - new: 
 
 ### T1285

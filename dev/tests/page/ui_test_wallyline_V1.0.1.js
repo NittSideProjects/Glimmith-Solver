@@ -1,4 +1,4 @@
-// V1.0.1 page: "Doubt & Certainty" (10x12, Wally): the solver finds the gemini-line step (the 4-line under the gemini wall grows by one).
+// V1.0.1 page: "Doubt & Certainty" (10x12, Wally): the solver finds the gemini-line step (since V1.1.16 the Gemini orientation probe, gemini-iso) (the 4-line under the gemini wall grows by one).
 // node ui_test_wallyline_V1.0.1.js ../glimmith_solver_V1.0.x.html /path/to/Doubt-Certainty-10x12.glimmith.json
 const { JSDOM } = require('jsdom'); const fs = require('fs');
 const file = process.argv[2] || require('../../pagepath.js')(), pz = process.argv[3] || 'user_puzzles/Doubt-Certainty-10x12.glimmith.json';
@@ -38,10 +38,10 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
     for(let i = 0; i < 300; i++){ await sleep(100); if(!$('stepsViewer').hidden) break; }
     const n = +((/(\d+) step/.exec($('stepsCounter').textContent) || [0, 0])[1]);
     if(process.env.SHOW) console.log('viewer:', $('stepsViewer').hidden, $('stepsCounter').textContent, $('solverStatus').textContent.slice(0, 120));
-    for(let i = 1; i < n && !seen; i++){ $('stepsNext').click(); await sleep(5); if(/Wally \+ Gemini/.test($('stepsCapTitle').textContent)){ seen = true; if(process.env.SHOW) console.log(i, $('stepsCapTitle').textContent, '|', $('stepsViewer').textContent.slice(0, 600)); } }
-    check('step viewer shows "Wally + Gemini: lines of the same length"', seen);
+    for(let i = 1; i < n && !seen; i++){ $('stepsNext').click(); await sleep(5); if(/Only some orientations/.test($('stepsCapTitle').textContent)){ seen = true; if(process.env.SHOW) console.log(i, $('stepsCapTitle').textContent, '|', $('stepsViewer').textContent.slice(0, 600)); } }
+    check('step viewer shows "Only some orientations" (V1.1.16: the Gemini orientation probe replaces the line step)', seen);
   } else console.log('(no step viewer after Cancel: step text checked in the table only)');
-  check('step text for the Gemini line step in the page', fs.readFileSync(file, 'utf8').includes('"gemini-line": [`Both contain same parts`'));
+  check('step text for the Gemini orientation step in the page (V1.1.16)', fs.readFileSync(file, 'utf8').includes('"gemini-iso": ["Only some orientations"'));
   check('no script errors', errors.length === 0, errors);
   console.log(`wallyline V1.0.1 UI: ${pass} passed, ${fail} failed `);
   process.exit(fail ? 1 : 0);

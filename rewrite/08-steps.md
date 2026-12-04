@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 14 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 269.
+Left here: 18 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 265.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -496,21 +496,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: When wally is active, every piece has at MOST 2 dead ends. If we know two dead ends are part of the same piece or the total amount of dead ends is exactly twice the amount of pieces, we know they must run straight everywhere else.
 - new: When wally is active, every piece has at MOST 2 dead ends. if we know two dead ends are part of the same piece or the total amount of dead end is exactly twice the amount of piece, we know they must run straight everywhere else.
 
-### T0680
-- what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
-- now: Both contain same parts
-- new: Both contain same parts
-
-### T0678
-- what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
-- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a wall.
-- new: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found it’s only placement. In every orientation possible this edge is a wall.
-
-### T0679
-- what: message · STEP_INFO › gemini-line · Title or explanation of a step in the step-by-step view.
-- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link.
-- new: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found it’s only placement. In every orientation possible this edge is a link.
-
 ### T1286
 - what: message · STEP_INFO › apart-cover · Title or explanation of a step in the step-by-step view.
 - now: Not enough room outside
@@ -610,6 +595,26 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · STEP_INFO › loo-color · Title or explanation of a step in the step-by-step view.
 - now: Loopy puzzle are always 2 colorable, we can use this to always wall off different colors, and merge similar ones.
 - new: Loopy puzzle are always 2 colorable, we can use this to always wall of different colors, and merge similar ones.
+
+### T1301
+- what: message · STEP_INFO › gemini-iso · Title or explanation of a step in the step-by-step view.
+- now: Only some orientations
+- new: 
+
+### T1302
+- what: message · STEP_INFO › gemini-iso · Title or explanation of a step in the step-by-step view.
+- now: The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work these edges are the same. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other.
+- new: 
+
+### T1303
+- what: message · STEP_INFO › gemini-iso · Title or explanation of a step in the step-by-step view.
+- now: The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work this edge is a wall. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other.
+- new: 
+
+### T1304
+- what: message · STEP_INFO › gemini-iso · Title or explanation of a step in the step-by-step view.
+- now: The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work this edge is a link. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other.
+- new: 
 
 ### T1298
 - what: message · STEP_INFO › loo-bri · Title or explanation of a step in the step-by-step view.
@@ -999,11 +1004,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0950
 - what: message · Built by the page while it runs, so it only shows in some situations.
 - now: This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.
-- new: [I think I already wrote this?]
-
-### T0952
-- what: message · Built by the page while it runs, so it only shows in some situations.
-- now: The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible these edges are the same.
 - new: [I think I already wrote this?]
 
 ### T0954

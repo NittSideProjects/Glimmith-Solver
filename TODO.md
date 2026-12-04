@@ -53,3 +53,8 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
   one type and a difference wall, the sizes (board ± N) / 2 forcing growth or a wall.
 - **No example yet:** "No wall or two" (loo-bri, core v154, V1.1.15): Loopy and Bricky, an inward corner of the outline whose two
   inner segments are links.
+- **No example yet:** "Only some orientations" (gemini-iso, core v155, V1.1.16): two Gemini pieces of an asymmetric shape where
+  only one orientation fits, so growing one grows the other. Its card replaces "Both contain same parts" (gemini-line, now off:
+  its card stays on the review page, marked off, until the author removes it).
+- **No example yet:** "Piece sizes from the board's area" (piece-sum, core v155, V1.1.16): no step of its own, only a reason;
+  roses giving the piece count, known stamp sizes, and the last piece's size forcing growth or a wall.

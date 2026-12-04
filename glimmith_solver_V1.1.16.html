@@ -658,7 +658,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
   function makeGrid(w,h,val){ return Array.from({length:h}, () => Array.from({length:w}, () => val)); }
 
-  // ================= SOLVER CORE (pure, unit-tested separately; v154 (V1.1.15) = v153 + Loopy and Bricky together (a corner has no wall or two: the four colours around it never alternate); v153 (V1.1.14) = v152 + two-piece sizes (two pieces: the walls that compare sizes pin them); v152 (V1.1.13) = v151 + two sizes (two pieces and an inequality wall: bigger sides one piece, smaller sides the other); v151 (V1.1.12) = v150 + apart cover (the tiles outside a piece hold one of every pair known apart); v150 (V1.1.11) = v149 + a cold scan (nothing proved yet) stops after 12 time-outs in a row; v149 (V1.1.10) = v148 + half-turn (two congruent pieces filling a rectangle are turned copies); v148 (V1.1.9) = v147 + the scan's time cap counts from its last decision; v147 (V1.1.2) = v146 + each exhaustive search slice announced ({ type: 'search', on }); v146 (V1.1.1) = v145 + far joins last (held back in a pass until nothing else applies; pair probes after the edge by edge scan); v145 (V1.0.66) = v144 + delta-place (placements across Delta walls named apart), no Heterogeneous corner step, the Solitude count reason split in two; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
+  // ================= SOLVER CORE (pure, unit-tested separately; v155 (V1.1.16) = v154 + the Gemini orientation probe (every orientation case of a Gemini pair tried during deduction; gemini-line and gemini-anchor off) + piece sizes from the board's area (exact count: known sizes leave the rest to the other pieces); v154 (V1.1.15) = v153 + Loopy and Bricky together (a corner has no wall or two: the four colours around it never alternate); v153 (V1.1.14) = v152 + two-piece sizes (two pieces: the walls that compare sizes pin them); v152 (V1.1.13) = v151 + two sizes (two pieces and an inequality wall: bigger sides one piece, smaller sides the other); v151 (V1.1.12) = v150 + apart cover (the tiles outside a piece hold one of every pair known apart); v150 (V1.1.11) = v149 + a cold scan (nothing proved yet) stops after 12 time-outs in a row; v149 (V1.1.10) = v148 + half-turn (two congruent pieces filling a rectangle are turned copies); v148 (V1.1.9) = v147 + the scan's time cap counts from its last decision; v147 (V1.1.2) = v146 + each exhaustive search slice announced ({ type: 'search', on }); v146 (V1.1.1) = v145 + far joins last (held back in a pass until nothing else applies; pair probes after the edge by edge scan); v145 (V1.0.66) = v144 + delta-place (placements across Delta walls named apart), no Heterogeneous corner step, the Solitude count reason split in two; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
 
   // ---- shape symmetry helpers ----
 
@@ -2686,6 +2686,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     'half-turn': `the two pieces are not turned copies of each other`,
     'two-sizes': `a tile would have to be in the bigger piece and in the smaller one`,
     'two-piece-size': `with two pieces, their sizes add up to the whole board, and no size fits here`,
+    'piece-sum': `the sizes of all the pieces add up to the whole board, and no size fits here`,
     'apart-cover': `there are not enough tiles left outside this piece to take one of every two tiles known to be in different pieces`,
     'wally-count': `a tile is forced to get 3 neighbors in its own piece, breaking wally`,
     'wally-two': `a tile is forced to get 3 neighbors in its own piece, breaking wally`,
@@ -2752,7 +2753,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   for(const k of Object.keys(WHY_TEXT)) if(k.startsWith('mingle-area-')) WHY_TEXT['hetero-' + k.slice(12)] = `${WHY_TEXT[k].replace('Mingle Area', 'Heterogeneous')} (with Heterogeneous every size is used once, so touching pieces differ in size too)`;   // v90
   // v114: the shared step each rule tag belongs to, and the rule that supplied the fact (for one step name per shared step: needs the author's approval)
   const RULE_FAMILY = {'grow': ['grow', 'size'], 'min-grow': ['grow', 'minimum'], 'rose-grow': ['grow', 'roses'], 'solitude-grow': ['grow', 'solitude'], 'nonbox-grow': ['grow', 'non-boxy'], 'reach': ['reach', 'size'], 'min-reach': ['reach', 'minimum'], 'rose-reach': ['reach', 'roses'], 'solitude-reach': ['reach', 'solitude'], 'cmp-reach': ['reach', 'compasses'], 'range-region': ['region', 'size'], 'bank-region': ['region', 'bank'], 'rose-region': ['region', 'roses'], 'solitude-region': ['region', 'solitude'], 'match-region': ['region', 'match'], 'piece-region': ['region', 'piece-count'], 'region-apart': ['region', 'region-count'], 'area-region': ['region', 'area-numbers'], 'area-pair': ['region', 'area-numbers'], 'nonbox-region': ['region', 'non-boxy'], 'stamp-place': ['place', 'polyomino'], 'bank-place': ['place', 'bank'], 'match-place': ['place', 'match'], 'mismatch-place': ['place', 'mismatch'], 'boxy-place': ['place', 'boxy'], 'gemini-place': ['place', 'gemini'], 'delta-place': ['place', 'delta'], 'area-place': ['place', 'area-numbers'], 'cmp-place': ['place', 'compasses'], 'cmp-box': ['place', 'compasses'], 'mingle-area-place': ['place', 'mingle-area'], 'bri-three': ['corner', 'bricky'], 'bri-pinch': ['corner', 'bricky'], 'bri-vertex': ['corner', 'bricky'], 'loo-three': ['corner', 'loopy'], 'loo-corner': ['corner', 'loopy'], 'loo-outline': ['corner', 'loopy'], 'pal-wall': ['corner', 'palisades'], 'pal-link': ['corner', 'palisades'], 'wally-wall': ['corner', 'wally'], 'wally-link': ['corner', 'wally']};
-  const RULE_TAGS = new Set(['clue-join', 'clue-apart', 'hetero-count', 'hetero-size', 'hetero-single', 'hetero-clash', 'hetero-pocket', 'hetero-place', 'hetero-connect', 'hetero-none', 'hetero-link', 'hetero-merge', 'hetero-parity', 'hetero-corner', 'rose-count', 'rose-pair', 'rose-grow', 'rose-reach', 'rose-region', 'rose-cut', 'cmp-budget', 'diff-clash', 'diff-small', 'rose-cover', 'label', 'box-hall', 'box-all', 'place-probe', 'two-piece', 'mismatch-hall', 'cmp-box', 'gemini-place', 'delta-place', 'region-merge', 'size-cut', 'area-place', 'gd-clash', 'stamp-size', 'stamp-shape', 'shape-fit', 'bank-fit', 'stamp-pair', 'stamp-place', 'mingle-area-single', 'mingle-area-clash', 'mingle-area-pocket', 'mingle-area-place', 'gemini-iso', 'mingle-area-none', 'mingle-area-link', 'mingle-area-merge', 'mingle-area-parity', 'mingle-area-corner', 'mingle-shape-single', 'mingle-shape-clash', 'mingle-shape-none', 'mingle-shape-link', 'mingle-shape-merge', 'mingle-shape-parity', 'mingle-shape-corner', 'match-size', 'match-fit', 'match-region', 'match-place', 'match-compass', 'match-hole', 'cross', 'pair-apart', 'pair-join', 'mismatch-count', 'mismatch-stamp', 'mismatch-link', 'mismatch-clash', 'mismatch-place', 'mismatch-pair', 'match-mismatch', 'range-count', 'range-region', 'min-grow', 'min-reach', 'area-count', 'area-region', 'area-rel', 'area-chain', 'area-parity', 'ban-fit', 'ban-size', 'gemini-shape', 'delta-shape', 'area-hall', 'solitude-count', 'solitude-pair', 'solitude-grow', 'solitude-reach', 'solitude-region', 'boxy-fit', 'boxy-corner', 'boxy-place', 'boxy-line', 'boxy-fill', 'nonbox-grow', 'nonbox-fit', 'nonbox-region', 'box-both', 'tower-count', 'tower-wall', 'tower-link', 'tower-wrap', 'bank-count', 'bank-region', 'bank-place', 'bank-block', 'bank-bend', 'pal-count', 'pal-wall', 'pal-link', 'half-turn', 'apart-cover', 'two-sizes', 'two-piece-size', 'pal-pair', 'pal-size', 'pal-two', 'wally-wall', 'wally-link', 'wally-count', 'wally-two', 'gemini-anchor', 'wally-ends', 'wally-line', 'gemini-line', 'bri-three', 'bri-pinch', 'bri-vertex', 'loo-outline', 'loo-three', 'loo-corner', 'loo-color', 'loo-pal', 'loo-bri', 'loo-parity', 'cmp-block', 'cmp-reach', 'cmp-wrap', 'cmp-place', 'cmp-crowd', 'cmp-excl', 'area-sum', 'bridge-count', 'euler-count', 'colour-count', 'match-iso', 'piece-count', 'piece-region', 'size-range', 'shape-range', 'region-apart', 'area-pair']);
+  const RULE_TAGS = new Set(['clue-join', 'clue-apart', 'hetero-count', 'hetero-size', 'hetero-single', 'hetero-clash', 'hetero-pocket', 'hetero-place', 'hetero-connect', 'hetero-none', 'hetero-link', 'hetero-merge', 'hetero-parity', 'hetero-corner', 'rose-count', 'rose-pair', 'rose-grow', 'rose-reach', 'rose-region', 'rose-cut', 'cmp-budget', 'diff-clash', 'diff-small', 'rose-cover', 'label', 'box-hall', 'box-all', 'place-probe', 'two-piece', 'mismatch-hall', 'cmp-box', 'gemini-place', 'delta-place', 'region-merge', 'size-cut', 'area-place', 'gd-clash', 'stamp-size', 'stamp-shape', 'shape-fit', 'bank-fit', 'stamp-pair', 'stamp-place', 'mingle-area-single', 'mingle-area-clash', 'mingle-area-pocket', 'mingle-area-place', 'gemini-iso', 'mingle-area-none', 'mingle-area-link', 'mingle-area-merge', 'mingle-area-parity', 'mingle-area-corner', 'mingle-shape-single', 'mingle-shape-clash', 'mingle-shape-none', 'mingle-shape-link', 'mingle-shape-merge', 'mingle-shape-parity', 'mingle-shape-corner', 'match-size', 'match-fit', 'match-region', 'match-place', 'match-compass', 'match-hole', 'cross', 'pair-apart', 'pair-join', 'mismatch-count', 'mismatch-stamp', 'mismatch-link', 'mismatch-clash', 'mismatch-place', 'mismatch-pair', 'match-mismatch', 'range-count', 'range-region', 'min-grow', 'min-reach', 'area-count', 'area-region', 'area-rel', 'area-chain', 'area-parity', 'ban-fit', 'ban-size', 'gemini-shape', 'delta-shape', 'area-hall', 'solitude-count', 'solitude-pair', 'solitude-grow', 'solitude-reach', 'solitude-region', 'boxy-fit', 'boxy-corner', 'boxy-place', 'boxy-line', 'boxy-fill', 'nonbox-grow', 'nonbox-fit', 'nonbox-region', 'box-both', 'tower-count', 'tower-wall', 'tower-link', 'tower-wrap', 'bank-count', 'bank-region', 'bank-place', 'bank-block', 'bank-bend', 'pal-count', 'pal-wall', 'pal-link', 'half-turn', 'apart-cover', 'two-sizes', 'two-piece-size', 'pal-pair', 'pal-size', 'pal-two', 'wally-wall', 'wally-link', 'wally-count', 'wally-two', 'gemini-anchor', 'wally-ends', 'wally-line', 'gemini-line', 'bri-three', 'bri-pinch', 'bri-vertex', 'loo-outline', 'loo-three', 'loo-corner', 'loo-color', 'loo-pal', 'loo-bri', 'loo-parity', 'cmp-block', 'cmp-reach', 'cmp-wrap', 'cmp-place', 'cmp-crowd', 'cmp-excl', 'area-sum', 'piece-sum', 'bridge-count', 'euler-count', 'colour-count', 'match-iso', 'piece-count', 'piece-region', 'size-range', 'shape-range', 'region-apart', 'area-pair']);
   // ---- v123: SAT final search for Match (see build/patch_core123.py) ----
   // satNew(): a small CDCL SAT solver (two watched literals, VSIDS, phase saving, 1UIP learning with local minimisation,
   // Luby restarts, learnt clause deletion by LBD). Literals are DIMACS style (+v / -v, v >= 1).
@@ -3554,6 +3555,60 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
         if(!members.has(rep)) continue;
         const lo = need.get(rep), hi = capOf.get(rep);
         for(const o of set){ if(!members.has(o)) continue; if(!clamp(o, T - hi, T - lo)) return false; }
+      }
+      return true;
+    }
+    // ---- v155: piece sizes from the board's area (piece-sum, see build/patch_core155.py) ----
+    const psK = (ctx.pieceLo != null && ctx.pieceLo === ctx.pieceHi) ? ctx.pieceLo : null;
+    let psEq = null;                                            // [a, b, n]: tiles on both sides of a Gemini (n = 0) or difference wall N
+    function pieceSum(need, capOf, dmap){                       // false = impossible (why is set)
+      if(psK == null || opts.pieceSum === false) return true;
+      if(!psEq){ psEq = []; for(const g of gdAll) if(g.gem) psEq.push([g.a, g.b, 0]); for(const r of tpsRel) if(r.kind === 'diff') psEq.push([r.a, r.b, r.value]); }
+      const tag = 'piece-sum', T = activeIds.length;
+      const apart = (g, h) => { if(g === h) return false; const d = dmap.get(g); if(d && d.has(h)) return true; return need.get(g) > capOf.get(h) || need.get(h) > capOf.get(g); };
+      const fixed = [];
+      for(const rep of members.keys()) if(need.get(rep) === capOf.get(rep)) fixed.push(rep);
+      fixed.sort((x, y) => capOf.get(y) - capOf.get(x));
+      const clique = [];                                        // groups of known size, pairwise different pieces
+      for(const g of fixed) if(clique.every(c => apart(g, c))) clique.push(g);
+      let R = T; for(const c of clique) R -= capOf.get(c);
+      const U = psK - clique.length;
+      if(U < 0 || R < 0 || (U === 0 && R !== 0) || (U > 0 && R < U)){ why = tag; return false; }
+      if(U === 0) return true;
+      const inC = new Set(clique);
+      const outside = g => !inC.has(g) && clique.every(c => apart(g, c));
+      const set = (g, lo, hi) => {
+        const a = Math.max(need.get(g), lo), b = Math.min(capOf.get(g), hi);
+        if(a > b){ why = tag; markAt(tag, members.get(g)); return false; }
+        need.set(g, a); capOf.set(g, b); return true;
+      };
+      const lo1 = Math.max(1, ctx.sizeLo || 1);
+      for(const g of members.keys()) if(outside(g) && !set(g, 1, R - (U - 1) * lo1)) return false;
+      if(U === 1){ for(const g of members.keys()) if(outside(g) && !set(g, R, R)) return false; return true; }
+      const gemE = [];                                          // Gemini walls between two groups outside the known pieces
+      for(const [a, b, n] of psEq){
+        const ga = find(a), gb = find(b);
+        if(ga === gb || !outside(ga) || !outside(gb)) continue;
+        if(U === 2){                                            // ga and gb are the two pieces left
+          const s = (R - n) / 2, t = (R + n) / 2;
+          if(s !== Math.floor(s) || s < 1){ why = tag; markAt(tag, members.get(ga).concat(members.get(gb))); return false; }
+          if(!set(ga, s, t) || !set(gb, s, t)) return false;
+        } else if(n === 0) gemE.push([ga, gb]);
+      }
+      if(U > 2 && gemE.length >= U - 1){                        // U groups of one size (Gemini walls), all different pieces: R / U each
+        const up = new Map(), fr = x => { while(up.has(x)) x = up.get(x); return x; };
+        for(const [x, y] of gemE){ const px = fr(x), py = fr(y); if(px !== py) up.set(px, py); }
+        const cls = new Map();
+        for(const [x, y] of gemE) for(const g of [x, y]){ const k = fr(g); if(!cls.has(k)) cls.set(k, new Set()); cls.get(k).add(g); }
+        const linked = (x, y) => gemE.some(([p, q]) => (p === x && q === y) || (p === y && q === x));
+        for(const M of cls.values()){
+          if(M.size !== U) continue;
+          const L = [...M]; let all = true;
+          for(let i = 0; i < L.length && all; i++) for(let j = i + 1; j < L.length && all; j++) if(!apart(L[i], L[j]) && !linked(L[i], L[j])) all = false;
+          if(!all) continue;
+          if(R % U !== 0){ why = tag; markAt(tag, L.flatMap(g => members.get(g))); return false; }
+          for(const g of L) if(!set(g, R / U, R / U)) return false;
+        }
       }
       return true;
     }
@@ -7146,10 +7201,11 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       for(const [fa, fb] of forbidden){ const ra = find(fa), rb = find(fb); if(ra !== rb){ add(ra, rb); add(rb, ra); } }
       return dm;
     }
-    function gemIsoCases(){
+    const forcedIso = [];                                       // v155: orientations the probe found forced (one case left), applied by propagate
+    function gemIsoCases(geIn){                                 // v155: geIn = the Gemini pair to split (default: the first one open)
       if(ruleMatch || opts.gemIso === false) return null;
-      let ge = null;
-      for(const g of gdAll) if(g.gem && find(g.a) !== find(g.b)){ ge = g; break; }
+      let ge = geIn || null;
+      if(!ge) for(const g of gdAll) if(g.gem && find(g.a) !== find(g.b)){ ge = g; break; }
       if(!ge) return null;
       const dm = gemDmap(), rA = find(ge.a), rB = find(ge.b), mA = members.get(rA), mB = members.get(rB), out = [];
       const ax = ge.a % w, ay = (ge.a - ax) / w;
@@ -9698,6 +9754,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
         }
         if(heteroOn && !heteroStep(need, capOf)){ failWhy = why; return false; }            // v90
         if(tpsOn() && !twoPieceSizes(need, capOf, dmap)){ failWhy = why; return false; }      // v153
+        if(psK != null && !pieceSum(need, capOf, dmap)){ failWhy = why; return false; }      // v155
         // v26: every piece has at least the Minimum (smallest size that occurs in a cover): forced growth and reachability use it
         needBase = null;
         if(minOn){
@@ -9741,6 +9798,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
           } break;
           case 5: {                                                // gemiso
           if(gemIso){ const gi = gemIsoStep(dmap); if(gi === null){ failWhy = why; return null; } if(gi.length > 0 || gi.again) return gi; }      // v52
+          if(forcedIso.length){ const sv = gemIso; try { for(const fi of forcedIso){ gemIso = fi; const gi = gemIsoStep(dmap); if(gi === null){ failWhy = why; return null; } if(gi.length > 0 || gi.again) return gi; } } finally { gemIso = sv; } }      // v155
           } break;
           case 6: {                                                // isok
           if(isoK){ const ik = isoKStep(dmap); if(ik === null){ failWhy = why; return null; } if(ik.length > 0 || ik.again) return ik; }          // v48
@@ -10325,6 +10383,46 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       return ok;
     }
     stats.probes = 0; stats.probeDeductions = 0;
+    // ---- v155: the Gemini orientation probe (gemini-iso, see build/patch_core155.py) ----
+    stats.gemCases = 0; stats.gemForced = 0;
+    const gcMemo = new Map(); let gcSpent = 0;
+    function* gemCaseProbe(){ const tq = nowMs(); try { return yield* gemCaseProbe0(); } finally { gcSpent += nowMs() - tq; } }
+    function* gemCaseProbe0(){                                  // 'impossible', true = progress, false = nothing
+      if(ruleMatch || opts.gemCaseProbe === false || !gdAll.some(g => g.gem)) return false;
+      const CAP = opts.gemCaseCap != null ? +opts.gemCaseCap : 120;
+      if(gcSpent > (opts.gemCaseMs != null ? +opts.gemCaseMs : 2000)) return false;
+      let nDec = 0; for(const e of spots) if(e.state !== 0) nDec++;
+      const seen = new Set();
+      for(const g of gdAll){
+        if(!g.gem) continue;
+        const rA = find(g.a), rB = find(g.b); if(rA === rB) continue;
+        const key = rA < rB ? rA + ',' + rB : rB + ',' + rA; if(seen.has(key)) continue; seen.add(key);
+        if(gcMemo.get(key) === nDec) continue;                  // tried with these edges already
+        gcMemo.set(key, nDec);
+        if(forcedIso.some(f => { const a = find(f.a), b = find(f.b); return (a === rA && b === rB) || (a === rB && b === rA); })) continue;
+        const cases = gemIsoCases(g);
+        if(!cases || cases.length > CAP) continue;
+        stats.gemCases += cases.length;
+        const surv = [];
+        for(const cs of cases){
+          const sn = snapFull(); gemIso = cs; inProbe = true; let ok;
+          try { ok = propagate() !== null; } finally { inProbe = false; }
+          const s = ok ? Uint8Array.from(spots, e => e.state) : null;
+          gemIso = null; restoreFull(sn);
+          if(ok) surv.push({ cs, s });
+        }
+        if(surv.length === 0){ why = 'gemini-iso'; markAt('gemini-iso', members.get(rA).concat(members.get(rB))); return 'impossible'; }
+        const dec = [];
+        spots.forEach((e, i) => { if(e.state !== 0) return; const v = surv[0].s[i]; if(v !== 0 && surv.every(x => x.s[i] === v)) dec.push([e, v === 1 ? 'wall' : 'same']); });
+        if(surv.length === 1){ forcedIso.push(surv[0].cs); stats.gemForced++; }
+        if(dec.length){
+          for(const [e, v] of dec){ if(e.state !== 0) continue; const fine = yield* apply(e, v, 'inference', 'gemini-iso'); if(!fine) return 'impossible'; }
+          return true;
+        }
+        if(surv.length === 1) return true;                      // forced, nothing new yet: propagate applies it from now on
+      }
+      return false;
+    }
     function* probeLoop(){
       // v133: each round tries the open edges by score, highest first (ties keep spotOrder); see patch_core133.py for the weights.
       const clueT = new Uint8Array(N), specT = new Uint8Array(N);
@@ -10347,6 +10445,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       let progress = true;
       while(progress){
         progress = false;
+        if(opts.gemCaseFirst){ const gc = yield* gemCaseProbe(); if(gc === 'impossible') return 'impossible'; if(gc){ progress = true; continue; } }      // v155: tests only
         const order = spotOrder.filter(e => e.state === 0).map((e, i) => ({ e, i, s: probeScore(e) })).sort((x, y) => y.s - x.s || x.i - y.i);
         for(const { e } of order){
           if(e.state !== 0) continue;
@@ -10365,6 +10464,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
             break;
           }
         }
+        if(!progress){ const gc = yield* gemCaseProbe(); if(gc === 'impossible') return 'impossible'; if(gc) progress = true; }      // v155
       }
       return null;
     }
@@ -10884,7 +10984,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     // A gemini wall: same shape on both sides, so a straight run of m tiles in one piece (a maximal one) has a twin of m tiles in the
     // other. A known run r of X that can still grow can only end with a length the twin Y can have for a run of that many tiles.
     const glGems = gdAll.filter(g => g.gem);
-    const glOn = glGems.length > 0 && (opts.gemLine === true || (!!ctx.wallyRule && opts.gemLine !== false));
+    const glOn = glGems.length > 0 && opts.gemLine === true;      // v155: off by default (the Gemini orientation probe covers it)
     const glTag = 'gemini-line';                       // v143: always the Gemini name (the step is pure Gemini logic)
     const glTried = new Map();
     function glDmap(){                                    // groups kept apart: walls and forbidden pairs
@@ -11014,7 +11114,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       return [];
     }
     // ---- v97 (V1.0.5): gemini-anchor (see build/patch_core97.py) ----
-    const anOn = glGems.length > 0 && opts.gemAnchor !== false;
+    const anOn = glGems.length > 0 && opts.gemAnchor === true;      // v155: off by default
     const anTried = new Map();
     const ISO8 = [[1, 0, 0, 1], [-1, 0, 0, 1], [1, 0, 0, -1], [-1, 0, 0, -1], [0, 1, 1, 0], [0, -1, 1, 0], [0, 1, -1, 0], [0, -1, -1, 0]];   // (x, y) -> (a x + b y, c x + d y)
     // the k-in-a-line sets the piece of Yt can still hold: every one already in it, and every other one a probe can not refute (null = time out)
@@ -13812,7 +13912,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     "wally-wall": [`No T`, null, `Wally is exactly like forbidding T shapes, making this link would create one so it's a wall.`, null],
     "wally-link": [`No T`, null, null, `Wally is exactly like forbidding T shapes, making this wall would force it to create one down the line, so it's a link.`],
     "wally-ends": ["Two dead ends per piece", "When wally is active, every piece has at MOST 2 dead ends. If we know two dead ends are part of the same piece or the total amount of dead ends is exactly twice the amount of pieces, we know they must run straight everywhere else.", null, null],
-    "gemini-line": [`Both contain same parts`, null, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a wall.`, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link.`],
     "apart-cover": ["Not enough room outside", "Two tiles known to be in different pieces can’t both be in this piece, so one tile of every such pair is outside it. This piece needs so much of the board that the tiles left outside are only just enough for that. With that, this edge has only one possible state.", null, null],
     "two-sizes": ["The bigger and the smaller piece", "There are only two pieces, and the inequality walls say which one is bigger: every tile on the bigger side of an inequality is in the bigger piece, every tile on the smaller side is in the smaller one. With that, this edge has only one possible state.", null, null],
     "half-turn": ["Turned copies", "The two pieces have the same shape and fill a rectangle, so one is the other turned half a turn around the centre. A tile and its turned copy are always in different pieces: an edge is a wall exactly when its turned copy is one. With that, this edge has only one possible state.", null, null],
@@ -13824,6 +13923,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     "loo-outline": [`Outline is linked`, null, null, `Loopy always forces the outline to be fully connected.`],
     "loo-three": ["Can't have 3 walls", "If a link or a wall would make the corner have exactly 3 walls, then we must do the opposite.", null, null],
     "loo-color": [`2-colorable`, `Loopy puzzle are always 2 colorable, we can use this to always wall off different colors, and merge similar ones.`, null, null],
+    "gemini-iso": ["Only some orientations", "The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work these edges are the same. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other.", "The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work this edge is a wall. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other.", "The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work this edge is a link. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other."],
     "loo-bri": ["No wall or two", "With Loopy and Bricky, every corner has either no wall or exactly two walls (Loopy forbids one or three, Bricky forbids four). So the two colors of Loopy can never alternate around a corner, and with that this edge has only one possible state.", null, null],
     "loo-pal": ["Two colors in group", "There are exactly two colors, this allows the palisade to have way more impact since now the other side of walls must be the other color. With that in mind we only have one choice for this edge.", null, null],
     "tower-wall": ["Watchtower", null, `This edge is next to a watchtower, and we know from the watchtower digit that it must be a wall.`, null],
@@ -13875,13 +13975,12 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   STEP_INFO["match-place"] = [`Tried every placement`, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.`, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
   STEP_INFO["mismatch-place"] = [`Tried every placement`, `This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.`, `This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
   STEP_INFO["boxy-place"] = [`Tried every placement`, `The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.`, `The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.`, `The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.`];
-  STEP_INFO["gemini-line"] = [`Both contain same parts`, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible these edges are the same.`, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a wall.`, `The two pieces of a Gemini wall have the same shape, so a straight line in one has a twin of the same length in the other. The solver checked every place where the part in common could be in the other shape, and found its only placement. In every orientation possible this edge is a link.`];
   STEP_INFO["cmp-place"] = [`Tried every placement`, `The solver just blindly tried every way to place this piece. In all of them these edges are the same.`, `The solver just blindly tried every way to place this piece. In all of them this needs to be a wall.`, `The solver just blindly tried every way to place this piece. In all of them this needs to be a link.`];
   STEP_INFO["match-size"] = ["Same shape means same size", null, "Since Match forces each shape to be the same, that means each size is the same. Only some of those work with the whole board, and joining those would force it to break, so it’s a wall", null];
   STEP_INFO["mismatch-count"] = ["All shapes are taken", null, "Only some piece sizes can still cover the whole board. These two groups can’t merge otherwise they would have a size that isn’t allowed.", null];
   STEP_INFO["ban-fit"] = [`Can’t join`, null, "Joined, these two groups would hold a shape of the Omits, so there is a wall between them.", null];   // V1.0.13
   STEP_INFO["range-count"] = [`Sizes allowed`, null, `Only some piece sizes can still cover the whole board. These two groups can’t merge otherwise they would have a size that isn’t allowed.`, null];
-  for(const [k, to] of [["min-grow", "grow"], ["min-reach", "reach"], ["rose-reach", "rose-grow"], ["solitude-reach", "solitude-grow"], ["mismatch-link", "mismatch-stamp"], ["loo-corner", "loo-three"], ["range-region", "area-region"], ["match-region", "area-region"], ["gemini-anchor", "gemini-line"]]) STEP_INFO[k] = STEP_INFO[to];   // V1.0.64: steps the author merged (title and text of the other)
+  for(const [k, to] of [["min-grow", "grow"], ["min-reach", "reach"], ["rose-reach", "rose-grow"], ["solitude-reach", "solitude-grow"], ["mismatch-link", "mismatch-stamp"], ["loo-corner", "loo-three"], ["range-region", "area-region"], ["match-region", "area-region"]]) STEP_INFO[k] = STEP_INFO[to];   // V1.0.64: steps the author merged (title and text of the other)
   // V1.0.13: tiny examples for each rule (see dev/tools/examples/): d = the one-line explanation, x = the cases, each with p = puzzle,
   // r = rules on, b = shape bank, n = Omits, e = the solver's events up to that step (d = decision, f = fact, s = finished piece),
   // s = the step to show (V1.0.15; else the first step of the rule), h = edges of earlier steps left out of the picture

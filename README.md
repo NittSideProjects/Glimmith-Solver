@@ -12,6 +12,20 @@ is sent anywhere.
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.16
+
+- **New rule: Only some orientations** (core v155, `gemini-iso`). The two pieces of a Gemini wall have the same shape, so one is
+  the other turned, flipped or moved. When the other steps find nothing more, the solver tries every such orientation that still
+  fits (with propagation only) and decides the edges all the remaining ones agree on; when only one is left, the two pieces copy
+  each other from then on: a tile added to one adds its twin to the other. It replaces "Both contain same parts" (gemini-line and
+  gemini-anchor, now off), which only saw straight lines. The author's idea. Puzzles where two copies of one shape fill most of the
+  board are now solved by logic: a workshop puzzle the solver could not finish in 90 s takes 5 s.
+- **Piece sizes from the board's area** (core v155, `piece-sum`). When the number of pieces is known, their sizes add up to the
+  board: the pieces of known size are taken off, and the rest goes to the others. One piece left takes all of it; two on both sides
+  of a Gemini wall take half each (a difference wall N: (rest − N) / 2 and (rest + N) / 2); several linked by Gemini walls share it
+  equally. No new step (the size rules use these sizes); a new reason: "the sizes of all the pieces add up to the whole board, and
+  no size fits here". The author's idea. Base-game 1100 went from 15 s to 2.3 s, solved by logic alone.
+
 ## V1.1.15
 
 - **New rule: No wall or two** (core v154, `loo-bri`). With Loopy and Bricky both on, every corner has no wall or exactly two (Loopy

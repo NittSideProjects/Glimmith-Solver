@@ -13,7 +13,7 @@ function canon(cells){
   }
   return best;
 }
-function oracle(P, cap){
+function oracle(P, cap, ms){                 // ms (optional): give up after this many ms and return null
   const { w, h, active, walls, roses, polyominoes, areaNumbers } = P.puzzle;
   for(const t of walls.values()) if(t !== 'wall') return null;
   const R = P.rules;
@@ -114,24 +114,27 @@ function oracle(P, cap){
     }
     return true;
   }
+  const tEnd = ms ? Date.now() + ms : Infinity; let ticks = 0, late = false;
   function rec(){
-    if(out.length >= cap) return;
+    if(out.length >= cap || late) return;
+    if(ms && (++ticks & 255) === 0 && Date.now() > tEnd){ late = true; return; }
     let low = covered.indexOf(false);
     if(low < 0){ if(finalOk()) out.push(pieces.map(ids => ids.map(i => cells[i]))); return; }
     const rest = []; for(let i=low+1;i<n;i++) if(!covered[i]) rest.push(i);
     const total = 1 << rest.length;
     for(let m = 0; m < total; m++){
+      if(ms && (m & 4095) === 4095 && Date.now() > tEnd){ late = true; return; }
       const ids = [low]; for(let b=0;b<rest.length;b++) if(m & (1<<b)) ids.push(rest[b]);
       if(ids.length > sizeHi) continue;
       if(!pieceOk(ids)) continue;
       ids.forEach(i => { covered[i] = true; }); pieces.push(ids);
       rec();
       pieces.pop(); ids.forEach(i => { covered[i] = false; });
-      if(out.length >= cap) return;
+      if(out.length >= cap || late) return;
     }
   }
   rec();
-  return out;
+  return late ? null : out;
 }
 const sigCells = sol => sol.map(cs => cs.map(([c,r]) => c+','+r).sort().join(';')).sort().join('|');
 module.exports = { oracle, sigCells, canon };

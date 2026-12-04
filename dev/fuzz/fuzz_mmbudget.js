@@ -40,7 +40,7 @@ for(let i = 0; made < N && tried < N * 200; i++){
   const isRect = p => { const xs = p.map(q => q[0]), ys = p.map(q => q[1]); return (Math.max(...xs) - Math.min(...xs) + 1) * (Math.max(...ys) - Math.min(...ys) + 1) === p.length; };
   if(pieces.every(isRect) && R() < 0.5) rules.boxy = true; else if(pieces.every(p => !isRect(p)) && R() < 0.5) rules.nonBoxy = true;
   const P = { puzzle, rules, bank: [], hints: null };
-  const all = O.oracle(P, 200000); if(!all || all.length >= 200000) continue;
+  const all = O.oracle(P, 200000, 20000); if(!all || all.length >= 200000) continue;
   made++; if(exact) nExact++; if(rules.boxy || rules.nonBoxy) nBox++;
   const sigs = all.map(O.sigCells); tally[Math.min(all.length, 2)]++;
   const r = L.deduce(P, { testNodes: 30, restart: 'continue', order: 'clues', useWitness: true, keepEvents: true }, 2, 400000);

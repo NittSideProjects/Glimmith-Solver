@@ -1,0 +1,9 @@
+{
+ "pins": [
+  [
+   "T0521",
+   "Solver: final exact solve on the half-solved puzzle ({1} edges left open) · {2}{3}{4} nodes explored · {5}s · {6}"
+  ]
+ ],
+ "retire": []
+}

@@ -12,6 +12,16 @@ is sent anywhere.
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.18
+
+- **Tap an edge during the exhaustive search** (core v157, `opts.focusTest`). Once the solver is in the exhaustive search, a tap
+  on an open edge marks it in dotted green and the solver looks at that edge alone for 2 seconds, in a second job, while the
+  search goes on. It tries each value with the rules, then searches each way. If one way is impossible, the edge is decided (step "Checked at your request") and the solver goes back to its
+  rules from there, out of the exhaustive search; if not, a note says so and the search goes on. For when the solver goes
+  exhaustive too early and you can see the way in.
+  Fuzz (`fuzz_focus157.js`): 900 boards, about 12,600 edges asked, no wrong answer. Tried in Chromium on base-game 0116: the
+  edge proved in 0.7 s, the run left the exhaustive search and finished by logic (step 18 of 77 is the asked edge).
+
 ## V1.1.17
 
 - **New rule: Grouping the roses, far links** (core v156, `rose-join`). The solver already listed every way to split the rose

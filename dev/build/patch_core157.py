@@ -4,10 +4,10 @@ search too early, the user taps an edge and the solver looks at that edge alone 
 short job from the position the main run has reached (opts.preAssume / preJoin / preApart, as "Show cases" does), so the main
 search goes on meanwhile. After the replay and the first propagation, the job tries the edge both ways with the narrow exhaustive
 search (narrow(), the same as the edge by edge scan), at most `ms` in all (default 2000: half for the first side, the rest for the
-other). It yields one event, { type: 'focus', key, value, outcome, ms }, then stops:
-  value 'wall' | 'same': the other value has no tiling (outcome 'search'), or the rules decided the edge after the replay ('rules');
+other), after a probe of each value (the value, the rules, a contradiction: no search). It yields one event, { type: 'focus', key, value, outcome, ms }, then stops:
+  value 'wall' | 'same': the other value breaks the rules (outcome 'probe'), has no tiling (outcome 'search'), or the rules decided the edge after the replay ('rules');
   value null: nothing proved in time (outcome 'open'), or the edge is not open ('not-open').
-Sound for the same reason as the scan: a value is only given when an exhaustive search of the other value found no tiling.
+Sound for the same reasons as the probes and the scan: a value is only given when the other one breaks the rules, or an exhaustive search of it found no tiling.
 narrow() takes an optional time (ms): with it, the search is timed even when the run counts nodes (opts.testNodes).
 Usage: python3 patch_core157.py <in.js> <out.js> [indent]"""
 import sys
@@ -34,6 +34,10 @@ def patch(src, ind):
     const ft = opts.focusTest, fe = edgeByKey.get(ft.key), t0 = nowMs(), total = ft.ms != null ? +ft.ms : 2000;
     if(!fe || !spots.includes(fe)){ yield { type: 'focus', key: ft.key, value: null, outcome: 'not-open', ms: 0 }; return; }
     if(fe.state !== 0){ yield { type: 'focus', key: ft.key, value: fe.state === 1 ? 'wall' : 'same', outcome: 'rules', ms: nowMs() - t0 }; return; }
+    for(const assume of ['wall', 'same']){         // the probe first: the value, the rules, a contradiction (no search)
+      const sn = snapshot(), ok = assumeOk(fe, assume); restore(sn);
+      if(!ok){ yield { type: 'focus', key: ft.key, value: assume === 'wall' ? 'same' : 'wall', outcome: 'probe', ms: nowMs() - t0 }; return; }
+    }
     for(const assume of ['wall', 'same']){
       const left = total - (nowMs() - t0), ms = assume === 'wall' ? total / 2 : left;
       if(ms <= 0) break;

@@ -9678,6 +9678,10 @@ function* deduceSolve(w, h, ctx, specialEdges, opts){
     const ft = opts.focusTest, fe = edgeByKey.get(ft.key), t0 = nowMs(), total = ft.ms != null ? +ft.ms : 2000;
     if(!fe || !spots.includes(fe)){ yield { type: 'focus', key: ft.key, value: null, outcome: 'not-open', ms: 0 }; return; }
     if(fe.state !== 0){ yield { type: 'focus', key: ft.key, value: fe.state === 1 ? 'wall' : 'same', outcome: 'rules', ms: nowMs() - t0 }; return; }
+    for(const assume of ['wall', 'same']){         // the probe first: the value, the rules, a contradiction (no search)
+      const sn = snapshot(), ok = assumeOk(fe, assume); restore(sn);
+      if(!ok){ yield { type: 'focus', key: ft.key, value: assume === 'wall' ? 'same' : 'wall', outcome: 'probe', ms: nowMs() - t0 }; return; }
+    }
     for(const assume of ['wall', 'same']){
       const left = total - (nowMs() - t0), ms = assume === 'wall' ? total / 2 : left;
       if(ms <= 0) break;

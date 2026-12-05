@@ -5,7 +5,8 @@ type; watchtowers of value 1 put the four tiles around their corner in one piece
 is added lazily: when a label comes out in several parts, a part without its anchor gets the clause "not all of these, or one of the
 tiles next to them" and the solver runs again. A tiling found is blocked and the search goes on: none left = unique.
 Supported: roses, watchtowers of value 1, plain walls, holes; anything else (other clues, size rules, Mismatch...) stops the tool.
-Usage: python3 dev/tools/sat_unique.py <puzzle.glimmith.json> [index] [--other]
+Usage: python3 dev/tools/sat_unique.py <puzzle.glimmith.json> [index] [--other] [--fix=<edges.json>]
+--fix: take the edges our solver proved as given ([key, 'wall'|'same'] list): smaller search, but it then trusts our solver.
 --other: forbid the saved solution (solutionWalls) up front and search once for another tiling (found: not unique; none: unique)."""
 import sys, json, time
 from pysat.solvers import Solver
@@ -81,6 +82,15 @@ for i in range(len(tiles)):
         for k in range(D - 1): cls.append([-p, -o[j][k], o[i][k + 1]])
         cls.append([-p, -o[j][D - 1]])
     cls.append(ps)
+FIX = next((x.split('=', 1)[1] for x in sys.argv if x.startswith('--fix=')), None)
+if FIX:      # edges proved by our solver (a JSON list of [key, 'wall'|'same']): no longer an independent check, only a smaller search
+    nfix = 0
+    for k, v in json.load(open(FIX)):
+        d, xy = k.split(':'); c, r = map(int, xy.split(',')); o = (c + 1, r) if d == 'v' else (c, r + 1)
+        if (c, r) not in tid or o not in tid: continue
+        i, j = tid[(c, r)], tid[o]; nfix += 1
+        for l in range(L): cls += [[-var(i, l), -var(j, l)]] if v.startswith('wall') else [[-var(i, l), var(j, l)], [var(i, l), -var(j, l)]]
+    print(f'edges fixed from {FIX}: {nfix}', flush=True)
 OTHER = '--other' in sys.argv
 if OTHER and not entry.get('solutionWalls'): sys.exit('--other needs a saved solution (solutionWalls)')
 S = Solver(name='cadical153', bootstrap_with=cls)

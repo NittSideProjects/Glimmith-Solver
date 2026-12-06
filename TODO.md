@@ -63,6 +63,7 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
   lone rose of that type far away (a far link).
 ## Step by step: one step per decision (the author, 6 Dec 2026)
 
-- Done in V1.1.20 (core v159, edge steps). Open: the deduction to the end is slower on some puzzles (0745, 0224, 0189 several times
-  slower); a SAT search on edge variables (as in lifthrasiir/aog, `dev/tools/sat_edges.py`) could make the fallback per-edge proofs
-  faster (`satNew` would need assumptions).
+- Done in V1.1.20 (core v159, edge steps), made fast in V1.1.21 (core v160, no edge by edge scan): the full base-game corpus takes
+  746 s against 865 s for V1.1.19. Open: a few puzzles are still slower than with the scan (0960: 1.6 to 13.6 s, 0928: 6.7 to
+  12.5 s, 0975a: 3.1 to 8.8 s, 0763: 2.4 to 7.4 s), mostly in the probes after each search step. A SAT search on edge variables
+  with assumptions (as in lifthrasiir/aog, `dev/tools/sat_edges.py`) could speed up the verdict itself.

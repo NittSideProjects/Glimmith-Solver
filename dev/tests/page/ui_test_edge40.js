@@ -28,7 +28,7 @@ async function boot(store){
   await sleep(400);
   return { window, errors, $: id => window.document.getElementById(id) };
 }
-const running = $ => /Solver: (preparing|narrow|final)/.test($('solverStatus').textContent);
+const running = $ => /Solver: (preparing|narrow|rules|final)/.test($('solverStatus').textContent);
 (async () => {
   const A = await boot(seedStore(P)), $ = A.$;
   const opts = [...$('exactSel').options].map(o => o.value);

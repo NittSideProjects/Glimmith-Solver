@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.13.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.21.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,25 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.21
+
+- **No more edge by edge scan** (core v160, `opts.noScan`; the author, 6 Dec 2026). Before the exhaustive search the solver used to
+  try each open edge with a short search ("narrow searches"). Those proofs were "Checked by search" steps, the same kind the final
+  search now gives one edge at a time since V1.1.20, so the scan is gone, and with it the "Skip to final solve" button. The status
+  line while solving now says "rules and probes".
+- **The edge steps are fast** (core v160):
+  - The final search's proof is used even under a case split (common size, isometry, Gemini or shape cases): the search looked at
+    every case and found one tiling.
+  - What its path does not decide is not searched again: the search found exactly one tiling, so every open edge has that tiling's
+    value. Each such edge is still its own step, in the scan's order, with the rules running again after it.
+  - After each step the probes look only at the open edges next to what the step decided (V1.1.20 probed every open edge and ran
+    the pair probes again: about 1 s per step on some puzzles).
+  - The first clue search slice and, for Match, the first edge slice run early, as they did with the scan.
+- Full base-game corpus (1,225 puzzles, 2 jobs, 120 s limit), against V1.1.19: 746 s in all instead of 865 s, median 0.13 s
+  instead of 0.17 s, 8 puzzles over 10 s instead of 12, no time-out, every verdict unique and no wrong edge. 8 puzzles are slower
+  (the worst: 1.6 to 13.6 s), 5 faster (the best: 23.7 to 5.5 s).
+- "Show cases" is unchanged: it checks a step again from the position before it, however the step was found.
 
 ## V1.1.20
 

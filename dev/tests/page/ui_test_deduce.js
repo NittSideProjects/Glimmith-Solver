@@ -36,7 +36,7 @@ async function boot(store){
   const $ = id => window.document.getElementById(id);
   return { window, errors, $ };
 }
-const running = $ => /Solver: (preparing|narrow|final)/.test($('solverStatus').textContent);
+const running = $ => /Solver: (preparing|narrow|rules|final)/.test($('solverStatus').textContent);
 async function waitDone($, maxMs){ const t0 = Date.now(); await sleep(60); while(running($) && Date.now() - t0 < maxMs) await sleep(40); return Date.now() - t0; }
 
 (async () => {
@@ -48,7 +48,7 @@ async function waitDone($, maxMs){ const t0 = Date.now(); await sleep(60); while
   let A = await boot(seedStore(P));
   let { $, window } = A;
   check('page loaded without script errors', A.errors.length === 0, A.errors);
-  check('Solver controls: no tuning panel, no exact-only switch (V1.0.23)', !$('deduceBtn') && !$('exactOnlyChk') && !$('solverTuning') && !$('testMsInput') && !!$('skipScanBtn'));
+  check('Solver controls: no tuning panel, no exact-only switch (V1.0.23)', !$('deduceBtn') && !$('exactOnlyChk') && !$('solverTuning') && !$('testMsInput'));
   check('overlay layer exists and legend starts hidden', !!$('deduceLayer') && $('deduceLegend').hidden === true);
   check('seeded puzzle is 6x6', JSON.parse($('debugJson').textContent).puzzle.w === 6);
 
@@ -57,12 +57,12 @@ async function waitDone($, maxMs){ const t0 = Date.now(); await sleep(60); while
   // v21: pure inference + probing solves this fully clued 6x6 in a few ms, so the run may already be over after 20 ms; the
   // "buttons while running" behaviour is covered with the slow 8x8 puzzle below.
   check('while running: Check Uniqueness disabled, Cancel + Skip visible, legend shown (or already finished with a verdict)',
-    ($('solveBtn').disabled && $('cancelSolveBtn').style.display !== 'none' && $('skipScanBtn').style.display !== 'none' && $('deduceLegend').hidden === false)
+    ($('solveBtn').disabled && $('cancelSolveBtn').style.display !== 'none' && (!$('skipScanBtn') || $('skipScanBtn').style.display !== 'none') && $('deduceLegend').hidden === false)
     || (!$('solveBtn').disabled && /^(Unique|Not unique|Impossible)/.test($('solverStatus').textContent)));
   await waitDone($, 60000);
   let st = $('solverStatus').textContent;
   check('unique puzzle: Unique reported by solver', /^Unique/.test(st), st);
-  check('buttons restored after the run', !$('solveBtn').disabled && $('cancelSolveBtn').style.display === 'none' && $('skipScanBtn').style.display === 'none');
+  check('buttons restored after the run', !$('solveBtn').disabled && $('cancelSolveBtn').style.display === 'none' && (!$('skipScanBtn') || $('skipScanBtn').style.display === 'none'));
   check('one solution card drawn', $('solverResults').querySelectorAll('svg').length === 1);
   const ov = $('deduceLayer');
   const shapes = ov.querySelectorAll('.ded-shapes > g').length;
@@ -108,14 +108,16 @@ async function waitDone($, maxMs){ const t0 = Date.now(); await sleep(60); while
   check('walls/shapes appeared over time (not all at once at the end)', times.length > 5 && times[times.length - 1] - times[0] > 150, [times.length, times.length ? times[times.length-1] - times[0] : 0, took]);
   check('a testing marker was visible while running', sawProbe);
 
-  // skip to final solve
+  // skip to final solve (the button is gone since V1.1.21: no edge by edge scan)
   A = await boot(seedStore(Q)); ({ $, window } = A); slowCfg($);
+  if($('skipScanBtn')){
   $('solveBtn').click(); await sleep(450);
   $('skipScanBtn').click();
   await waitDone($, 60000);
   st = $('solverStatus').textContent;
   check('skip: ends in a verdict, or honestly reports the limit (the exact solver alone cannot do this puzzle)', /^(Unique|Not unique|Impossible|Search limit reached)/.test(st), st);
   check('skip: summary gives the timings (v88 page)', /^It (took|ran) /.test($('deduceSummary').textContent), $('deduceSummary').textContent);
+  }
 
   // cancel
   A = await boot(seedStore(Q)); ({ $, window } = A); slowCfg($);

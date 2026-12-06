@@ -36,7 +36,7 @@ async function boot(store){
   const $ = id => window.document.getElementById(id);
   return { window, errors, $ };
 }
-const running = $ => /Solver: (preparing|narrow|final)/.test($('solverStatus').textContent);
+const running = $ => /Solver: (preparing|narrow|rules|final)/.test($('solverStatus').textContent);
 async function waitDone($, maxMs){ const t0 = Date.now(); await sleep(60); while(running($) && Date.now() - t0 < maxMs) await sleep(40); return Date.now() - t0; }
 
 

@@ -2,7 +2,7 @@
 
 The Solver panel: buttons, options, progress and the result after a solve.
 
-Left here: 1 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 46.
+Left here: 1 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 44.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -44,11 +44,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0093
 - what: text · #cancelSolveBtn · Button that only shows while the solver runs.
 - now: Cancel
-- new: =
-
-### T0094
-- what: text · #skipScanBtn · Button that only shows while the solver runs.
-- now: Skip to final solve
 - new: =
 
 ### T0095
@@ -98,7 +93,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0520
 - what: message · runDeduce · Built by the page while it runs, so it only shows in some situations.
-- now: Solver: narrow searches ({1} ms each) · {2}{3} of {4} edges decided ({5} walls, {6} same-piece) · {7} piece{8} complete · {9} tests: {10} proofs, {11} timed out, {12} found a tiling · {13}s
+- now: Solver: rules and probes · {1}{2} of {3} edges decided ({4} walls, {5} same-piece) · {6} piece{7} complete · {8}s
+- was: Solver: narrow searches ({1} ms each) · {2}{3} of {4} edges decided ({5} walls, {6} same-piece) · {7} piece{8} complete · {9} tests: {10} proofs, {11} timed out, {12} found a tiling · {13}s
 - new: =
 
 ### T0521

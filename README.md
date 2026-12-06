@@ -12,7 +12,13 @@ is sent anywhere.
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
-## V1.1.18
+## V1.1.19
+
+- **The tap on an edge is taken out** (core v158 = v156 again). The author tried it: confusing and rarely useful. The page is
+  V1.1.17 again with the new core number; the six texts it added left the rewrite list. `patch_core157.py`,
+  `solver-core.v157.js` and `fuzz_focus157.js` (which now loads v157 itself) stay as a record.
+
+## V1.1.18 (taken out in V1.1.19)
 
 - **Tap an edge during the exhaustive search** (core v157, `opts.focusTest`). Once the solver is in the exhaustive search, a tap
   on an open edge marks it in dotted green and the solver looks at that edge alone for 2 seconds, in a second job, while the

@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page editor and uniqueness solver for puzzles from the game *The Artisan of Glimmith*. The whole app (editor, solver, importer, UI) is one
-self-contained HTML file, `glimmith_solver_V1.1.18.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
+self-contained HTML file, `glimmith_solver_V1.1.19.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
 
 ## This repository is public: keep game and third-party data out
 
@@ -42,7 +42,7 @@ environment: three timing checks on the live solving animation).
 
 ## Architecture
 
-- **The page is the source of truth.** Inside `glimmith_solver_V1.1.18.html` the main `<script>` contains, in order: the `SOLVER CORE`
+- **The page is the source of truth.** Inside `glimmith_solver_V1.1.19.html` the main `<script>` contains, in order: the `SOLVER CORE`
   block (pure functions; its banner comment is the full core version history), the deduction solver (`deduceSolve`: propagation steps,
   probes, narrow per-edge searches, then an exact final search; for Match that final search is a SAT search since core v123,
   `satNew` / `satMatchCases`, every tiling it finds re-checked by the full rule checker), the import core (puzzle file, zip and workshop folder parsing), then the
@@ -99,6 +99,15 @@ list has anything left.** Run
 text is waiting to be checked again, no `[...]` note is open, and every rewrite is on the page. If something is left, say so with
 the counts, remind the author that he set this rule so that he would not forget the rewrite, and keep numbering patch versions (V1.1.x). Only the
 author lifting this rule in so many words changes that.
+
+## Step by step: every step, never the rest at once
+
+The author's rule (6 Dec 2026): **the step by step shows every single decision, and never stops early.** No step may decide the
+rest of the puzzle (or a large part of it) at once. The solver may use SAT, an exhaustive search, or any logic that cannot be
+explained better than "we tried everything here", but only as **one step for one decision** (an edge, a join or a separation):
+the "not pretty but it works" step ("Checked by search"), after which the solver goes back to its rules. A SAT solver is welcome
+under that condition only: it proves single steps with a weaker, exhaustive proof; it never solves the whole puzzle in the step by
+step. (The final exhaustive stage that shows "The rest is found by search" as one step predates this rule and is to be replaced.)
 
 Step-by-step text states what is true first (a link, a wall, one piece), then why; avoid double negatives ("no wall here is impossible").
 

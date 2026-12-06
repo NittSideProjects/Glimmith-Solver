@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 22 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 265.
+Left here: 20 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 265.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -1260,16 +1260,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
 - now: {1} The solver tried {2} instead and found that {3}.
 - new: =
-
-### T1311
-- what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.
-- now: Checked at your request
-- new: 
-
-### T1312
-- what: message · stepTextsBase › text · Built by the page while it runs, so it only shows in some situations.
-- now: {1} You asked the solver to look at this edge. It tried every way to go on with {2} instead, and none of them works out.
-- new: 
 
 ### T0767
 - what: message · stepTextsBase › kicker · Built by the page while it runs, so it only shows in some situations.

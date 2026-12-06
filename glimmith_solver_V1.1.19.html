@@ -652,14 +652,13 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
                         '#c1121f','#e9c46a','#264653','#b5838d','#6d597a'];
 
   const NODE_BUDGET = 0;                  // v36: 0 = no node limit, the exhaustive search runs until it is finished (Cancel stops it)
-  const ASK_MS = 2000;                    // V1.1.18: how long the solver looks at an edge the user tapped during the exhaustive search
   const SLOW_NOTICE_MS = 30000;           // v36: after this long a note says it may take longer than expected; it never stops the search (V1.1.2: 30 s of exhaustive search)
   const ALL_SOLUTIONS_CAP = 200;
 
   function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
   function makeGrid(w,h,val){ return Array.from({length:h}, () => Array.from({length:w}, () => val)); }
 
-  // ================= SOLVER CORE (pure, unit-tested separately; v157 (V1.1.18) = v156 + the asked edge (opts.focusTest: one edge tried both ways for a short time, for the page); v156 (V1.1.17) = v155 + rose-join (rose groups together in every way of splitting the roses are one piece); v155 (V1.1.16) = v154 + the Gemini orientation probe (every orientation case of a Gemini pair tried during deduction; gemini-line and gemini-anchor off) + piece sizes from the board's area (exact count: known sizes leave the rest to the other pieces); v154 (V1.1.15) = v153 + Loopy and Bricky together (a corner has no wall or two: the four colours around it never alternate); v153 (V1.1.14) = v152 + two-piece sizes (two pieces: the walls that compare sizes pin them); v152 (V1.1.13) = v151 + two sizes (two pieces and an inequality wall: bigger sides one piece, smaller sides the other); v151 (V1.1.12) = v150 + apart cover (the tiles outside a piece hold one of every pair known apart); v150 (V1.1.11) = v149 + a cold scan (nothing proved yet) stops after 12 time-outs in a row; v149 (V1.1.10) = v148 + half-turn (two congruent pieces filling a rectangle are turned copies); v148 (V1.1.9) = v147 + the scan's time cap counts from its last decision; v147 (V1.1.2) = v146 + each exhaustive search slice announced ({ type: 'search', on }); v146 (V1.1.1) = v145 + far joins last (held back in a pass until nothing else applies; pair probes after the edge by edge scan); v145 (V1.0.66) = v144 + delta-place (placements across Delta walls named apart), no Heterogeneous corner step, the Solitude count reason split in two; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
+  // ================= SOLVER CORE (pure, unit-tested separately; v158 (V1.1.19) = v156 again (v157, the asked edge of V1.1.18, taken out); v157 (V1.1.18) = v156 + the asked edge; v156 (V1.1.17) = v155 + rose-join (rose groups together in every way of splitting the roses are one piece); v155 (V1.1.16) = v154 + the Gemini orientation probe (every orientation case of a Gemini pair tried during deduction; gemini-line and gemini-anchor off) + piece sizes from the board's area (exact count: known sizes leave the rest to the other pieces); v154 (V1.1.15) = v153 + Loopy and Bricky together (a corner has no wall or two: the four colours around it never alternate); v153 (V1.1.14) = v152 + two-piece sizes (two pieces: the walls that compare sizes pin them); v152 (V1.1.13) = v151 + two sizes (two pieces and an inequality wall: bigger sides one piece, smaller sides the other); v151 (V1.1.12) = v150 + apart cover (the tiles outside a piece hold one of every pair known apart); v150 (V1.1.11) = v149 + a cold scan (nothing proved yet) stops after 12 time-outs in a row; v149 (V1.1.10) = v148 + half-turn (two congruent pieces filling a rectangle are turned copies); v148 (V1.1.9) = v147 + the scan's time cap counts from its last decision; v147 (V1.1.2) = v146 + each exhaustive search slice announced ({ type: 'search', on }); v146 (V1.1.1) = v145 + far joins last (held back in a pass until nothing else applies; pair probes after the edge by edge scan); v145 (V1.0.66) = v144 + delta-place (placements across Delta walls named apart), no Heterogeneous corner step, the Solitude count reason split in two; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
 
   // ---- shape symmetry helpers ----
 
@@ -10259,7 +10258,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     const portfolio = focusMode === 'mix'
       ? [['near', nearShare], ['first', 1 - nearShare]].filter(p => p[1] > 0)
       : [[focusMode, 1]];
-    function narrow(e, assume, ms){                // v157: ms = a time for this test (the asked edge)
+    function narrow(e, assume){
       const extra = new Set(), links = [];
       for(const x of spots){
         if(x.state === 1) extra.add(x.key);
@@ -10270,9 +10269,9 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       let outcome = 'timeout', pieces = null;
       for(const [mode, share] of portfolio){
         const o = { extraWalls: extra, links, focus: [[e.c1, e.r1], [e.c2, e.r2]], focusMode: mode,
-                    deadline: ms != null ? nowMs() + ms * share : testNodes ? null : nowMs() + testMs * share };
+                    deadline: testNodes ? null : nowMs() + testMs * share };
         let result = 'contradiction';
-        for(const ev of solvePuzzle(w, h, ctx, specialEdges, (testNodes && ms == null) ? Math.max(1, Math.round(testNodes * share)) : 0, o)){
+        for(const ev of solvePuzzle(w, h, ctx, specialEdges, testNodes ? Math.max(1, Math.round(testNodes * share)) : 0, o)){
           if(ev.type === 'solution'){ result = 'solution'; pieces = ev.pieces; break; }
           if(ev.type === 'timeout' || ev.type === 'budget-exceeded'){ result = 'timeout'; break; }
         }
@@ -10335,23 +10334,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     }
     yield* drainFacts(0);
     for(const cells of completeShapes(activeIds)) yield { type: 'shape', cells, cause: 0 };
-    if(opts.focusTest){                              // v157: the asked edge (see patch_core157.py)
-      const ft = opts.focusTest, fe = edgeByKey.get(ft.key), t0 = nowMs(), total = ft.ms != null ? +ft.ms : 2000;
-      if(!fe || !spots.includes(fe)){ yield { type: 'focus', key: ft.key, value: null, outcome: 'not-open', ms: 0 }; return; }
-      if(fe.state !== 0){ yield { type: 'focus', key: ft.key, value: fe.state === 1 ? 'wall' : 'same', outcome: 'rules', ms: nowMs() - t0 }; return; }
-      for(const assume of ['wall', 'same']){         // the probe first: the value, the rules, a contradiction (no search)
-        const sn = snapshot(), ok = assumeOk(fe, assume); restore(sn);
-        if(!ok){ yield { type: 'focus', key: ft.key, value: assume === 'wall' ? 'same' : 'wall', outcome: 'probe', ms: nowMs() - t0 }; return; }
-      }
-      for(const assume of ['wall', 'same']){
-        const left = total - (nowMs() - t0), ms = assume === 'wall' ? total / 2 : left;
-        if(ms <= 0) break;
-        const r = narrow(fe, assume, ms);
-        if(r.outcome === 'contradiction'){ yield { type: 'focus', key: ft.key, value: assume === 'wall' ? 'same' : 'wall', outcome: 'search', ms: nowMs() - t0 }; return; }
-      }
-      yield { type: 'focus', key: ft.key, value: null, outcome: 'open', ms: nowMs() - t0 };
-      return;
-    }
 
     let twoSolutions = null;                  // set when two different tilings were seen
     const scanStart = nowMs();
@@ -13479,7 +13461,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   //   pulsing marks the edge being tested right now
   function clearDeduceOverlay(){
     if(dedWallEls) dedWallEls.clear();
-    deduceLayer.innerHTML = '<g class="ded-shapes"></g><g class="ded-links"></g><g class="ded-walls"></g><g class="ded-probe-layer"></g><g class="ded-focus"></g>';
+    deduceLayer.innerHTML = '<g class="ded-shapes"></g><g class="ded-links"></g><g class="ded-walls"></g><g class="ded-probe-layer"></g>';
     document.getElementById('deduceLegend').hidden = true;
   }
   const dedSub = name => deduceLayer.querySelector('.' + name);
@@ -13531,15 +13513,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       g.appendChild(dedRect(c * cs + 2, r * cs + 2, cs - 4, cs - 4, Math.max(2, cs * 0.08), { fill: color, 'fill-opacity': 0.5 }));
     }
     layer.appendChild(g);
-  }
-  function dedSetFocus(key){                          // V1.1.18: the edge the user asked the solver to look at (dotted green)
-    const layer = dedSub('ded-focus'); if(!layer) return;
-    layer.innerHTML = '';
-    if(!key) return;
-    const cs = puzzleCellSize, { orient, c, r } = dedSpotParts(key), geo = wallBarGeometry(cs, orient, c, r), t = Math.max(4, cs * 0.16);
-    const el = dedRect(geo.x - 1, geo.y - 1, geo.width + 2, geo.height + 2, t / 2 + 1, { fill: 'rgba(46,170,90,.3)', stroke: '#2eaa5a', 'stroke-width': 2, 'stroke-dasharray': '3 2' });
-    el.setAttribute('class', 'ded-probe ded-asked');
-    layer.appendChild(el);
   }
   function dedSetProbe(spot, assume){
     const layer = dedSub('ded-probe-layer'); if(!layer) return;
@@ -13672,7 +13645,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     return src;
   }
 
-  let deduceAskEdge = null;                                   // V1.1.18: set while a deduce run can take a tapped edge
   async function runDeduce(){
     if(solverRunning) return;
     const limits = readSolverLimits();
@@ -13700,11 +13672,9 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     const maxSolutions = findAll ? ALL_SOLUTIONS_CAP : 2;
     const bankShapesData = bank.map(s => ({ id:s.id, cells:s.cells, color:s.color }));
     const marksUsed = solveMarks.size;                                  // V1.0.52: the solve marks go in as walls / links
-    const job = { w: puzzle.w, h: puzzle.h, puzzle: solverPuzzle(), bank: bankShapesData, rules: sizeRules, hints: limits.hints, ban: banShapesData(), special: collectSpecialEdges(), opts: {   // V1.0.51
+    const src = solverSource({ w: puzzle.w, h: puzzle.h, puzzle: solverPuzzle(), bank: bankShapesData, rules: sizeRules, hints: limits.hints, ban: banShapesData(), special: collectSpecialEdges(), opts: {   // V1.0.51
       testMs: cfg.testMs, restart: cfg.restart, order: cfg.order, focusMode: cfg.focusMode, nearShare: cfg.nearShare, useWitness: cfg.useWitness, stopAtTwo: !findAll, nodeBudget: NODE_BUDGET, exact: cfg.exact, portfolio: cfg.portfolio, fullScan: !document.getElementById('quickFinalChk').checked,
-    } };
-    const pageOpts = { stopScan: () => solverCancelled || skipScanRequested };
-    let src = solverSource(job, pageOpts);                          // V1.1.18: a new source when an asked edge restarts the run
+    } }, { stopScan: () => solverCancelled || skipScanRequested });
     lastSolverThread = src.thread;
     let skipSent = false;
 
@@ -13720,26 +13690,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     const searchNow = () => searchMs + (searching ? performance.now() - searchFrom : 0);
     const startTime = performance.now();
     setSolverStatus('Solver: preparing…');
-    // V1.1.18: the asked edge. In the exhaustive search a tap on an open edge starts a second, short job (core v157 opts.focusTest) from
-    // the position reached (every decision and far link so far, as Show cases does); the main search goes on meanwhile. A value it
-    // proves is a step "Checked at your request", and the main run starts again from the position with that edge.
-    let ask = null, restarted = false;
-    const preNow = () => {
-      const pre = { preAssume: [], preJoin: [], preApart: [] };
-      for(const e of stepTrace){
-        if(e.type === 'deduce') pre.preAssume.push([e.spot.key, e.value]);
-        else if(e.type === 'fact') (e.kind === 'join' ? pre.preJoin : pre.preApart).push([e.a[0], e.a[1], e.b[0], e.b[1]]);
-      }
-      return pre;
-    };
-    const askEnd = () => { if(ask){ try { ask.src.stop(); } catch(e){} ask = null; } dedSetFocus(null); };
-    deduceAskEdge = key => {
-      if(ask || stage !== 'final') return;
-      if(!markSpotOk(key) || solveMarks.has(key)) return;
-      if(dedDrawnKeys.has(key)){ showToast(`This edge is already decided`); return; }
-      ask = { key, src: solverSource(Object.assign({}, job, { opts: Object.assign({}, job.opts, preNow(), { focusTest: { key, ms: ASK_MS } }) }), { stopScan: () => solverCancelled }) };
-      dedSetFocus(key);
-    };
 
     outer:
     while(true){
@@ -13747,25 +13697,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       let paintNow = false;
       let starved = false;
       if(skipScanRequested && !skipSent){ skipSent = true; src.skip(); }
-      if(ask){                                                            // V1.1.18: the asked edge's answer
-        for(let nx; (nx = ask.src.next()) !== null; ){
-          if(nx.done){ askEnd(); break; }
-          const v = nx.value; if(!v || v.type !== 'focus') continue;
-          const key = ask.key; askEnd();
-          if(v.value == null){ showToast(`Nothing found on this edge in ${ASK_MS / 1000} seconds, the exhaustive search goes on`); break; }
-          if(dedDrawnKeys.has(key)) break;                                // the main run decided it meanwhile
-          const [o, cr] = key.split(':'), [c1, r1] = cr.split(',').map(Number);
-          st.open--; if(v.value === 'wall') st.walls++; else st.links++;
-          stepTrace.push({ type: 'deduce', spot: { key, c1, r1, c2: o === 'v' ? c1 + 1 : c1, r2: o === 'v' ? r1 : r1 + 1 }, value: v.value, source: 'search', rule: 'search', via: 'search', asked: true, why: '', cause: -1, pass: -1, open: st.open, walls: st.walls, links: st.links });
-          dedDrawnKeys.add(key);
-          if(v.value === 'wall') dedAddWall(key, true, false); else dedAddLink(key, true);
-          src.stop(); solutions.length = 0; searchStop(); stage = 'scan'; restarted = true;          // out of the exhaustive search: the run starts again from here
-          skipScanRequested = false; skipSent = false; document.getElementById('skipScanBtn').style.display = 'inline-block';
-          puzzleSvg.style.pointerEvents = '';
-          src = solverSource(Object.assign({}, job, { opts: Object.assign({}, job.opts, preNow()) }), pageOpts);
-          break;
-        }
-      }
       while(performance.now() - sliceStart < SLICE_MS){
         const nx = src.next();
         if(nx === null){ starved = true; break; }                      // V1.0.51: the worker has sent nothing more yet
@@ -13773,7 +13704,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
         if(done){ outcome = 'exhausted'; break outer; }
         if(!value) continue;
         switch(value.type){
-          case 'plan': if(!restarted){ st.total = value.spots; st.open = value.spots; } break;
+          case 'plan': st.total = value.spots; st.open = value.spots; break;
           case 'testing':
             searchStop();                                                        // V1.1.2: the scan again
             st.open = value.open; st.walls = value.walls; st.links = value.links;
@@ -13799,7 +13730,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
             if(stepTrace) stepTrace.push(value);                                 // v94: tiles far apart known to be one piece
             break;
           case 'shape':
-            if(restarted && dedShapeCells.has(value.cells.map(([c, r]) => `${c},${r}`).sort().join(';'))) break;      // V1.1.18: the restarted run lists the finished pieces again
             if(stepTrace) stepTrace.push(value);
             dedShapeCells.add(value.cells.map(([c, r]) => `${c},${r}`).sort().join(';'));
             dedAddShape(value.cells, st.shapes++, true);
@@ -13809,7 +13739,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
             if(value.counts && value.counts.open === 0) break;               // V1.0.66: every edge decided: the exact search only reads the tiling back
             stage = 'final'; finalStart = performance.now(); scanMs = finalStart - startTime;
             searchStart();
-            puzzleSvg.style.pointerEvents = 'auto';                       // V1.1.18: the grid takes taps (the asked edge)
             break;
           case 'impossible-early': st.early = value.reason; break;
           case 'progress': lastNodes = value.nodes; tracker.see(value); break;
@@ -13834,7 +13763,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       } else {
         const fe = searchNow();
         const line = tracker.line(fe);
-        setSolverStatus(`Solver: final exact solve on the half-solved puzzle (${st.open} edges left open) · ${lim}${line ? line + ' · ' : ''}${lastNodes.toLocaleString()} nodes explored · ${(fe / 1000).toFixed(1)}s · ${ask ? 'checking the green edge' : 'tap an edge to have the solver check it'}`);
+        setSolverStatus(`Solver: final exact solve on the half-solved puzzle (${st.open} edges left open) · ${lim}${line ? line + ' · ' : ''}${lastNodes.toLocaleString()} nodes explored · ${(fe / 1000).toFixed(1)}s`);
         document.getElementById('skipScanBtn').style.display = 'none';
         tracker.paintBar();
       }
@@ -13845,7 +13774,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     }
 
     src.stop();
-    askEnd(); deduceAskEdge = null; puzzleSvg.style.pointerEvents = '';      // V1.1.18
     const totalMs = performance.now() - startTime;
     if(stage === 'scan') scanMs = totalMs;
     lastProgressPct = tracker.pct();
@@ -14378,8 +14306,6 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
         return { kicker: `Checked by contradiction of the other way`, title,
           text: `${concl} The solver tried ${other} instead and found that ${why || `it broke by contradiction from other rules`}.`, meta };
       }
-      if(st.trigger && st.trigger.asked) return { kicker: 'Checked at your request', title,          // V1.1.18
-        text: `${concl} You asked the solver to look at this edge. It tried every way to go on with ${other} instead, and none of them works out.`, meta };
       return { kicker: 'Checked by search', title,
         text: `${concl} The solver tried every way to go on with ${other} instead, and none of them works out. This is a brute-force check, not pretty, but it works.`, meta };
     }
@@ -15605,13 +15531,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     });
 
     puzzleSvg.addEventListener('pointerdown', e => {
-      if(solverRunning){                                                 // V1.1.18: in the exhaustive search a tap on an edge asks the solver to look at it
-        if(!deduceAskEdge) return;
-        e.preventDefault();
-        const p = toSvgPoint(puzzleSvg, e.clientX, e.clientY), hit = hitTestPuzzle(p.x, p.y);
-        if(hit && hit.type === 'wall') deduceAskEdge(`${hit.orient}:${hit.c},${hit.r}`);
-        return;
-      }
+      if(solverRunning) return;
       e.preventDefault();
       const {x,y} = toSvgPoint(puzzleSvg, e.clientX, e.clientY);
       const hit = hitTestPuzzle(x,y);

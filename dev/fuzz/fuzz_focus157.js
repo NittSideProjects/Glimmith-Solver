@@ -2,7 +2,8 @@
 // A random part of the edges that hold in every tiling is given as known (opts.preAssume, as the page passes the position reached);
 // then every other open edge is asked: a value the job gives must hold in EVERY oracle tiling. Also: an edge given as known, and a
 // drawn wall, come back as not open or decided, never as a wrong value.
-//   node fuzz/fuzz_focus157.js [N=300] [seed=1]     (GLIMMITH_CORE picks the core; it must be v157 or later)
+//   node fuzz/fuzz_focus157.js [N=300] [seed=1]     (the core defaults to v157: the asked edge is only in v157, v158 took it out)
+if(!process.env.GLIMMITH_CORE) process.env.GLIMMITH_CORE = require('path').join(__dirname, '../reference/solver-core.v157.js');     // the asked edge lives only in v157 (taken out in v158)
 const L = require('../fuzzlib.js'), O = require('../oracle.js');
 const N = +process.argv[2] || 300, seed0 = +process.argv[3] || 1;
 let made = 0, asked = 0, proved = 0, byRules = 0, open = 0, bad = 0, tried = 0;

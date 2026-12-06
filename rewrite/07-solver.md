@@ -2,7 +2,7 @@
 
 The Solver panel: buttons, options, progress and the result after a solve.
 
-Left here: 5 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 47.
+Left here: 1 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 48.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -106,35 +106,14 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: at about {1}% of the estimated search
 - new: =
 
-### T1307
-- what: message · runDeduce · Built by the page while it runs, so it only shows in some situations.
-- now: This edge is already decided
-- new: 
-
-### T1308
-- what: message · runDeduce · Built by the page while it runs, so it only shows in some situations.
-- now: Nothing found on this edge in {1} seconds, the exhaustive search goes on
-- new: 
-
 ### T0520
 - what: message · runDeduce · Built by the page while it runs, so it only shows in some situations.
 - now: Solver: narrow searches ({1} ms each) · {2}{3} of {4} edges decided ({5} walls, {6} same-piece) · {7} piece{8} complete · {9} tests: {10} proofs, {11} timed out, {12} found a tiling · {13}s
 - new: =
 
-### T1309
-- what: message · runDeduce · Built by the page while it runs, so it only shows in some situations.
-- now: checking the green edge
-- new: 
-
-### T1310
-- what: message · runDeduce · Built by the page while it runs, so it only shows in some situations.
-- now: tap an edge to have the solver check it
-- new: 
-
 ### T0521
 - what: message · runDeduce · Built by the page while it runs, so it only shows in some situations.
-- now: Solver: final exact solve on the half-solved puzzle ({1} edges left open) · {2}{3}{4} nodes explored · {5}s · {6}
-- was: Solver: final exact solve on the half-solved puzzle ({1} edges left open) · {2}{3}{4} nodes explored · {5}s
+- now: Solver: final exact solve on the half-solved puzzle ({1} edges left open) · {2}{3}{4} nodes explored · {5}s
 - new: =
 
 ### T1232

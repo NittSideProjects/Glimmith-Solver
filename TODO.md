@@ -67,3 +67,11 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
   746 s against 865 s for V1.1.19. Open: a few puzzles are still slower than with the scan (0960: 1.6 to 13.6 s, 0928: 6.7 to
   12.5 s, 0975a: 3.1 to 8.8 s, 0763: 2.4 to 7.4 s), mostly in the probes after each search step. A SAT search on edge variables
   with assumptions (as in lifthrasiir/aog, `dev/tools/sat_edges.py`) could speed up the verdict itself.
+
+## Rose passages (tried 6 Dec 2026, not released)
+
+- `dev/build/patch_core161.py` (core v161 on v160, never made into a page): rose-cover drops the ways of grouping the roses that put
+  more pieces through a narrow opening than it has tiles (the author's explanation of base-game 1434). Sound
+  (`fuzz/fuzz_rosepass161.js`: 300 boards with holes, no mismatch), but on the 182 base-game puzzles with roses it took 383 s
+  instead of 154 s and removed no search step (1352: 4 to 10). On 1434 the ways left are still 7,776: what decides it there is which
+  entrance each piece uses (pieces cannot cross), not how many go through. Open: a rule on routes, if one can be made cheap.

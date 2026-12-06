@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.21.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.22.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -11,6 +11,22 @@ is sent anywhere.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.22
+
+- **Match with two pieces: the orientation in the deduction** (core v162, rule "Exactly two pieces", match-iso). One piece is the
+  other turned, mirrored and moved. The deduction now tries every such move the board allows, runs the rules in each, drops those
+  that break, and decides the edges all the others agree on. Until now this was only done inside the exhaustive search. Base-game
+  0960 (two roses, nothing else) is now solved by the deduction alone: 1.6 s instead of 13.6 s, no "Checked by search" step.
+- **The two-piece search is a final search** (core v162). It lists every way to split the board in two connected parts; when one
+  was left, it decided every edge at once, before the deduction had ended. It now runs once the deduction has nothing left, and its
+  split comes back one edge per step like any final search (checked by the full rule checker first). It also no longer costs its
+  8 s limit on puzzles it cannot help with (0960).
+- Full base-game corpus: 684 s instead of 746 s for V1.1.21, every verdict unique, no wrong edge. 1138 (two pieces, area numbers
+  and watchtowers): 7.3 to 10.2 s, its last edges are now steps instead of one decision.
+- Checks: `fuzz/fuzz_matchcase162.js` (planted two-piece Match boards, every deduction against the oracle; with
+  `FUZZ_OPTS='{"matchCaseFirst":true}'` the probe runs first: 366 match-iso decisions, none wrong), the two-piece fuzzers in the
+  page's mode (`FUZZ_OPTS='{"edgeSteps":true,"noScan":true}'`), `fuzz_steps159.js`.
 
 ## V1.1.21
 

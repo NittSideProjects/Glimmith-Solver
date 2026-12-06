@@ -64,9 +64,16 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
 ## Step by step: one step per decision (the author, 6 Dec 2026)
 
 - Done in V1.1.20 (core v159, edge steps), made fast in V1.1.21 (core v160, no edge by edge scan): the full base-game corpus takes
-  746 s against 865 s for V1.1.19. Open: a few puzzles are still slower than with the scan (0960: 1.6 to 13.6 s, 0928: 6.7 to
-  12.5 s, 0975a: 3.1 to 8.8 s, 0763: 2.4 to 7.4 s), mostly in the probes after each search step. A SAT search on edge variables
-  with assumptions (as in lifthrasiir/aog, `dev/tools/sat_edges.py`) could speed up the verdict itself.
+  746 s against 865 s for V1.1.19, 684 s with V1.1.22 (0960: 13.6 to 1.6 s, solved by the deduction alone). Open: a few puzzles are
+  still slower than with the scan (0928: 6.7 to 12.5 s, 0975a: 3.1 to 8.8 s, 0763: 2.4 to 7.4 s), mostly in the probes after each
+  search step. A SAT search on edge variables with assumptions (as in lifthrasiir/aog, `dev/tools/sat_edges.py`) could speed up the
+  verdict itself.
+
+## Two-piece Match: the wall budget (the author, 6 Dec 2026)
+
+- Open (the author's idea, not done yet; V1.1.22 did the orientation probe): two congruent pieces have outlines of the same length,
+  so each piece owns exactly half of the board's outline (holes included). Once one piece holds half of it, the rest of the outline
+  belongs to the other piece.
 
 ## Rose passages (tried 6 Dec 2026, not released)
 

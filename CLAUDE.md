@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page editor and uniqueness solver for puzzles from the game *The Artisan of Glimmith*. The whole app (editor, solver, importer, UI) is one
-self-contained HTML file, `glimmith_solver_V1.1.19.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
+self-contained HTML file, `glimmith_solver_V1.1.20.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
 
 ## This repository is public: keep game and third-party data out
 
@@ -42,7 +42,7 @@ environment: three timing checks on the live solving animation).
 
 ## Architecture
 
-- **The page is the source of truth.** Inside `glimmith_solver_V1.1.19.html` the main `<script>` contains, in order: the `SOLVER CORE`
+- **The page is the source of truth.** Inside `glimmith_solver_V1.1.20.html` the main `<script>` contains, in order: the `SOLVER CORE`
   block (pure functions; its banner comment is the full core version history), the deduction solver (`deduceSolve`: propagation steps,
   probes, narrow per-edge searches, then an exact final search; for Match that final search is a SAT search since core v123,
   `satNew` / `satMatchCases`, every tiling it finds re-checked by the full rule checker), the import core (puzzle file, zip and workshop folder parsing), then the
@@ -107,7 +107,10 @@ rest of the puzzle (or a large part of it) at once. The solver may use SAT, an e
 explained better than "we tried everything here", but only as **one step for one decision** (an edge, a join or a separation):
 the "not pretty but it works" step ("Checked by search"), after which the solver goes back to its rules. A SAT solver is welcome
 under that condition only: it proves single steps with a weaker, exhaustive proof; it never solves the whole puzzle in the step by
-step. (The final exhaustive stage that shows "The rest is found by search" as one step predates this rule and is to be replaced.)
+step. The exhaustive search only comes once the deduction has nothing left (a last resort). Since V1.1.20 (core v159, `opts.edgeSteps`,
+see `dev/build/patch_core159.py`) the page works this way: the deduction runs to its end, then the final search finds the verdict,
+then its proof comes back one edge (or one clue pair) per step, the rules running again after each. "The rest is found by search"
+is only left when the run is stopped (Skip, the time limit). Test: `fuzz/fuzz_steps159.js`.
 
 Step-by-step text states what is true first (a link, a wall, one piece), then why; avoid double negatives ("no wall here is impossible").
 

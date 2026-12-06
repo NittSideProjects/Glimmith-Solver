@@ -2,7 +2,7 @@
 
 The Solver panel: buttons, options, progress and the result after a solve.
 
-Left here: 1 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 48.
+Left here: 1 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 46.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -54,16 +54,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0095
 - what: text
 - now: Find all solutions (slower, stops at 200)
-- new: =
-
-### T0896
-- what: tooltip · Tooltip: shows when you hover over it.
-- now: Off: solve becomes slower as the solver doesn't skip when it reallze exhaustive would finish it fast. However in some case can lead to step by step being clearer
-- new: =
-
-### T0897
-- what: text
-- now: Ignore edge by edge if exhaustive whould be faster
 - new: =
 
 ### T0115

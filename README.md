@@ -12,7 +12,23 @@ is sent anywhere.
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
-## V1.1.19
+## V1.1.20
+
+- **Every step, never the rest at once** (core v159, `opts.edgeSteps`; the author's rule, see CLAUDE.md). The step by step no longer
+  ends with "The rest is found by search" deciding many edges in one go.
+  - The deduction now always runs to its end before any exhaustive search (the search is a last resort): the checkbox "Ignore
+    edge by edge if exhaustive would be faster" is gone. This is slower on some puzzles (in a sample of 50 base-game puzzles, three
+    went from 1 to 10 s, 3 to 35 s and 6 to 45 s; the others did not change).
+  - When the deduction has nothing left, the exhaustive search finds the verdict. Its proof then comes back one decision per step:
+    on its way down to the tiling, the search tried the other value of each edge (or the other case of two clues: one piece or
+    apart) and found nothing. Each of those is a "Checked by search" step (or a clue fact step), with the rules running again
+    after each. When that proof cannot be reused (a case split above it), the open edges are tried one by one with a deeper search,
+    whose time limit keeps growing.
+  - "The rest is found by search" now only comes when the run is stopped (Skip to final solve, the time limit).
+  - The replay of the steps goes on past the final stage.
+  Checks: `fuzz_steps159.js` (oracle on planted boards, every decided edge and fact), and locally on the base game with the
+  deduction weakened (95 puzzles, 301 steps, none wrong). Base-game 1434: its last 145 open edges are now 6 clue steps, 150 s in all.
+
 
 - **The tap on an edge is taken out** (core v158 = v156 again). The author tried it: confusing and rarely useful. The page is
   V1.1.17 again with the new core number; the six texts it added left the rewrite list. `patch_core157.py`,

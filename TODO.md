@@ -61,10 +61,8 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
 - **No example yet:** "Grouping the roses" (rose-join, core v156, V1.1.17): rose groups that are together in every way of
   splitting the roses into pieces with one rose of each type, e.g. a group with all types but one whose only possible partner is a
   lone rose of that type far away (a far link).
-## Step by step: one step per decision, SAT allowed per step (the author, 6 Dec 2026)
+## Step by step: one step per decision (the author, 6 Dec 2026)
 
-- Replace the final exhaustive stage ("The rest is found by search" as one step) so that every edge is its own step (see CLAUDE.md,
-  "Step by step: every step, never the rest at once"). Idea: a SAT solver on edge variables with lazy clauses (as in lifthrasiir/aog;
-  `dev/tools/sat_edges.py` solves 1434 in 1.9 s, a JS port on `satNew` in 6.1 s), asked edge by edge: the opposite value of an open
-  edge has no tiling = one "Checked by search" step, then back to the rules. A tiling found serves as a witness for the other edges.
-  `satNew` needs assumptions for this.
+- Done in V1.1.20 (core v159, edge steps). Open: the deduction to the end is slower on some puzzles (0745, 0224, 0189 several times
+  slower); a SAT search on edge variables (as in lifthrasiir/aog, `dev/tools/sat_edges.py`) could make the fallback per-edge proofs
+  faster (`satNew` would need assumptions).

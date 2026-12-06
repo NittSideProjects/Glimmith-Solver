@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 20 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 265.
+Left here: 20 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -1358,7 +1358,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0778
 - what: message · makeFinalStep › text · Built by the page while it runs, so it only shows in some situations.
-- now: The rules before settled {1} out of {2} edges. For the other {3} the solver switched to an exhaustive search, drawn in purple. If you think it didn’t need it you can untick the checkmark next to the find uniqueness button that forces the solver to not go exhaustive unless it has to.
+- now: The rules before settled {1} out of {2} edges. The solver was stopped before it could decide the other {3} one by one, so they come from its exhaustive search, drawn in purple.
+- was: The rules above settle {1} of {2} edges. For the other {3} the solver switched to an exhaustive search of the remaining possibilities, and exactly one tiling survives (shown). Edges found by search are drawn in purple.
 - new: The rules before settled {1} out of {2} edges. For the other {3} the solver switched to an exhaustive search, drawn in purple. If you think it didn’t need it you can untick the checkmark next to the find uniqueness button that forces the solver to not go exhaustive unless it has to.
 
 ### T0779

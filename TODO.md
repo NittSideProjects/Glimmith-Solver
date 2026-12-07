@@ -69,6 +69,14 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
   search step. A SAT search on edge variables with assumptions (as in lifthrasiir/aog, `dev/tools/sat_edges.py`) could speed up the
   verdict itself.
 
+## Make unique (V1.1.23, the author, 7 Dec 2026)
+
+- Done: the dialog, Add / Remove / Modify, the cost limit, the three results in the list (V1.1.23, core v163).
+- Open: impossible puzzles (the author: "not if it's impossible, at least for now"). It is a search, not a proof: the version with
+  the fewest changes is not always the true minimum (see `fuzz/fuzz_unique163.js`, which measures it on small boards). With
+  Solitude, a new clue can only go in a piece without one, so most adds are ruled out and the search finds few versions.
+- Planned for V1.2 by the author; it ships as V1.1.23 because the rewrite list is not done (CLAUDE.md).
+
 ## Two-piece Match: the wall budget (the author, 6 Dec 2026)
 
 - Open (the author's idea, not done yet; V1.1.22 did the orientation probe): two congruent pieces have outlines of the same length,

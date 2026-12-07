@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page editor and uniqueness solver for puzzles from the game *The Artisan of Glimmith*. The whole app (editor, solver, importer, UI) is one
-self-contained HTML file, `glimmith_solver_V1.1.22.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
+self-contained HTML file, `glimmith_solver_V1.1.23.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
 
 ## This repository is public: keep game and third-party data out
 
@@ -42,7 +42,7 @@ environment: two checks on the live solving animation).
 
 ## Architecture
 
-- **The page is the source of truth.** Inside `glimmith_solver_V1.1.22.html` the main `<script>` contains, in order: the `SOLVER CORE`
+- **The page is the source of truth.** Inside `glimmith_solver_V1.1.23.html` the main `<script>` contains, in order: the `SOLVER CORE`
   block (pure functions; its banner comment is the full core version history), the deduction solver (`deduceSolve`: propagation steps,
   probes, narrow per-edge searches, then an exact final search; for Match that final search is a SAT search since core v123,
   `satNew` / `satMatchCases`, every tiling it finds re-checked by the full rule checker), the import core (puzzle file, zip and workshop folder parsing), then the
@@ -52,6 +52,10 @@ environment: two checks on the live solving animation).
   (`solveMarks`, walls / links he has checked, not part of the puzzle, never exported) go to the solver through `solverPuzzle()`:
   anything that hands the puzzle to the solver must use it, not `puzzle`. Since V1.1.4 autosave uses the browser's own storage
   (`browserStorage()`: IndexedDB, else localStorage) when the page finds no `window.storage` (the page tests set their own).
+  Since V1.1.23 (core v163) "Make unique" (`makeUnique` in the core, written in `dev/build/make_unique_core163.js` and inserted by
+  `patch_core163.py`; the dialog `uniqueDialog` in the UI) runs in the same worker (`job.mode === 'unique'`). It is the one solver
+  call that takes `puzzle`, not `solverPuzzle()`: its versions become puzzles of their own, and solve marks are not part of them.
+  Every version it returns has been solved to exactly one solution; test with `fuzz/fuzz_unique163.js`.
 - **`dev/reference/` mirrors the page** as Node modules: `solver-core.vNN.js` is the page's `SOLVER CORE` block with the two-space indent
   removed, **character for character** (since V1.0.36 the reference core is written from the page: `patch_ui_V1.x.y.py ... --reference
   dev/reference/solver-core.vNN.js`), and `import-core.js` is the importer. Never patch the reference core on its own: a fix that lived

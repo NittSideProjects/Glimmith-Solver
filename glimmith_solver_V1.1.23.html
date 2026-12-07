@@ -65,6 +65,14 @@
   .credits-dialog h2{ margin:0 0 12px; font-size:18px; }
   .credits-dialog p{ margin:0 0 10px; font-size:14px; line-height:1.55; }
   .credits-actions{ display:flex; justify-content:flex-end; margin-top:14px; }
+  .unique-dialog{ max-width:540px; }                                    /* V1.1.23: Make unique */
+  .mu-row{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:8px 0; font-size:14px; }
+  .mu-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:4px 0; min-height:26px; }
+  .mu-chip{ display:inline-flex; align-items:center; gap:2px; padding:2px 2px 2px 10px; border:1px solid var(--seam); border-radius:13px; font-size:13px; }
+  .mu-chip button{ padding:0 7px; min-height:0; line-height:18px; border:none; background:none; color:inherit; cursor:pointer; }
+  .mu-row input[type=number]{ width:64px; }
+  .mu-status{ font-size:13px; line-height:1.5; margin:8px 0 0; white-space:pre-line; }
+  .mu-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
   #creditsBtn{ margin-right:6px; }
   button:disabled{ opacity:.5; cursor:default; }
   button:focus-visible, input:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
@@ -395,6 +403,21 @@
     </div>
     <div class="top-right"><span id="saveStatus">Loading…</span><button type="button" id="creditsBtn" class="subtle" aria-haspopup="dialog">Credits</button><button type="button" id="themeBtn" class="subtle">Dark mode</button></div>
   </header>
+  <dialog id="uniqueDialog" class="credits-dialog unique-dialog" aria-labelledby="uniqueTitle">
+    <h2 id="uniqueTitle">Make unique</h2>
+    <p>The solver looks for versions of this puzzle that have exactly one solution, by adding, removing or modifying clues. The best ones go in the puzzle list as new puzzles.</p>
+    <div class="mu-row"><select id="muTypeSelect" aria-label="Clue types the solver may change"></select><button type="button" class="subtle" id="muUsePuzzle">Use puzzle clues</button></div>
+    <div class="mu-chips" id="muTypes"></div>
+    <div class="mu-row">
+      <label class="checkfield"><input type="checkbox" id="muAdd" checked> Add</label>
+      <label class="checkfield"><input type="checkbox" id="muRemove" checked> Remove</label>
+      <label class="checkfield"><input type="checkbox" id="muModify" checked> Modify</label>
+    </div>
+    <div class="mu-row"><label for="muMax">Max amount of changes</label><input id="muMax" type="number" min="1" max="8" value="5"></div>
+    <p class="hint">Each add, remove or modify costs 1, moving a clue costs 2 (a remove and an add). A compass is modified one direction at a time. Tiles are written (column, row), counted from the top left.</p>
+    <div class="mu-status" id="muStatus" role="status"></div>
+    <div class="mu-actions"><button type="button" class="primary" id="muStart">Start</button><button type="button" class="subtle" id="muStop" hidden>Stop</button><button type="button" id="muClose">Close</button></div>
+  </dialog>
   <dialog id="creditsDialog" class="credits-dialog" aria-labelledby="creditsTitle">
     <h2 id="creditsTitle">Credits</h2>
     <p>This project is made by nittneuk.</p>
@@ -588,6 +611,7 @@
     <div class="stats" id="deduceSummary"></div>
     <div id="solverResults"></div>
     <button id="stepsBtn" class="subtle" style="display:none; margin-top:12px;">Show the step-by-step reasoning</button>
+    <button id="makeUniqueBtn" class="subtle" style="display:none; margin-top:12px;" title="Find versions of this puzzle that have exactly one solution">Make unique…</button>
     <div class="stats" id="stepsStatus" style="display:none;"></div>
     <section class="steps-viewer" id="stepsViewer" tabindex="-1" aria-label="Step-by-step reasoning of the solver" hidden>
       <div class="steps-head">
@@ -656,7 +680,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
   function makeGrid(w,h,val){ return Array.from({length:h}, () => Array.from({length:w}, () => val)); }
 
-  // ================= SOLVER CORE (pure, unit-tested separately; v162 (V1.1.22) = v160 + two pieces: the two-piece DP in the final search (not the deduction), the Match orientation probe in the deduction (match-iso); v160 (V1.1.21) = v159 + edge steps without the scan (the search path under case splits, the clue slice early, no second search per edge, the edge slice before the Match SAT search, the probes near each step); v159 (V1.1.20) = v158 + edge steps (opts.edgeSteps: the final search decides one edge per step, then the rules again); v158 (V1.1.19) = v156 again (v157, the asked edge of V1.1.18, taken out); v157 (V1.1.18) = v156 + the asked edge; v156 (V1.1.17) = v155 + rose-join (rose groups together in every way of splitting the roses are one piece); v155 (V1.1.16) = v154 + the Gemini orientation probe (every orientation case of a Gemini pair tried during deduction; gemini-line and gemini-anchor off) + piece sizes from the board's area (exact count: known sizes leave the rest to the other pieces); v154 (V1.1.15) = v153 + Loopy and Bricky together (a corner has no wall or two: the four colours around it never alternate); v153 (V1.1.14) = v152 + two-piece sizes (two pieces: the walls that compare sizes pin them); v152 (V1.1.13) = v151 + two sizes (two pieces and an inequality wall: bigger sides one piece, smaller sides the other); v151 (V1.1.12) = v150 + apart cover (the tiles outside a piece hold one of every pair known apart); v150 (V1.1.11) = v149 + a cold scan (nothing proved yet) stops after 12 time-outs in a row; v149 (V1.1.10) = v148 + half-turn (two congruent pieces filling a rectangle are turned copies); v148 (V1.1.9) = v147 + the scan's time cap counts from its last decision; v147 (V1.1.2) = v146 + each exhaustive search slice announced ({ type: 'search', on }); v146 (V1.1.1) = v145 + far joins last (held back in a pass until nothing else applies; pair probes after the edge by edge scan); v145 (V1.0.66) = v144 + delta-place (placements across Delta walls named apart), no Heterogeneous corner step, the Solitude count reason split in two; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
+  // ================= SOLVER CORE (pure, unit-tested separately; v163 (V1.1.23) = v162 + Make unique (makeUnique: versions of a puzzle with exactly one solution); v162 (V1.1.22) = v160 + two pieces: the two-piece DP in the final search (not the deduction), the Match orientation probe in the deduction (match-iso); v160 (V1.1.21) = v159 + edge steps without the scan (the search path under case splits, the clue slice early, no second search per edge, the edge slice before the Match SAT search, the probes near each step); v159 (V1.1.20) = v158 + edge steps (opts.edgeSteps: the final search decides one edge per step, then the rules again); v158 (V1.1.19) = v156 again (v157, the asked edge of V1.1.18, taken out); v157 (V1.1.18) = v156 + the asked edge; v156 (V1.1.17) = v155 + rose-join (rose groups together in every way of splitting the roses are one piece); v155 (V1.1.16) = v154 + the Gemini orientation probe (every orientation case of a Gemini pair tried during deduction; gemini-line and gemini-anchor off) + piece sizes from the board's area (exact count: known sizes leave the rest to the other pieces); v154 (V1.1.15) = v153 + Loopy and Bricky together (a corner has no wall or two: the four colours around it never alternate); v153 (V1.1.14) = v152 + two-piece sizes (two pieces: the walls that compare sizes pin them); v152 (V1.1.13) = v151 + two sizes (two pieces and an inequality wall: bigger sides one piece, smaller sides the other); v151 (V1.1.12) = v150 + apart cover (the tiles outside a piece hold one of every pair known apart); v150 (V1.1.11) = v149 + a cold scan (nothing proved yet) stops after 12 time-outs in a row; v149 (V1.1.10) = v148 + half-turn (two congruent pieces filling a rectangle are turned copies); v148 (V1.1.9) = v147 + the scan's time cap counts from its last decision; v147 (V1.1.2) = v146 + each exhaustive search slice announced ({ type: 'search', on }); v146 (V1.1.1) = v145 + far joins last (held back in a pass until nothing else applies; pair probes after the edge by edge scan); v145 (V1.0.66) = v144 + delta-place (placements across Delta walls named apart), no Heterogeneous corner step, the Solitude count reason split in two; v144 (V1.0.65) = v143 with the author's reason texts (WHY_TEXT), and without the min-grow reason (never a failure); v143 (V1.0.62) = v142 - reason texts no user can see, the Gemini line step always named for Gemini; v142 (V1.0.61) = v141 + Loopy's two colours take the palisades in (loo-pal); v141 (V1.0.60) = v140 + forced growth and reach name the clue that raised the minimum; v140 = v139 + the reach cap for every group where a maximum is read; v139 = v138 + roses give a group a minimum size by distance; v138 = v137 + a compass group's minimum counts the tiles it already has; v137 = v136 + the clue size table (palisade / compass size bounds per tile, read by pieceInfo and Match); v136 = v135 + compass maximums on every puzzle, Match takes every tile's size range; v135 (V1.0.59) = v134 - pal-pair, stamp-pair and the shape-fit walls; v134 (V1.0.57) = v133 + the propagation steps run in the author's order; v133 (V1.0.56) = v132 + the probes try the most promising edges first; v132 (V1.0.55) = v131 + the reach cap of size-comparing walls uses the group-size check; v131 (V1.0.54) = v130 + reach does not walk into a group that would make the piece too big; v130 (V1.0.53) = v129 + Show cases rings the smallest closed-in area of a wrong size, whole; v129 (V1.0.50) = v128 - matchCover, reachCompass; v128 (V1.0.49) = v127 - seven steps the base game never needs (areaColourReach, boxAfterRel, boxAllProbe, compassCap, reachParts, splitGrow, mingleConnect); v127 (V1.0.48) = v126 + the compass tile probes share one time budget per solve; v126 (V1.0.47) = v125 + the shape key of a finished group is cached, the reach cap and the label-join stay out of the final search; v125 (V1.0.46) = v124 + the compass budget counts the tiles that join a split group; v124 (V1.0.45) = v123 + the tile-size changed flag is rolled back with a trial; v123 (V1.0.44) = v122 + a SAT final search for Match; v122 (V1.0.43) = v121 + known-different walls first, two area numbers in one closed-in area; v121 (V1.0.37) = v120 + far joins only between groups that do not touch; v120 (V1.0.36) = v119 + the page gets the nested-pass fix of v105; v119 (V1.0.35) = v118 + Wally: the dead-end budget per wall; v118 (V1.0.34) = v117 without the Size Separation relation of v115 (step 3 dropped); v117 (V1.0.33) = v116 + the box per tile cuts the placements; v116 (V1.0.33) = v115 + Gemini shares the shape list across its walls; v115 (V1.0.33) = v114 + Size Separation walls as size relations; v114 (V1.0.31) = v113 + the shared step of every rule tag (RULE_FAMILY); v113 (V1.0.31) = v112 + one corner-pattern checker (Bricky / Loopy); v112 (V1.0.31) = v111 + a box per tile (tBx); v111 (V1.0.31) = v110 + one forced-growth step (growNeed); v110 (V1.0.30) = v109 + one count step for the closed-in areas (areaCountStep); v109 (V1.0.29) = v108 with one shared placement decision (placeDecide); v108 (V1.0.28) = v107 + tile shapes (the shapes a tile's piece is known not to be); v107 (V1.0.27) = v106 with size sets up to 15 and Non-boxy as a Minimum of 3 written once; v106 (V1.0.26) = v105 + tile size sets (the exact sizes a tile's piece can have, holes included); v105 (V1.0.25) = v104 + tile sizes (every tile keeps the size range of its piece); v104 (V1.0.24) = v103 + piece count (fewest .. most pieces, shared by every rule); v103 (V1.0.20) = v102 + more checks say where they fail (markAt); v102 (V1.0.19) = v101 + opts.explain (the cases behind a proof by contradiction); v101 (V1.0.18) = v100 + reach cap (a group on a size wall has at most the tiles it can reach); v100 (V1.0.17) = v99 without the experimental guess layer (sketch, guessLayer, jointTest); v99 (V1.0.9) = v98 + same-piece links at once, facts in order; v98 (V1.0.6) = v97 + label-join; v97 (V1.0.5) = v96 + gemini-anchor; v96 (V1.0.3) = v95 + wally-ends; v95 (V1.0.2) = v94 + propagation steps fastest first; v94 (V1.0.1) = v93 + wally-line; v93 = v92 + fact events; v92 = v91 + clue grouping; v91 = v90 + Wally counts the outline (no T tetromino); v90 = v89 + Links / Heterogeneous (custom rules); v89 = v88 + Wally (custom rule); v88 = v87 + cross-mark / tight-space pair probes; v87 = v86 + cross / pair probes; v86 = v85 + boxy-place after area-rel; v85 = v84 + boxy-place locks / whole sets; v84 = v83 + match-hole; v83 = v82 + match-anchor (palisades, area numbers); v82 = v78 + match-compass (v79-v81 parked); v78 = v77 + two-piece DP; v77 = v76 + area-join; v76 = v75 + gemini copy; v75 = v74 + place-probe; v74 = v73 + match-cover sees plain walls; v73 = v72 + box-shapes / box-all; v72 = v71 + closed pieces for size separation; v71 = v70 + scan time-out run; v70 = v69 + match-cover; v69 = v68 + compass half-board cap; v68 = v67 + palisade dead ends in reach; v67 = v66 + compass strip count; v66 = v65 + region-merge; v65 = v64 + exact compass minimum, minimums fill the board; v64 = v63 + gemini-place; v63 = v62 + hall cache, size 7; v62 = v61 + size count; v61 = v60 + cmp-box; v60 = v59 + mismatch-hall; v59 = v58 + box-hall; v58 = v57 + region labels; v57 = v56 + rose-cover; v56 = v55 + diff-small; v55 = v54 + diff-clash / closed-size; v54 = v53 + cmp-budget; v53 = v52 + rose-cut; v52 = v50 + mingle-area-pocket / place / connect; kept byte-identical to solver-core.js) =================
 
   // ---- shape symmetry helpers ----
 
@@ -10366,7 +10390,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     }
 
     // ---- probing ----
-    function snapshot(){ farGate = false; return { fx: factLog.length, st: spots.map(e => e.state), parent: parent.slice(), mem: Array.from(members, ([k, v]) => [k, v.slice()]), fl: forbidden.length, hcg: hallCacheGen, ss: sizeSet, ml: matchList, rs: rangeSet, tl: tLo.slice(), th: tHi.slice(), tx: tSet.slice(), tn: tNot.slice(), tb: tBx.slice(), td: tsDirty }; }      // v105: + the tile sizes      // v83b: + the per-pass size / shape lists
+    function snapshot(){ farGate = false; return { fx: factLog.length, st: spots.map(e => e.state), parent: parent.slice(), mem: Array.from(members, ([k, v]) => [k, v.slice()]), fl: forbidden.length, hcg: hallCacheGen, ss: sizeSet, ml: matchList, rs: rangeSet, tl: tLo.slice(), th: tHi.slice(), tx: tSet.slice(), tn: tNot.slice(), tb: tBx.slice(), td: tsDirty, rp: relPassDom, rd: derived, rr: relRaised }; }      // v105: + the tile sizes      // v83b: + the per-pass size / shape lists
     function restore(sn){
       if(sn.hcg !== hallCacheGen){ hallCache = new Map(); hallCacheGen++; }        // v63: back past the last cache write: drop the cache
       if(sn.fl != null) forbidden.length = sn.fl;
@@ -10379,6 +10403,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       if(sn.tx) tSet.set(sn.tx);                                                                // v106
       if(sn.tn){ for(let i = 0; i < N; i++) tNot[i] = sn.tn[i]; }                               // v108
       if('td' in sn) tsDirty = sn.td;                                                           // v124: a rolled-back trial leaves the pass unchanged
+      if('rp' in sn){ relPassDom = sn.rp; derived = sn.rd; relRaised = sn.rr; }                 // v163: and the pass's size domains (a trial's pass replaced them)
     }
     function assumeOk(e, value){
       e.state = value === 'wall' ? 1 : 2;
@@ -12006,8 +12031,360 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     if(res === 'two') yield { type: 'solution', pieces: twoSolutions[1] };
   }
 
+  // ================= MAKE UNIQUE (v163, V1.1.23) =================
+  // makeUnique(job, set, run): from a puzzle with several solutions, find versions that have exactly one, within a cost limit.
+  //   job: { w, h, puzzle, bank, rules, hints, ban, opts }   (opts: the page's solver options, used for every solve)
+  //   set: { types: [...MU_TYPES], add, remove, modify, maxCost, evalMs (per version, raised to 3x the puzzle's own time), rootMs, width, branch, pool, maxEvals }
+  //   run: { shouldStop() }   stop asked: the search ends and gives what it found so far
+  // Costs: add 1, remove 1, modify 1 (a compass: one direction at a time); a move is a remove plus an add (2).
+  // How (see patch_core163.py):
+  //   1. The puzzle is solved for a few of its solutions (set.pool). One of them is the target T, the others are known rivals.
+  //   2. An add (or a compass direction filled in) whose value is read from T keeps T a solution, and rules out every rival whose
+  //      value differs there. Candidates are ranked by how many known rivals they rule out; T stays a solution, so the puzzle never
+  //      becomes impossible on that path. Every candidate is solved for real (up to 2 solutions): one solution = a unique version,
+  //      two = the second one becomes a known rival for the next level.
+  //   3. A modify of a clue with one value (area number, difference, palisade, rose, watchtower, inequality, polyomino) and the
+  //      puzzle borders change which solutions exist: they are tried as first changes and solved for real.
+  //   4. Removes: from each unique version found, clues are removed one by one while the puzzle stays unique (harder versions).
+  //   Level by level (cost 1, 2, ...), at most set.width states kept per level, set.width * set.branch candidates tried per level
+  //   (at least set.branch per state).
+  // Yields { type: 'mu-progress', ... } now and then (null between solver events); the last event is { type: 'mu-done', ... }.
+  const MU_EDGE = ['wall', 'link', 'delta', 'gemini', 'ineq', 'diff'], MU_TILE = ['rose', 'polyomino', 'area', 'palisade', 'compass'];
+  const MU_TYPES = MU_EDGE.concat(MU_TILE, ['watchtower', 'border']);
+  const MU_DIRS = ['n', 'e', 's', 'w'];
+  function muEdgeKind(t){ return t === 'lt' || t === 'gt' ? 'ineq' : (/^diff\d+$/.test(t) ? 'diff' : t); }
+  function muSpecial(walls){
+    const out = [];
+    walls.forEach((t, key) => {
+      if(t === 'wall' || t === 'link') return;
+      const m = /^([vh]):(\d+),(\d+)$/.exec(key); if(!m) return;
+      const c = +m[2], r = +m[3], c2 = m[1] === 'v' ? c + 1 : c, r2 = m[1] === 'v' ? r : r + 1;
+      if(t === 'delta' || t === 'gemini' || t === 'lt' || t === 'gt') out.push({ c1: c, r1: r, c2, r2, kind: t });
+      else if(/^diff\d+$/.test(t)) out.push({ c1: c, r1: r, c2, r2, kind: 'diff', value: parseInt(t.slice(4), 10) });
+    });
+    return out;
+  }
+  function muClone(pz){
+    const cp = new Map(); (pz.compasses || new Map()).forEach((v, k) => cp.set(k, Object.assign({}, v)));
+    return Object.assign({}, pz, { active: pz.active.map(r => r.slice()), walls: new Map(pz.walls), roses: new Map(pz.roses || []), polyominoes: new Map(pz.polyominoes || []),
+      areaNumbers: new Map(pz.areaNumbers || []), palisades: new Map(pz.palisades || []), compasses: cp, watchtowers: new Map(pz.watchtowers || []) });
+  }
+  function muEdgeTiles(key){ const m = /^([vh]):(\d+),(\d+)$/.exec(key); const c = +m[2], r = +m[3]; return m[1] === 'v' ? [c, r, c + 1, r] : [c, r, c, r + 1]; }
+  function muAct(pz, c, r){ return c >= 0 && r >= 0 && c < pz.w && r < pz.h && !!pz.active[r][c]; }
+  function muTileClue(pz, k){ return pz.roses.has(k) || pz.polyominoes.has(k) || pz.areaNumbers.has(k) || pz.palisades.has(k) || pz.compasses.has(k); }
+  const MU_TILE_MAP = { rose: 'roses', polyomino: 'polyominoes', area: 'areaNumbers', palisade: 'palisades', compass: 'compasses' };
+  // every clue of the puzzle: { type, key, value }
+  function muClues(pz){
+    const out = [];
+    pz.walls.forEach((t, key) => { const [c, r, c2, r2] = muEdgeTiles(key); if(muAct(pz, c, r) && muAct(pz, c2, r2)) out.push({ type: muEdgeKind(t), key, value: t }); });
+    for(const type of MU_TILE) pz[MU_TILE_MAP[type]].forEach((v, key) => out.push({ type, key, value: v }));
+    pz.watchtowers.forEach((v, key) => out.push({ type: 'watchtower', key, value: v }));
+    return out;
+  }
+  // a change: { op: 'add' | 'remove' | 'modify', type, key, value, old, dir }   (value / old: the clue's value; dir: a compass direction)
+  function muApply(pz, ch){
+    const q = muClone(pz);
+    if(ch.type === 'border'){
+      const [c, r] = ch.key.split(',').map(Number); q.active[r][c] = ch.op === 'add' ? 1 : 0;
+      if(ch.op === 'remove') for(const k of [`v:${c - 1},${r}`, `v:${c},${r}`, `h:${c},${r - 1}`, `h:${c},${r}`]) q.walls.delete(k);
+      return q;
+    }
+    if(MU_EDGE.includes(ch.type)){ if(ch.op === 'remove') q.walls.delete(ch.key); else q.walls.set(ch.key, ch.value); return q; }
+    if(ch.type === 'watchtower'){ if(ch.op === 'remove') q.watchtowers.delete(ch.key); else q.watchtowers.set(ch.key, ch.value); return q; }
+    const m = q[MU_TILE_MAP[ch.type]];
+    if(ch.op === 'remove'){ m.delete(ch.key); return q; }
+    if(ch.type === 'compass'){
+      const cur = Object.assign({ n: null, e: null, s: null, w: null }, ch.op === 'modify' ? m.get(ch.key) : null);
+      cur[ch.dir] = ch.value; m.set(ch.key, cur); return q;
+    }
+    m.set(ch.key, ch.value); return q;
+  }
+  // a tiling, read for clue values
+  function muTiling(pieces){
+    const pid = new Map(), size = [], shape = [];
+    pieces.forEach((p, i) => { for(const [c, r] of p.cells) pid.set(c + ',' + r, i); size.push(p.cells.length); shape.push(canonicalShapeKey(p.cells)); });
+    const sig = pieces.map(p => p.cells.map(([c, r]) => c + ',' + r).sort().join(';')).sort().join('|');
+    return { pieces, pid, size, shape, sig };
+  }
+  // the value a clue must have for the tiling S to keep it (null: no value fits)
+  function muVal(type, key, S, pz, dir){
+    if(MU_EDGE.includes(type)){
+      const [c, r, c2, r2] = muEdgeTiles(key), a = S.pid.get(c + ',' + r), b = S.pid.get(c2 + ',' + r2);
+      if(a === undefined || b === undefined) return null;
+      if(type === 'link') return a === b ? 'link' : null;
+      if(a === b) return null;
+      if(type === 'wall') return 'wall';
+      if(type === 'delta') return S.shape[a] !== S.shape[b] ? 'delta' : null;
+      if(type === 'gemini') return S.shape[a] === S.shape[b] ? 'gemini' : null;
+      if(type === 'ineq') return S.size[a] < S.size[b] ? 'lt' : S.size[a] > S.size[b] ? 'gt' : null;
+      const d = Math.abs(S.size[a] - S.size[b]); return d <= 9 ? 'diff' + d : null;
+    }
+    if(type === 'watchtower'){
+      const [x, y] = key.split(',').map(Number), set = new Set();
+      for(const [c, r] of [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]]){ const p = S.pid.get(c + ',' + r); if(p !== undefined) set.add(p); }
+      return set.size || null;
+    }
+    const p = S.pid.get(key); if(p === undefined) return null;
+    const [c, r] = key.split(',').map(Number);
+    if(type === 'area') return S.size[p];
+    if(type === 'polyomino'){ const cells = normalizeCells(S.pieces[p].cells.map(q => q.slice())); return { cells, canonicalKey: S.shape[p] }; }
+    if(type === 'compass'){
+      let n = 0; for(const [x, y] of S.pieces[p].cells) if(dir === 'n' ? y < r : dir === 's' ? y > r : dir === 'e' ? x > c : x < c) n++;
+      return n;
+    }
+    if(type === 'palisade'){
+      const s = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([dc, dr]) => S.pid.get((c + dc) + ',' + (r + dr)) !== p ? 1 : 0), n = s[0] + s[1] + s[2] + s[3];
+      return n === 2 ? (s[0] + s[2] === 1 ? '2c' : '2s') : String(n);
+    }
+    return null;                                                         // roses: one rose never fits a tiling it is added to
+  }
+  function muSame(type, a, b){
+    if(a === null || b === null) return a === b;
+    if(type === 'polyomino') return a.canonicalKey === b.canonicalKey;
+    return a === b;
+  }
+  function muFmt(type, v){ return type === 'polyomino' ? (v && v.cells ? v.cells.length + '-tile' : '') : v == null ? '-' : String(v); }
+  // how big a modify is (ties between results: smaller first)
+  function muMag(ch){
+    if(ch.op !== 'modify') return 0;
+    const num = v => typeof v === 'number' ? v : (typeof v === 'string' && /^diff\d+$/.test(v)) ? +v.slice(4) : (typeof v === 'string' && /^\d$/.test(v)) ? +v : null;
+    if(ch.type === 'polyomino') return 1 + Math.abs(((ch.value && ch.value.cells) || []).length - ((ch.old && ch.old.cells) || []).length);
+    if(ch.old == null || ch.value == null) return 1;
+    const a = num(ch.old), b = num(ch.value); return a !== null && b !== null ? Math.max(1, Math.abs(a - b)) : 1;
+  }
+  // does the tiling S satisfy every rule of pz (the full rule check: every edge pinned)
+  function muValid(pz, job, S){
+    let ctx; try { ctx = buildSolverContext(pz, job.bank, job.rules, job.hints, job.ban); } catch(e){ return false; }
+    const W = new Set(), links = [];
+    for(let r = 0; r < pz.h; r++) for(let c = 0; c < pz.w; c++){
+      if(!muAct(pz, c, r)) continue;
+      const a = S.pid.get(c + ',' + r); if(a === undefined) return false;
+      for(const [c2, r2, key] of [[c + 1, r, `v:${c},${r}`], [c, r + 1, `h:${c},${r}`]]){
+        if(!muAct(pz, c2, r2)) continue;
+        const b = S.pid.get(c2 + ',' + r2); if(b === undefined) return false;
+        if(a !== b) W.add(key); else links.push([c, r, c2, r2]);
+      }
+    }
+    for(const ev of solvePuzzle(pz.w, pz.h, ctx, muSpecial(pz.walls), 0, { extraWalls: W, links })) if(ev.type === 'solution') return true;
+    return false;
+  }
+  function muSig(changes){
+    return changes.map(ch => [ch.op, ch.type, ch.key, ch.dir || '', ch.type === 'polyomino' && ch.value ? ch.value.canonicalKey : String(ch.value)].join(':')).sort().join(' ');
+  }
+  function muDescribe(ch){
+    const where = ch.type === 'border' || MU_EDGE.includes(ch.type) || ch.type === 'watchtower' ? ch.key : ch.key;
+    if(ch.op === 'add') return `add ${ch.type}${ch.dir ? ' ' + ch.dir : ''} ${muFmt(ch.type, ch.value)} at ${where}`;
+    if(ch.op === 'remove') return `remove ${ch.type} at ${where}`;
+    return `modify ${ch.type}${ch.dir ? ' ' + ch.dir : ''} at ${where}: ${muFmt(ch.type, ch.old)} to ${muFmt(ch.type, ch.value)}`;
+  }
+  function* makeUnique(job, given, run){
+    const set = { types: MU_TYPES.slice(), add: true, remove: true, modify: true, maxCost: 5, evalMs: 10000, rootMs: 600000, width: 6, branch: 3, pool: 24, maxEvals: 400 };
+    for(const [k, v] of Object.entries(given || {})) if(v !== undefined && v !== null) set[k] = v;
+    const stop = () => !!(run && run.shouldStop && run.shouldStop());
+    const T0 = nowMs(), allow = new Set(set.types), maxCost = Math.max(1, Math.min(10, set.maxCost | 0));
+    let evals = 0, stopped = false, why = 'done';
+    const found = [], seen = new Set(), tried = new Set();
+    const base = muClone(job.puzzle), sopts = Object.assign({}, job.opts || {});
+    const progress = (phase, level) => ({ type: 'mu-progress', phase, level, evals, found: found.length, best: found.length ? Math.min(...found.map(f => f.cost)) : null, ms: nowMs() - T0 });
+    // solve pz for up to max solutions; { sols, timeout, ms }
+    let evalLim = set.evalMs;                                           // per version: at least evalMs, 3 times the puzzle's own time
+    function* solve(pz, max, lim){
+      const t0 = nowMs(); if(lim === undefined) lim = evalLim; const sols = []; let timeout = false;
+      let ctx; try { ctx = buildSolverContext(pz, job.bank, job.rules, job.hints, job.ban); } catch(e){ return { sols, timeout: true, ms: 0 }; }
+      const gen = deduceSolve(pz.w, pz.h, ctx, muSpecial(pz.walls), Object.assign({}, sopts, { stopAtTwo: max <= 2, stopScan: () => stop() }));
+      try {
+        for(const ev of gen){
+          if(ev.type === 'solution'){ sols.push(ev.pieces); if(sols.length >= max) break; }
+          else if(ev.type === 'budget-exceeded'){ timeout = true; break; }
+          if(nowMs() - t0 > lim || stop()){ timeout = true; break; }
+          yield null;
+        }
+      } finally { try { gen.return(); } catch(e){} }
+      evals++;
+      return { sols, timeout, ms: nowMs() - t0 };
+    }
+    const counts = changes => { let a = 0, r = 0, m = 0, mag = 0; for(const ch of changes){ if(ch.op === 'add') a++; else if(ch.op === 'remove') r++; else { m++; mag += muMag(ch); } } return { adds: a, removes: r, modifies: m, mag }; };
+    const record = (pz, changes, res) => {
+      const s = muSig(changes); if(seen.has(s)) return; seen.add(s);
+      const cost = changes.length;
+      found.push(Object.assign({ puzzle: pz, changes, cost, ms: res.ms, solution: res.sols[0], order: found.length, text: changes.map(muDescribe) }, counts(changes)));
+    };
+    const out = done => {
+      const key = f => [f.cost, f.adds, f.removes, f.mag, f.order];
+      const cmp = (a, b) => { const x = key(a), y = key(b); for(let i = 0; i < x.length; i++) if(x[i] !== y[i]) return x[i] - y[i]; return 0; };
+      const least = found.slice().sort(cmp)[0] || null;
+      const fastest = found.slice().sort((a, b) => a.ms - b.ms || cmp(a, b))[0] || null;
+      const slowest = found.slice().sort((a, b) => b.ms - a.ms || cmp(a, b))[0] || null;
+      return { type: 'mu-done', why: done, least, fastest, slowest, found: found.length, evals, ms: nowMs() - T0, list: found.map(f => ({ cost: f.cost, adds: f.adds, removes: f.removes, mag: f.mag, ms: f.ms, order: f.order })) };
+    };
+    // 0. the puzzle itself
+    yield progress('start', 0);
+    const r0 = yield* solve(base, 2, set.rootMs);
+    evalLim = Math.max(set.evalMs, 3 * r0.ms);
+    if(r0.timeout && r0.sols.length < 2){ yield out(stop() ? 'stopped' : 'slow'); return; }
+    if(r0.sols.length === 0){ yield out('impossible'); return; }
+    if(r0.sols.length === 1){ yield out('unique'); return; }
+    const pool0 = r0.sols.map(muTiling);
+    {                                                                   // a few more rivals from the exact search, briefly
+      const sg = new Set(pool0.map(S => S.sig)), t1 = nowMs();
+      try {
+        const ctx = buildSolverContext(base, job.bank, job.rules, job.hints, job.ban);
+        for(const ev of solvePuzzle(base.w, base.h, ctx, muSpecial(base.walls), 0, { deadline: nowMs() + Math.min(3000, evalLim / 2) })){
+          if(ev.type === 'solution'){ const S = muTiling(ev.pieces); if(!sg.has(S.sig)){ sg.add(S.sig); pool0.push(S); } if(pool0.length >= set.pool) break; }
+          else if(ev.type === 'timeout' || ev.type === 'budget-exceeded') break;
+          if(nowMs() - t1 > 3000 || stop()) break;
+          yield null;
+        }
+      } catch(e){}
+    }
+    const clues0 = muClues(base);
+    // the tiles / edges where the known solutions differ (exploratory changes are tried there first)
+    const diffTiles = new Set();
+    for(let i = 1; i < pool0.length; i++) for(const [k, p] of pool0[0].pid){ const q = pool0[i].pid.get(k);
+      for(const [dc, dr] of [[1, 0], [0, 1]]){ const [c, r] = k.split(',').map(Number), k2 = (c + dc) + ',' + (r + dr); if(!pool0[0].pid.has(k2)) continue;
+        if((pool0[0].pid.get(k2) === p) !== (pool0[i].pid.get(k2) === q)){ diffTiles.add(k); diffTiles.add(k2); } } }
+    const near = key => { const parts = key.replace(/^[vh]:/, '').split(',').map(Number); let best = 99; for(const k of diffTiles){ const [c, r] = k.split(',').map(Number); best = Math.min(best, Math.abs(c - parts[0]) + Math.abs(r - parts[1])); } return best; };
+    // candidates that keep T and rule out known rivals
+    function keepCands(pz, T, rivals){
+      const cands = [];
+      const consider = (ch, valAt) => {
+        const vT = valAt(T); if(vT === null || vT === undefined) return;
+        ch.value = vT; let kills = 0;
+        for(const S of rivals) if(!muSame(ch.type, valAt(S), vT)) kills++;
+        if(kills) cands.push({ ch, kills });
+      };
+      const edgeKeys = [];
+      for(let r = 0; r < pz.h; r++) for(let c = 0; c < pz.w; c++){
+        if(muAct(pz, c + 1, r) && muAct(pz, c, r)) edgeKeys.push(`v:${c},${r}`);
+        if(muAct(pz, c, r + 1) && muAct(pz, c, r)) edgeKeys.push(`h:${c},${r}`);
+      }
+      if(set.add){
+        for(const key of edgeKeys){
+          const cur = pz.walls.get(key);
+          if(cur !== undefined && cur !== 'wall') continue;
+          for(const type of MU_EDGE){
+            if(!allow.has(type)) continue;
+            if(cur === 'wall' && (type === 'wall' || type === 'link')) continue;
+            consider({ op: 'add', type, key, old: cur === 'wall' ? 'wall' : undefined }, S => muVal(type, key, S, pz));
+          }
+        }
+        for(let r = 0; r < pz.h; r++) for(let c = 0; c < pz.w; c++){
+          const key = c + ',' + r; if(!muAct(pz, c, r) || muTileClue(pz, key)) continue;
+          for(const type of ['area', 'polyomino', 'palisade']) if(allow.has(type)) consider({ op: 'add', type, key }, S => muVal(type, key, S, pz));
+          if(allow.has('compass')) for(const d of MU_DIRS) consider({ op: 'add', type: 'compass', key, dir: d }, S => muVal('compass', key, S, pz, d));
+        }
+        if(allow.has('watchtower')) for(let y = 1; y < pz.h; y++) for(let x = 1; x < pz.w; x++){
+          const key = x + ',' + y; if(pz.watchtowers.has(key)) continue;
+          let n = 0; for(const [c, r] of [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]]) if(muAct(pz, c, r)) n++;
+          if(n >= 2) consider({ op: 'add', type: 'watchtower', key }, S => muVal('watchtower', key, S, pz));
+        }
+      }
+      if(set.modify && allow.has('compass')) pz.compasses.forEach((cp, key) => {
+        for(const d of MU_DIRS) if(cp[d] == null) consider({ op: 'modify', type: 'compass', key, dir: d, old: null }, S => muVal('compass', key, S, pz, d));
+      });
+      return cands;
+    }
+    // pick up to n candidates: most rivals ruled out first, then different kinds / places, then near the differences
+    function pick(cands, n, salt, ok){                                  // ok: the change keeps the target a solution (checked lazily)
+      const sorted = cands.map((x, i) => ({ x, i, d: near(x.ch.key), h: ((i * 2654435761 + salt * 40503) >>> 0) % 997 }))
+        .sort((a, b) => b.x.kills - a.x.kills || a.d - b.d || a.h - b.h).map(o => o.x);
+      const outp = [], usedType = new Map(), bad = new Set(); let checks = 0;
+      for(const pass of [0, 1]) for(const c of sorted){
+        if(outp.length >= n) break;
+        if(outp.includes(c) || bad.has(c)) continue;
+        if(pass === 0 && (usedType.get(c.ch.type) || 0) >= 1) continue;
+        if(ok){ if(checks >= 60) break; checks++; if(!ok(c)){ bad.add(c); continue; } }   // e.g. Solitude: no second clue in a piece
+        outp.push(c); usedType.set(c.ch.type, (usedType.get(c.ch.type) || 0) + 1);
+      }
+      return outp;
+    }
+    // exploratory first changes: modifies of single-valued clues, puzzle borders (solved for real)
+    function exploreCands(pz){
+      const outp = [];
+      if(set.modify) for(const cl of clues0){
+        if(!allow.has(cl.type)) continue;
+        const v = cl.value, vals = [];
+        if(cl.type === 'area'){ if(v > 1) vals.push(v - 1); vals.push(v + 1); }
+        else if(cl.type === 'diff'){ const d = +v.slice(4); if(d > 0) vals.push('diff' + (d - 1)); if(d < 9) vals.push('diff' + (d + 1)); }
+        else if(cl.type === 'ineq') vals.push(v === 'lt' ? 'gt' : 'lt');
+        else if(cl.type === 'palisade') for(const k of ['0', '1', '2c', '2s', '3', '4']) if(k !== v) vals.push(k);
+        else if(cl.type === 'watchtower'){ if(v > 1) vals.push(v - 1); if(v < 4) vals.push(v + 1); }
+        else if(cl.type === 'rose') for(let t = 1; t <= 5; t++) if(t !== v) vals.push(t);
+        else if(cl.type === 'compass') for(const d of MU_DIRS){ if(v[d] != null){ if(v[d] > 0) outp.push({ op: 'modify', type: 'compass', key: cl.key, dir: d, old: v[d], value: v[d] - 1 }); outp.push({ op: 'modify', type: 'compass', key: cl.key, dir: d, old: v[d], value: v[d] + 1 }); } }
+        else if(cl.type === 'polyomino'){ const seenK = new Set([v.canonicalKey]); for(const S of pool0){ const w = muVal('polyomino', cl.key, S, pz); if(w && !seenK.has(w.canonicalKey)){ seenK.add(w.canonicalKey); vals.push(w); } } }
+        for(const val of vals) outp.push({ op: 'modify', type: cl.type, key: cl.key, old: v, value: val });
+      }
+      if(allow.has('border')){
+        for(let r = 0; r < pz.h; r++) for(let c = 0; c < pz.w; c++){
+          const key = c + ',' + r, on = muAct(pz, c, r);
+          const nb = [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]].map(([x, y]) => muAct(pz, x, y));
+          if(on && set.remove && !muTileClue(pz, key) && nb.some(b => !b)) outp.push({ op: 'remove', type: 'border', key });
+          if(!on && set.add && nb.some(b => b)) outp.push({ op: 'add', type: 'border', key });
+        }
+      }
+      return outp.map((ch, i) => ({ ch, d: near(ch.key), i })).sort((a, b) => a.d - b.d || a.i - b.i).slice(0, Math.max(6, set.width * 2)).map(o => o.ch);
+    }
+    // 1. levels
+    let level = [];                                                     // states { pz, changes, T, rivals }
+    for(let i = 0; i < Math.min(pool0.length, 3); i++) level.push({ pz: base, changes: [], T: pool0[i], rivals: pool0.filter((_, j) => j !== i) });
+    for(let cost = 1; cost <= maxCost && !stopped; cost++){
+      const next = [];
+      yield progress('search', cost);
+      const tryChild = function*(st, ch, keepT){
+        const changes = st.changes.concat([ch]), s = muSig(changes);
+        if(tried.has(s)) return; tried.add(s);
+        if(evals >= set.maxEvals || stop()){ stopped = true; return; }
+        const pz = muApply(st.pz, ch);
+        if(keepT && !muValid(pz, job, st.T)) return;                     // the target must stay a solution
+        const res = yield* solve(pz, 2);
+        yield progress('search', cost);
+        if(res.timeout) return;
+        if(res.sols.length === 1){ record(pz, changes, res); return; }
+        if(res.sols.length === 0) return;
+        const tl = res.sols.map(muTiling);
+        const T = keepT ? st.T : tl[0];
+        const rivals = (keepT ? st.rivals.filter(S => muValid(pz, job, S)) : []).concat(tl.filter(S => S.sig !== T.sig));
+        const uniq = []; const sg = new Set([T.sig]); for(const S of rivals) if(!sg.has(S.sig)){ sg.add(S.sig); uniq.push(S); }
+        next.push({ pz, changes, T, rivals: uniq, kills: uniq.length });
+      };
+      let salt = 0;
+      const per = Math.max(set.branch, Math.ceil(set.width * set.branch / level.length));   // the level's tries, spread over its states
+      for(const st of level){
+        if(stopped) break;
+        salt++;
+        for(const c of pick(keepCands(st.pz, st.T, st.rivals), per, salt, c => muValid(muApply(st.pz, c.ch), job, st.T))){ yield* tryChild(st, c.ch, true); if(stopped) break; }
+        if(cost === 1 && !stopped && st === level[0]) for(const ch of exploreCands(st.pz)){ yield* tryChild(st, ch, false); if(stopped) break; }
+      }
+      // keep the states with the fewest known rivals (closest to unique), different change sets
+      next.sort((a, b) => a.kills - b.kills);
+      level = next.slice(0, set.width);
+      if(!level.length) break;
+    }
+    // 2. removes: from the unique versions, remove clues one by one while the puzzle stays unique (harder versions)
+    if(set.remove && !stopped){
+      const starts = found.slice().sort((a, b) => a.cost - b.cost).slice(0, 4);
+      for(const f of starts){
+        let pz = f.puzzle, changes = f.changes, solution = f.solution;
+        const own = new Set(changes.map(ch => ch.key));
+        const cands = muClues(base).filter(cl => allow.has(cl.type) && !own.has(cl.key));
+        for(let i = 0; i < cands.length && changes.length < maxCost && !stopped; i++){
+          const cl = cands[(i * 7 + f.order) % cands.length];
+          const ch = { op: 'remove', type: cl.type, key: cl.key, old: cl.value };
+          const ch2 = changes.concat([ch]), s = muSig(ch2); if(tried.has(s)) continue; tried.add(s);
+          if(evals >= set.maxEvals || stop()){ stopped = true; break; }
+          const pz2 = muApply(pz, ch);
+          const res = yield* solve(pz2, 2);
+          yield progress('remove', ch2.length);
+          if(!res.timeout && res.sols.length === 1){ record(pz2, ch2, res); pz = pz2; changes = ch2; solution = res.sols[0]; }
+          if(i >= 12) break;
+        }
+      }
+    }
+    if(stopped) why = stop() ? 'stopped' : 'budget';
+    yield out(why);
+  }
   if(typeof module !== 'undefined'){
-    module.exports = { satNew, satMatchCases, RULE_FAMILY, normalizeCells, cellsKey, TRANSFORMS, shapeOrientations, canonicalShapeKey, enumerateConnectedSubsetsContaining, enumerateConnectedSubsetsFrom, shortestPathBetween, buildSolverContext, banInfoFor, containsShapeSet, candidatesForCell, solvePuzzle, deduceSolve, enumerateLinkedRegions, deriveContext, isRectangular, enumerateRectanglesContaining };
+    module.exports = { makeUnique, muApply, muValid, muTiling, muClues, muVal, muSpecial, muDescribe, MU_TYPES, satNew, satMatchCases, RULE_FAMILY, normalizeCells, cellsKey, TRANSFORMS, shapeOrientations, canonicalShapeKey, enumerateConnectedSubsetsContaining, enumerateConnectedSubsetsFrom, shortestPathBetween, buildSolverContext, banInfoFor, containsShapeSet, candidatesForCell, solvePuzzle, deduceSolve, enumerateLinkedRegions, deriveContext, isRectangular, enumerateRectanglesContaining };
   }
 
 
@@ -13767,7 +14144,8 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       if(m.type !== 'start') return;
       try {
         const ctx = buildSolverContext(m.puzzle, m.bank, m.rules, m.hints, m.ban);
-        gen = deduceSolve(m.w, m.h, ctx, m.special, Object.assign({}, m.opts, { stopScan: () => skip }));
+        gen = m.mode === 'unique' ? makeUnique(m, m.mu, { shouldStop: () => skip })                     // V1.1.23
+          : deduceSolve(m.w, m.h, ctx, m.special, Object.assign({}, m.opts, { stopScan: () => skip }));
       } catch(err){ postMessage({ events: [], error: String(err && err.stack || err) }); return; }
       run();
     };
@@ -13775,7 +14153,8 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   // a source of solver events: next() -> { value, done } | null (none yet: wait), wait(ms), skip() (stop the narrow searches), stop()
   function solverSource(job, pageOpts){
     const onPage = () => {
-      const gen = deduceSolve(job.w, job.h, buildSolverContext(job.puzzle, job.bank, job.rules, job.hints, job.ban), job.special, Object.assign({}, job.opts, pageOpts));
+      const gen = job.mode === 'unique' ? makeUnique(job, job.mu, { shouldStop: () => !!(pageOpts && pageOpts.stopScan && pageOpts.stopScan()) })      // V1.1.23
+        : deduceSolve(job.w, job.h, buildSolverContext(job.puzzle, job.bank, job.rules, job.hints, job.ban), job.special, Object.assign({}, job.opts, pageOpts));
       return { thread: 'page', next: () => gen.next(), wait: () => Promise.resolve(), skip(){}, stop(){ try { gen.return(); } catch(e){} } };
     };
     if(typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof MessageChannel === 'undefined' || !SOLVER_CORE_SRC || !(URL && URL.createObjectURL)) return onPage();
@@ -14009,6 +14388,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       solutions.forEach((p,i) => addSolutionCard(p, `Solution ${i+1}`, 220));
     }
     offerSteps(solutions);
+    offerUnique();                                                      // V1.1.23
   }
 
   // ================= v47: STEP-BY-STEP REASONING VIEWER =================
@@ -14027,12 +14407,14 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   }
   function hideStepsUI(){
     stepTrace = null; stepsCtx = null; stepsList = []; stepsIdx = 0; stepsTiling = 0;
+    const mb = document.getElementById('makeUniqueBtn'); if(mb) mb.style.display = 'none';     // V1.1.23
     const b = document.getElementById('stepsBtn'); if(!b) return;
     b.style.display = 'none'; b.disabled = false;
     const s = document.getElementById('stepsStatus'); s.style.display = 'none'; s.textContent = '';
     document.getElementById('stepsViewer').hidden = true;
     document.getElementById('stepsGrid').innerHTML = '';
   }
+  function offerUnique(){ const b = document.getElementById('makeUniqueBtn'); if(b){ b.style.display = 'inline-block'; b.disabled = false; } }      // V1.1.23
   function offerSteps(solutions){
     stepsCtx = { solutions: solutions.slice(0, 2), total: solutions.length, unique: solutions.length === 1, sig: puzzleSig(), hints: lastRunHints };
     const b = document.getElementById('stepsBtn'); b.style.display = 'inline-block'; b.disabled = false;
@@ -16017,6 +16399,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       inp.dispatchEvent(new Event('input', { bubbles: true }));
     }));
     document.getElementById('customToggleBtn').addEventListener('click', () => setCustomRules(!document.body.classList.contains('show-custom')));
+    setupMakeUnique();                                                       // V1.1.23
     {                                                                        // v53: credits dialog
       const dlg = document.getElementById('creditsDialog'), openBtn = document.getElementById('creditsBtn'), closeBtn = document.getElementById('creditsClose');
       const show = () => { if(typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); };
@@ -16035,6 +16418,146 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       it.name = e.target.value.trim() ? e.target.value.slice(0, 80) : 'Untitled puzzle';
       renderLibrary(); scheduleSave();
     });
+  }
+
+  // ================= V1.1.23: MAKE UNIQUE (core v163: makeUnique) =================
+  const MU_LABEL = { wall: 'Wall', link: 'Link', delta: 'Delta wall', gemini: 'Gemini wall', ineq: 'Inequality wall', diff: 'Difference wall', rose: 'Rose', polyomino: 'Polyomino', area: 'Area number', palisade: 'Palisade', compass: 'Compass', watchtower: 'Watchtower', border: 'Puzzle borders' };
+  const MU_ORDER = ['wall', 'delta', 'gemini', 'ineq', 'diff', 'link', 'rose', 'polyomino', 'area', 'palisade', 'compass', 'watchtower', 'border'];
+  const MU_DIR = { n: 'north', e: 'east', s: 'south', w: 'west' };
+  const muChosen = new Set();
+  let muRunning = false, muStopAsked = false, muSrc = null;
+  function muStoredPuzzle(pz){
+    return JSON.parse(JSON.stringify({ w: pz.w, h: pz.h, active: pz.active, walls: [...pz.walls], roses: [...pz.roses], polyominoes: [...pz.polyominoes], areaNumbers: [...pz.areaNumbers],
+      palisades: [...pz.palisades], compasses: [...pz.compasses], watchtowers: [...pz.watchtowers] }));
+  }
+  function muTile(key){ const [c, r] = key.split(',').map(Number); return `(${c + 1}, ${r + 1})`; }
+  function muWhere(ch){
+    if(ch.type === 'watchtower'){ const [x, y] = ch.key.split(',').map(Number); return `at the corner above left of (${x + 1}, ${y + 1})`; }
+    if(/^[vh]:/.test(ch.key)){ const [c, r, c2, r2] = muEdgeTiles(ch.key); return `between (${c + 1}, ${r + 1}) and (${c2 + 1}, ${r2 + 1})`; }
+    return `on ${muTile(ch.key)}`;
+  }
+  function muValue(type, v, dir){
+    if(v === null || v === undefined) return dir ? `${MU_DIR[dir]} empty` : '';
+    if(type === 'compass') return `${MU_DIR[dir]} ${v}`;
+    if(type === 'polyomino') return `${v.cells.length}-tile shape`;
+    if(type === 'palisade') return v === '2c' ? '2 (corner)' : v === '2s' ? '2 (straight)' : String(v);
+    if(type === 'ineq') return v === 'lt' ? '<' : '>';
+    if(type === 'diff') return String(v).slice(4);
+    if(type === 'rose') return `type ${v}`;
+    if(type === 'area' || type === 'watchtower') return String(v);
+    return '';
+  }
+  function muChangeText(ch){
+    const name = MU_LABEL[ch.type] || ch.type, val = muValue(ch.type, ch.value, ch.dir);
+    if(ch.type === 'border') return ch.op === 'add' ? `Tile ${muTile(ch.key)} added to the puzzle` : `Tile ${muTile(ch.key)} removed from the puzzle`;
+    if(ch.op === 'add') return `Added ${name}${val ? ' ' + val : ''} ${muWhere(ch)}`;
+    if(ch.op === 'remove') return `Removed ${name} ${muWhere(ch)}`;
+    return `Modified ${name} ${muWhere(ch)}: ${muValue(ch.type, ch.old, ch.dir)} to ${val}`;
+  }
+  function muRender(){
+    const sel = document.getElementById('muTypeSelect'), box = document.getElementById('muTypes');
+    const custom = document.body.classList.contains('show-custom') || [...puzzle.walls.values()].includes('link');
+    sel.innerHTML = '';
+    const first = document.createElement('option'); first.value = ''; first.textContent = 'Add a clue type…'; sel.appendChild(first);
+    for(const t of MU_ORDER){ if(muChosen.has(t) || (t === 'link' && !custom)) continue; const o = document.createElement('option'); o.value = t; o.textContent = MU_LABEL[t]; sel.appendChild(o); }
+    sel.value = '';
+    box.innerHTML = '';
+    for(const t of MU_ORDER){
+      if(!muChosen.has(t)) continue;
+      const chip = document.createElement('span'); chip.className = 'mu-chip'; chip.textContent = MU_LABEL[t];
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', `Remove ${MU_LABEL[t]}`); x.disabled = muRunning;
+      x.addEventListener('click', () => { muChosen.delete(t); muRender(); });
+      chip.appendChild(x); box.appendChild(chip);
+    }
+    sel.disabled = muRunning;
+    for(const id of ['muUsePuzzle', 'muAdd', 'muRemove', 'muModify', 'muMax', 'muClose']) document.getElementById(id).disabled = muRunning;
+    document.getElementById('muStart').hidden = muRunning; document.getElementById('muStop').hidden = !muRunning;
+  }
+  function muSetStatus(t){ document.getElementById('muStatus').textContent = t; }
+  async function muRun(){
+    if(muRunning) return;
+    if(solverRunning){ showToast('Wait for the solver to finish (or cancel it) first'); return; }
+    if(!muChosen.size){ muSetStatus('Choose at least one clue type.'); return; }
+    const add = document.getElementById('muAdd').checked, remove = document.getElementById('muRemove').checked, modify = document.getElementById('muModify').checked;
+    if(!add && !remove && !modify){ muSetStatus('Choose at least one of Add, Remove or Modify.'); return; }
+    const maxCost = clamp(parseInt(document.getElementById('muMax').value, 10) || 5, 1, 8);
+    document.getElementById('muMax').value = maxCost;
+    const limits = readSolverLimits(); if(!limits) return;
+    const cfg = readDeduceSettings();
+    const base = activeItem(); if(!base) return;
+    saveActiveIntoLibrary();
+    const baseName = base.name;
+    const job = { mode: 'unique', w: puzzle.w, h: puzzle.h, puzzle, bank: bank.map(s => ({ id: s.id, cells: s.cells })), rules: sizeRules, hints: limits.hints, ban: banShapesData(), special: collectSpecialEdges(),
+      opts: { testMs: cfg.testMs, restart: cfg.restart, order: cfg.order, focusMode: cfg.focusMode, nearShare: cfg.nearShare, useWitness: cfg.useWitness, stopAtTwo: true, nodeBudget: NODE_BUDGET, exact: cfg.exact, portfolio: cfg.portfolio, edgeSteps: true, noScan: true },
+      mu: { types: [...muChosen], add, remove, modify, maxCost } };
+    muRunning = true; muStopAsked = false; solverRunning = true;
+    setEditorsDisabled(true); setSolveButtonsDisabled(true); document.getElementById('makeUniqueBtn').disabled = true;
+    muRender(); muSetStatus('Starting…');
+    let done = null, err = null;
+    const t0 = performance.now();
+    try {
+      muSrc = solverSource(job, { stopScan: () => muStopAsked });
+      let slice = performance.now();
+      while(true){
+        const nx = muSrc.next();
+        if(nx === null){ await muSrc.wait(250); continue; }
+        if(nx.done) break;
+        const v = nx.value;
+        if(v && v.type === 'mu-progress'){
+          const best = v.best !== null ? ` (fewest changes so far: ${v.best})` : '';
+          muSetStatus(`Searching: ${v.evals} versions solved, ${v.found} unique found${best} · ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+        } else if(v && v.type === 'mu-done'){ done = v; break; }
+        if(performance.now() - slice > 30){ await new Promise(r => setTimeout(r, 0)); slice = performance.now(); }
+      }
+    } catch(e){ err = e; }
+    try { if(muSrc) muSrc.stop(); } catch(e){}
+    muSrc = null; muRunning = false; solverRunning = false;
+    setEditorsDisabled(false); setSolveButtonsDisabled(false); document.getElementById('makeUniqueBtn').disabled = false;
+    muRender();
+    if(err || !done){ muSetStatus('Make unique stopped on an error: ' + String(err && err.message || err || 'no result')); return; }
+    const secs = s => (s / 1000).toFixed(s < 10000 ? 2 : 1) + 's';
+    if(!done.found){
+      const why = { unique: 'This puzzle already has exactly one solution.', impossible: 'This puzzle has no solution, Make unique only works on puzzles with several solutions.',
+        slow: 'The solver could not find two solutions of this puzzle in time.', stopped: 'Stopped before any unique version was found.' }[done.why]
+        || `No unique version found within ${maxCost} change${maxCost === 1 ? '' : 's'} with these clue types. Try more clue types or a higher limit.`;
+      muSetStatus(why);
+      return;
+    }
+    const roles = [['least', 'fewest changes'], ['fastest', 'fastest to solve'], ['slowest', 'slowest to solve']];
+    const lines = [], seenV = new Map();
+    let at = library.items.indexOf(base) + 1, added = 0;
+    roles.forEach(([role, what], i) => {
+      const f = done[role]; if(!f) return;
+      const name = `${baseName}-uniq${i + 1}`, sig = JSON.stringify(muStoredPuzzle(f.puzzle));
+      if(seenV.has(sig)){ lines.push(`${name} (${what}) is ${seenV.get(sig)}, not added twice.`); return; }
+      seenV.set(sig, name);
+      const st = JSON.parse(JSON.stringify(base.state)); st.puzzle = muStoredPuzzle(f.puzzle); st.solveMarks = [];
+      library.items.splice(at++, 0, { id: 'p' + (library.nextId++), kind: 'own', name, state: st }); added++;
+      const parts = [f.adds ? `${f.adds} add${f.adds === 1 ? '' : 's'}` : '', f.removes ? `${f.removes} remove${f.removes === 1 ? '' : 's'}` : '', f.modifies ? `${f.modifies} modif${f.modifies === 1 ? 'y' : 'ies'}` : ''].filter(Boolean).join(', ');
+      lines.push(`${name} (${what}): ${f.cost} change${f.cost === 1 ? '' : 's'} (${parts}), solved in ${secs(f.ms)}.\n  ` + f.changes.map(muChangeText).join('\n  '));
+    });
+    renderLibrary(); scheduleSave();
+    const head = (done.why === 'stopped' ? 'Stopped. ' : '') + `${done.found} unique version${done.found === 1 ? '' : 's'} found (${done.evals} versions solved, ${secs(done.ms)}). Added to the puzzle list:`;
+    muSetStatus(head + '\n' + lines.join('\n'));
+    showToast(`${added} new puzzle${added === 1 ? '' : 's'} in the list`);
+  }
+  function setupMakeUnique(){
+    const dlg = document.getElementById('uniqueDialog'), openBtn = document.getElementById('makeUniqueBtn');
+    const show = () => { muRender(); if(!muRunning) muSetStatus(''); if(typeof dlg.showModal === 'function'){ if(!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); };
+    const hide = () => { if(muRunning) return; if(typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); openBtn.focus(); };
+    openBtn.addEventListener('click', show);
+    document.getElementById('muClose').addEventListener('click', hide);
+    dlg.addEventListener('cancel', e => { if(muRunning) e.preventDefault(); });
+    dlg.addEventListener('click', e => { if(e.target === dlg) hide(); });
+    document.getElementById('muTypeSelect').addEventListener('change', e => { if(e.target.value){ muChosen.add(e.target.value); muRender(); } });
+    document.getElementById('muUsePuzzle').addEventListener('click', () => {
+      const types = new Set(muClues(puzzle).map(cl => cl.type));
+      if(!types.size){ muSetStatus('This puzzle has no clues yet.'); return; }
+      for(const t of types) if(t !== 'border') muChosen.add(t);
+      muRender();
+    });
+    document.getElementById('muStart').addEventListener('click', () => { muRun(); });
+    document.getElementById('muStop').addEventListener('click', () => { muStopAsked = true; if(muSrc) muSrc.skip(); muSetStatus('Stopping, keeping what was found…'); });
   }
 
   // ---------------- INIT ----------------

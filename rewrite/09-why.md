@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 5 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
+Left here: 8 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -565,3 +565,18 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · deduceSolve › reason · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: The solver hit a contradiction with an earlier deduction{1}
 - new: The solver hit a contradiction with an earlier deduction{1}
+
+### T1320
+- what: message · muDescribe · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: add {1}{2} {3} at {4}
+- new: 
+
+### T1321
+- what: message · muDescribe · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: remove {1} at {2}
+- new: 
+
+### T1322
+- what: message · muDescribe · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: modify {1}{2} at {3}: {4} to {5}
+- new: 

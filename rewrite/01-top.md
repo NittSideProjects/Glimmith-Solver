@@ -2,7 +2,7 @@
 
 The title, the save status and the buttons in the top bar.
 
-Left here: 0 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 12.
+Left here: 10 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 13.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -39,6 +39,61 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0008
 - what: text · #themeBtn
 - now: Dark mode
+- new: =
+
+### T1307
+- what: text · #uniqueTitle
+- now: Make unique
+- new: 
+
+### T1308
+- what: text · #uniqueDialog
+- now: The solver looks for versions of this puzzle that have exactly one solution, by adding, removing or modifying clues. The best ones go in the puzzle list as new puzzles.
+- new: 
+
+### T1310
+- what: text · #muUsePuzzle
+- now: Use puzzle clues
+- new: 
+
+### T1311
+- what: text · #uniqueDialog
+- now: Add
+- new: 
+
+### T1312
+- what: text · #uniqueDialog
+- now: Remove
+- new: 
+
+### T1313
+- what: text · #uniqueDialog
+- now: Modify
+- new: 
+
+### T1314
+- what: text · #uniqueDialog
+- now: Max amount of changes
+- new: 
+
+### T1315
+- what: text · #uniqueDialog
+- now: Each add, remove or modify costs 1, moving a clue costs 2 (a remove and an add). A compass is modified one direction at a time. Tiles are written (column, row), counted from the top left.
+- new: 
+
+### T1316
+- what: text · #muStart
+- now: Start
+- new: 
+
+### T1317
+- what: text · #muStop
+- now: Stop
+- new: 
+
+### T0013
+- what: text · #muClose
+- now: Close
 - new: =
 
 ### T0794

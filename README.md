@@ -2,7 +2,7 @@
 
 Versions: V1.0.1 to V1.0.66, then V1.1 (stable, the public page); V1.1.1, V1.1.2, ... for each change after it; V1.2 and up only when the author says a version is a big step.
 
-A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.22.html` in a browser; nothing to install, nothing
+A single-page editor and uniqueness solver for Glimmith puzzles. Open `glimmith_solver_V1.1.23.html` in a browser; nothing to install, nothing
 is sent anywhere.
 
 * **Draw or import a puzzle**, press Solve, and the solver tells you whether it is unique, not unique or impossible.
@@ -10,7 +10,37 @@ is sent anywhere.
 * **Import puzzles…** takes a puzzle file, a zip of puzzles, or a file saved with Export.
 * **Fast import** reads all your puzzles in one click. Set it up once: the Fast import box gives a small setup file (Windows or Linux)
   that makes a folder `Glimmith puzzles` of links to the game's puzzle folders; choose that folder once.
+* **Make unique…**: when a puzzle has several solutions, the solver looks for versions of it with exactly one, within a number of
+  changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
+
+## V1.1.23
+
+- **Make unique** (core v163). After a "Not unique" verdict, the button "Make unique…" opens a dialog: the clue types the solver may
+  change (every clue, the four kinds of special walls, plain walls, links with custom rules, and the puzzle borders; "Use puzzle
+  clues" takes the types the puzzle already has, borders excepted), whether it may Add, Remove and Modify (all three on), and the
+  most changes it may make (5). Each add, remove or modify costs 1, a move costs 2; a modify keeps the clue type and changes its
+  value (an area number, a polyomino's shape, a difference, a palisade's kind...), one direction at a time for a compass. A
+  border change adds or removes one tile at the edge of the puzzle.
+- How it searches: one of the puzzle's solutions is the target, the others are known rivals. An add whose value is read from the
+  target keeps the target a solution and rules out the rivals that differ there; such changes are ranked by how many rivals they
+  rule out and every version is solved for real (exactly one solution: kept; two: the second one joins the rivals). Modifies and
+  border changes, which change what the solutions are, are tried as first changes. Level by level up to the limit, a few versions
+  kept per level, then clues are removed from the unique versions while they stay unique. It ends with three versions, added to
+  the list after the puzzle as "<name>-uniq1" (fewest changes), "-uniq2" (fastest to solve), "-uniq3" (slowest); ties go to fewer
+  adds, then fewer removes, then the smallest modifies, then the first found. The same version is not added twice. Stop keeps what
+  was found. Each version gets at least 10 s, or 3 times what the puzzle itself took; the search tries at most 400 versions.
+  It runs in the solver's worker; it uses the puzzle as drawn, without the solve marks. Impossible puzzles are not handled yet.
+- It is a search, not a proof of the fewest changes: on small boards with adds only, `fuzz/fuzz_unique163.js` also finds the true
+  minimum by exact set cover and counts how often the search reaches it.
+- **A solver fix** (core v163, wrong since core v138): two checks of the relation rules keep per-pass state (`relPassDom`,
+  `derived`, `relRaised`), and a trial between them (a probe that propagates) replaced it; the snapshot did not keep it, so a
+  later check could rule out a valid solution and call a puzzle with three solutions unique. The snapshot now keeps that state.
+  Found by the make-unique fuzzer; test `tests/solver/test_reldom163.js` (fails on v162).
+- Checks: `fuzz/fuzz_unique163.js` (planted boards with several solutions: every version returned has exactly one solution by an
+  exact search, and by the oracle with plain walls, the changes replay to it, cost and types stay within the settings),
+  `tests/page/ui_test_unique_V1.1.23.js` (the dialog, a run on the page thread, the new puzzles, Stop),
+  `tests/page/browser_test_unique_V1.1.23.js` (the same in the worker, in Chromium), and the solver fuzzers on v163.
 
 ## V1.1.22
 

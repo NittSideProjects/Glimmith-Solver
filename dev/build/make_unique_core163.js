@@ -1,7 +1,7 @@
 // ================= MAKE UNIQUE (v163, V1.1.23) =================
 // makeUnique(job, set, run): from a puzzle with several solutions, find versions that have exactly one, within a cost limit.
 //   job: { w, h, puzzle, bank, rules, hints, ban, opts }   (opts: the page's solver options, used for every solve)
-//   set: { types: [...MU_TYPES], add, remove, modify, maxCost, evalMs, width, branch, pool, maxEvals }
+//   set: { types: [...MU_TYPES], add, remove, modify, maxCost, evalMs (per version, raised to 3x the puzzle's own time), rootMs, width, branch, pool, maxEvals }
 //   run: { shouldStop() }   stop asked: the search ends and gives what it found so far
 // Costs: add 1, remove 1, modify 1 (a compass: one direction at a time); a move is a remove plus an add (2).
 // How (see patch_core163.py):
@@ -13,7 +13,8 @@
 //   3. A modify of a clue with one value (area number, difference, palisade, rose, watchtower, inequality, polyomino) and the
 //      puzzle borders change which solutions exist: they are tried as first changes and solved for real.
 //   4. Removes: from each unique version found, clues are removed one by one while the puzzle stays unique (harder versions).
-//   Level by level (cost 1, 2, ...), at most set.width states kept per level, set.branch candidates tried per state.
+//   Level by level (cost 1, 2, ...), at most set.width states kept per level, set.width * set.branch candidates tried per level
+//   (at least set.branch per state).
 // Yields { type: 'mu-progress', ... } now and then (null between solver events); the last event is { type: 'mu-done', ... }.
 const MU_EDGE = ['wall', 'link', 'delta', 'gemini', 'ineq', 'diff'], MU_TILE = ['rose', 'polyomino', 'area', 'palisade', 'compass'];
 const MU_TYPES = MU_EDGE.concat(MU_TILE, ['watchtower', 'border']);
@@ -144,7 +145,7 @@ function muDescribe(ch){
   return `modify ${ch.type}${ch.dir ? ' ' + ch.dir : ''} at ${where}: ${muFmt(ch.type, ch.old)} to ${muFmt(ch.type, ch.value)}`;
 }
 function* makeUnique(job, given, run){
-  const set = { types: MU_TYPES.slice(), add: true, remove: true, modify: true, maxCost: 5, evalMs: 10000, width: 6, branch: 3, pool: 24, maxEvals: 400 };
+  const set = { types: MU_TYPES.slice(), add: true, remove: true, modify: true, maxCost: 5, evalMs: 10000, rootMs: 600000, width: 6, branch: 3, pool: 24, maxEvals: 400 };
   for(const [k, v] of Object.entries(given || {})) if(v !== undefined && v !== null) set[k] = v;
   const stop = () => !!(run && run.shouldStop && run.shouldStop());
   const T0 = nowMs(), allow = new Set(set.types), maxCost = Math.max(1, Math.min(10, set.maxCost | 0));
@@ -153,15 +154,16 @@ function* makeUnique(job, given, run){
   const base = muClone(job.puzzle), sopts = Object.assign({}, job.opts || {});
   const progress = (phase, level) => ({ type: 'mu-progress', phase, level, evals, found: found.length, best: found.length ? Math.min(...found.map(f => f.cost)) : null, ms: nowMs() - T0 });
   // solve pz for up to max solutions; { sols, timeout, ms }
-  function* solve(pz, max){
-    const t0 = nowMs(); const sols = []; let timeout = false;
+  let evalLim = set.evalMs;                                           // per version: at least evalMs, 3 times the puzzle's own time
+  function* solve(pz, max, lim){
+    const t0 = nowMs(); if(lim === undefined) lim = evalLim; const sols = []; let timeout = false;
     let ctx; try { ctx = buildSolverContext(pz, job.bank, job.rules, job.hints, job.ban); } catch(e){ return { sols, timeout: true, ms: 0 }; }
     const gen = deduceSolve(pz.w, pz.h, ctx, muSpecial(pz.walls), Object.assign({}, sopts, { stopAtTwo: max <= 2, stopScan: () => stop() }));
     try {
       for(const ev of gen){
         if(ev.type === 'solution'){ sols.push(ev.pieces); if(sols.length >= max) break; }
         else if(ev.type === 'budget-exceeded'){ timeout = true; break; }
-        if(nowMs() - t0 > set.evalMs || stop()){ timeout = true; break; }
+        if(nowMs() - t0 > lim || stop()){ timeout = true; break; }
         yield null;
       }
     } finally { try { gen.return(); } catch(e){} }
@@ -184,7 +186,8 @@ function* makeUnique(job, given, run){
   };
   // 0. the puzzle itself
   yield progress('start', 0);
-  const r0 = yield* solve(base, 2);
+  const r0 = yield* solve(base, 2, set.rootMs);
+  evalLim = Math.max(set.evalMs, 3 * r0.ms);
   if(r0.timeout && r0.sols.length < 2){ yield out(stop() ? 'stopped' : 'slow'); return; }
   if(r0.sols.length === 0){ yield out('impossible'); return; }
   if(r0.sols.length === 1){ yield out('unique'); return; }
@@ -193,7 +196,7 @@ function* makeUnique(job, given, run){
     const sg = new Set(pool0.map(S => S.sig)), t1 = nowMs();
     try {
       const ctx = buildSolverContext(base, job.bank, job.rules, job.hints, job.ban);
-      for(const ev of solvePuzzle(base.w, base.h, ctx, muSpecial(base.walls), 0, { deadline: nowMs() + Math.min(3000, set.evalMs / 2) })){
+      for(const ev of solvePuzzle(base.w, base.h, ctx, muSpecial(base.walls), 0, { deadline: nowMs() + Math.min(3000, evalLim / 2) })){
         if(ev.type === 'solution'){ const S = muTiling(ev.pieces); if(!sg.has(S.sig)){ sg.add(S.sig); pool0.push(S); } if(pool0.length >= set.pool) break; }
         else if(ev.type === 'timeout' || ev.type === 'budget-exceeded') break;
         if(nowMs() - t1 > 3000 || stop()) break;
@@ -249,14 +252,15 @@ function* makeUnique(job, given, run){
     return cands;
   }
   // pick up to n candidates: most rivals ruled out first, then different kinds / places, then near the differences
-  function pick(cands, n, salt){
+  function pick(cands, n, salt, ok){                                  // ok: the change keeps the target a solution (checked lazily)
     const sorted = cands.map((x, i) => ({ x, i, d: near(x.ch.key), h: ((i * 2654435761 + salt * 40503) >>> 0) % 997 }))
       .sort((a, b) => b.x.kills - a.x.kills || a.d - b.d || a.h - b.h).map(o => o.x);
-    const outp = [], usedType = new Map();
+    const outp = [], usedType = new Map(), bad = new Set(); let checks = 0;
     for(const pass of [0, 1]) for(const c of sorted){
       if(outp.length >= n) break;
-      if(outp.includes(c)) continue;
+      if(outp.includes(c) || bad.has(c)) continue;
       if(pass === 0 && (usedType.get(c.ch.type) || 0) >= 1) continue;
+      if(ok){ if(checks >= 60) break; checks++; if(!ok(c)){ bad.add(c); continue; } }   // e.g. Solitude: no second clue in a piece
       outp.push(c); usedType.set(c.ch.type, (usedType.get(c.ch.type) || 0) + 1);
     }
     return outp;
@@ -311,10 +315,11 @@ function* makeUnique(job, given, run){
       next.push({ pz, changes, T, rivals: uniq, kills: uniq.length });
     };
     let salt = 0;
+    const per = Math.max(set.branch, Math.ceil(set.width * set.branch / level.length));   // the level's tries, spread over its states
     for(const st of level){
       if(stopped) break;
       salt++;
-      for(const c of pick(keepCands(st.pz, st.T, st.rivals), set.branch, salt)){ yield* tryChild(st, c.ch, true); if(stopped) break; }
+      for(const c of pick(keepCands(st.pz, st.T, st.rivals), per, salt, c => muValid(muApply(st.pz, c.ch), job, st.T))){ yield* tryChild(st, c.ch, true); if(stopped) break; }
       if(cost === 1 && !stopped && st === level[0]) for(const ch of exploreCands(st.pz)){ yield* tryChild(st, ch, false); if(stopped) break; }
     }
     // keep the states with the fewest known rivals (closest to unique), different change sets

@@ -12,7 +12,8 @@
     wall. A version's "agreement" is the mean, over its inner edges, of the share of the known solutions that agree with its own
     solution there (1: every known solution has that edge the same way). Between versions of the same cost and the same adds,
     removes and modifies, the one with the highest agreement now comes first, instead of the one found first; it is the guess
-    closest to the puzzle the author meant. The level's states are also kept by agreement when they are as close to unique.
+    closest to the puzzle the author meant. (The level's states are not kept by
+    agreement: tried, it kept similar targets and lost versions, e.g. on a 4x4 board with two area numbers.)
     It comes after the kind of the changes on purpose: placed first (tried on the base-game test), it kept more edges where a clue
     was removed (91% against 89%) but where a clue was changed it beat the change back (the original puzzle again: 6 of 35 cases
     against 15): the known solutions follow the wrong clue, so a version that keeps it agrees with them more.
@@ -79,10 +80,6 @@ def patch(src, ind):
 """), ad("""  const known = new Map(pool0.map(S => [S.sig, S]));                  // v164: the puzzle's known solutions (more come from level 1)
   knownRef = known;
 """), 'known-ref')
-    src = rep(src, ad("""    next.sort((a, b) => a.kills - b.kills);
-"""), ad("""    for(const s of next) s.agree = agreeOf(s.T);                       // v165: as close to unique: the target closest to the known solutions
-    next.sort((a, b) => a.kills - b.kills || b.agree - a.agree);
-"""), 'level-sort')
     return src
 
 if __name__ == '__main__':

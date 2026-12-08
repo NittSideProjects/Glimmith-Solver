@@ -5,7 +5,9 @@
     tried as a first change like the modifies, and solved for real. Only a type with fewer roses than another type can take one
     (with one type on the board, that type): with equal counts, one more rose of a type makes the puzzle impossible. The tiles are
     ranked nearest to where the known solutions differ (where a piece is missing), then farthest from the roses of that type; at
-    most max(6, 2 * width) of them.
+    most max(6, 2 * width) of them. Not done: a set of roses, one of each type, added at once (tried on two base-game puzzles that
+    lost one rose of each type: the lost piece lies across several pieces of the known solutions, so no set placed from them made
+    the puzzle unique; finding the two tiles of the original roses is a search over hundreds of pairs).
   - The edges kept. The author's own solution is unknown, but the known solutions of the puzzle say, edge by edge, how often it is a
     wall. A version's "agreement" is the mean, over its inner edges, of the share of the known solutions that agree with its own
     solution there (1: every known solution has that edge the same way). Between versions of the same cost, the one with the

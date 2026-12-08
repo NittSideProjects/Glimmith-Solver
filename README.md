@@ -14,6 +14,18 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.24
+
+- **Make unique stays closer to the puzzle you meant** (core v164). Every version is built around one of the puzzle's solutions,
+  and a one-change fix (putting back a removed clue, for one) is only found around a solution that agrees with yours at that clue.
+  V1.1.23 used the first three solutions the solver found; a puzzle with hundreds of solutions rarely had the right one among them.
+  Now every known solution is tried at the first level, the most central first (the one that shares the most edges with the others,
+  the best guess of the author's), and the solutions that the non-unique one-change versions bring become new targets, round after
+  round (up to 64, at most a quarter of the search on the first level). On 195 base-game cases (dev/results/make_unique_v164.md):
+  a puzzle broken by one removed clue is fixed in one change in 56 of 61 cases (V1.1.23: 42 of 60), and the fix keeps 89% of the
+  original solution's edges on average (86%); runs take a little longer (mean 64 s, median 14 s; 53 s and 10 s).
+- No change to the dialog or its texts.
+
 ## V1.1.23
 
 - **Make unique** (core v163). After a "Not unique" verdict, the button "Make unique…" opens a dialog: the clue types the solver may

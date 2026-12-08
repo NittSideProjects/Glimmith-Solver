@@ -10,9 +10,12 @@
     the puzzle unique; finding the two tiles of the original roses is a search over hundreds of pairs).
   - The edges kept. The author's own solution is unknown, but the known solutions of the puzzle say, edge by edge, how often it is a
     wall. A version's "agreement" is the mean, over its inner edges, of the share of the known solutions that agree with its own
-    solution there (1: every known solution has that edge the same way). Between versions of the same cost, the one with the
-    highest agreement now comes first (then fewer adds, fewer removes, smaller modifies, found first, as before); it is the guess
+    solution there (1: every known solution has that edge the same way). Between versions of the same cost and the same adds,
+    removes and modifies, the one with the highest agreement now comes first, instead of the one found first; it is the guess
     closest to the puzzle the author meant. The level's states are also kept by agreement when they are as close to unique.
+    It comes after the kind of the changes on purpose: placed first (tried on the base-game test), it kept more edges where a clue
+    was removed (91% against 89%) but where a clue was changed it beat the change back (the original puzzle again: 6 of 35 cases
+    against 15): the known solutions follow the wrong clue, so a version that keeps it agrees with them more.
 The deduction itself is unchanged.
 Usage: python3 patch_core165.py <in.js> <out.js> [indent]"""
 import sys
@@ -48,7 +51,7 @@ def patch(src, ind):
 """), 'agree')
     src = rep(src, ad("""    const key = f => [f.cost, f.adds, f.removes, f.mag, f.order];
 """), ad("""    for(const f of found) f.agree = Math.round(1000 * agreeOf(f.solution)) / 1000;   // v165: against every solution known at the end
-    const key = f => [f.cost, -f.agree, f.adds, f.removes, f.mag, f.order];
+    const key = f => [f.cost, f.adds, f.removes, f.mag, -f.agree, f.order];
 """), 'key')
     src = rep(src, "list: found.map(f => ({ cost: f.cost, adds: f.adds, removes: f.removes, mag: f.mag, ms: f.ms, order: f.order })) };",
               "list: found.map(f => ({ cost: f.cost, agree: f.agree, adds: f.adds, removes: f.removes, mag: f.mag, ms: f.ms, order: f.order })) };", 'list')

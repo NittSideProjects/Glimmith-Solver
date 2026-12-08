@@ -47,7 +47,7 @@ for(let i = 0; made < N && tried < N * 40; i++){
   for(const ev of S.makeUnique(job, set)) if(ev && ev.type === 'mu-done') done = ev;
   runs++; whys[done.why] = (whys[done.why] || 0) + 1;
   if(!done){ fail('no mu-done', seed); continue; }
-  const key = f => [f.cost, f.agree === undefined ? 0 : -f.agree, f.adds, f.removes, f.mag, f.order];   // core v165: ties go to the highest agreement
+  const key = f => [f.cost, f.adds, f.removes, f.mag, f.agree === undefined ? 0 : -f.agree, f.order];   // core v165: then the highest agreement
   const lt = (a, b) => { const x = key(a), y = key(b); for(let k = 0; k < x.length; k++) if(x[k] !== y[k]) return x[k] < y[k]; return false; };
   if(done.found && (!done.least || !done.fastest || !done.slowest)) fail('missing role', seed);
   if(done.list) for(const f of done.list){

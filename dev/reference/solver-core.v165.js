@@ -11547,7 +11547,7 @@ function* makeUnique(job, given, run){
   };
   const out = done => {
     for(const f of found) f.agree = Math.round(1000 * agreeOf(f.solution)) / 1000;   // v165: against every solution known at the end
-    const key = f => [f.cost, -f.agree, f.adds, f.removes, f.mag, f.order];
+    const key = f => [f.cost, f.adds, f.removes, f.mag, -f.agree, f.order];
     const cmp = (a, b) => { const x = key(a), y = key(b); for(let i = 0; i < x.length; i++) if(x[i] !== y[i]) return x[i] - y[i]; return 0; };
     const least = found.slice().sort(cmp)[0] || null;
     const fastest = found.slice().sort((a, b) => a.ms - b.ms || cmp(a, b))[0] || null;

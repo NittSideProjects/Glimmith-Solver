@@ -76,9 +76,10 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
   the fewest changes is not always the true minimum (see `fuzz/fuzz_unique163.js`, which measures it on small boards). With
   Solitude, a new clue can only go in a piece without one, so most adds are ruled out and the search finds few versions.
 - Done: every known solution a target, most central first (V1.1.24, core v164; dev/results/make_unique_v164.md).
-- Open: roses cannot be added (a puzzle broken by a removed rose stays unfixed); Gemini removals often unfixed; two or three
-  removed clues are fixed with fewer changes than removed but the fix keeps only 75% of the original edges (the edges kept is
-  measured, not aimed at: a version could be ranked by it when its cost ties).
+- Done: roses can be added; ties go to the version closest to the known solutions (V1.1.25, core v165;
+  dev/results/make_unique_v165.md).
+- Open: a set of roses, one of each type, added at once (a puzzle that lost one rose of each type); Gemini removals often unfixed;
+  two or three removed clues are fixed with fewer changes than removed and keep only 76% of the original edges.
 - Planned for V1.2 by the author; it ships as V1.1.23 because the rewrite list is not done (CLAUDE.md).
 
 ## Two-piece Match: the wall budget (the author, 6 Dec 2026)

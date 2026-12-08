@@ -14,6 +14,18 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.25
+
+- **Make unique can add a rose** (core v165). Every piece holds one rose of each type on the board, so an added rose makes one
+  more piece: it is tried as a first change (like a modify) on the free tiles nearest to where the solutions differ. Only a type
+  with fewer roses than another can take one (with a single type, that type). A puzzle that lost a rose now gets it back in one
+  change. Not done: a set of roses, one of each type, added at once (dev/results/make_unique_v165.md).
+- **Ties go to the version closest to your puzzle.** Between versions with the same number and kinds of changes, the one whose
+  solution agrees most, edge by edge, with the puzzle's known solutions comes first (it was the one found first). On the 195
+  base-game cases the fewest-changes version is the original puzzle again in 24 cases (V1.1.24: 22), has the original solution in
+  34 (31), and keeps 88% of the original solution's edges on average (87%); it never needs more changes than in V1.1.24.
+- No change to the dialog or its texts.
+
 ## V1.1.24
 
 - **Make unique stays closer to the puzzle you meant** (core v164). Every version is built around one of the puzzle's solutions,

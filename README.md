@@ -14,6 +14,16 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.27
+
+- **Fix: the same size-limit bug in Mingle Shape** (core v167). After the Mismatch fix of V1.1.26, every rule that compares the
+  shapes or sizes of pieces was tested with finished pieces of 7 tiles (dev/tests/solver/test_mismatch166.js). Mingle Shape had the
+  same bug: two neighbouring finished pieces of one shape of 7 tiles or more went through, and only the final search saw it. Mingle
+  Area, Heterogeneous, Match, Gemini, Delta, polyomino clues, shape bans, the bank, Boxy, Non-boxy, Precision and Maximum were
+  already right. The fix is at the root: a finished piece now has its own shape, whatever its size, in what every rule reads
+  (it was "some shape of that size" above 6 tiles), so both rules say impossible at once.
+- No change to the page's texts.
+
 ## V1.1.26
 
 - **Fix: Mismatch now sees two finished pieces of the same shape, whatever their size** (core v166). Without a shape bank the

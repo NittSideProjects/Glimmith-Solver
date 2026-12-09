@@ -612,6 +612,7 @@
     <div id="solverResults"></div>
     <button id="stepsBtn" class="subtle" style="display:none; margin-top:12px;">Show the step-by-step reasoning</button>
     <button id="makeUniqueBtn" class="subtle" style="display:none; margin-top:12px;" title="Find versions of this puzzle that have exactly one solution">Make unique…</button>
+    <button id="partialMarksBtn" class="subtle" style="display:none; margin-top:12px;" title="Add a solve mark on every wall and link the solver proved, so the next solve starts from them">Partial to solve marks</button>
     <div class="stats" id="stepsStatus" style="display:none;"></div>
     <section class="steps-viewer" id="stepsViewer" tabindex="-1" aria-label="Step-by-step reasoning of the solver" hidden>
       <div class="steps-head">
@@ -13248,6 +13249,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   function renderPuzzle(){
     updateSizeArrows();                                                 // V1.1.5
     if(stepsCtx && stepsCtx.sig !== puzzleSig()) hideStepsUI();            // v47: the step view draws the puzzle: an edited puzzle closes it
+    if(partialSig && partialSig !== puzzleSig()) hidePartialMarks();        // V1.1.28: the proved edges belong to the puzzle as it was
     const cs = calcCellSize(puzzle.w, puzzle.h, 520, 14, 42);
     puzzleCellSize = cs;
     gridViewBox(puzzleSvg, cs, false);
@@ -14283,6 +14285,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     hideStepsUI(); stepTrace = [];                                // v47: the deduce run records its events for the step viewer
     clearDeduceOverlay();
     dedDrawnKeys = new Set(); dedShapeCells = new Set();
+    partialMarks = new Map(); hidePartialMarks();                       // V1.1.28
     document.getElementById('deduceLegend').hidden = false;
     document.getElementById('deduceSummary').textContent = '';
     lastNodes = 0;
@@ -14339,6 +14342,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
             break;
           case 'deduce':
             if(stepTrace) stepTrace.push(value);
+            if(partialMarks) partialMarks.set(value.spot.key, value.value === 'wall' ? 'wall' : 'link');      // V1.1.28: a proved edge
             st.open = value.open; st.walls = value.walls; st.links = value.links;
             if(!dedDrawnKeys.has(value.spot.key)){
               dedDrawnKeys.add(value.spot.key);
@@ -14406,6 +14410,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     if(outcome === 'exhausted' && solutions.length === 1) dedPaintFinalSolution(solutions[0], st.shapes);
 
     finishSolver(outcome, solutions, findAll);
+    if(outcome === 'cancelled' || ((outcome === 'exhausted' || outcome === 'cap-reached') && solutions.length >= 2)) offerPartialMarks();   // V1.1.28
     if(marksUsed && outcome !== 'cancelled')                             // V1.0.52
       setSolverStatus(document.getElementById('solverStatus').textContent + (marksUsed === 1 ? ` The solver considered your solve mark as true, if you were correct then this holds properly.` : ` The solver considered your ${marksUsed} solve marks as true, if you were correct then this holds properly.`));
     const finalMs = stage === 'final' ? searchNow() : 0;                 // V1.1.2: the time in exhaustive search only
@@ -14469,6 +14474,23 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   //   - core v47 tags every 'deduce' event with  via ('rule' | 'probe' | 'search'), cause, pass  and, on probes, the raw failed check (why)
   //   - the last step is not logic: it shows the tiling(s) the exact search found, with the edges the rules did not prove in purple
   let stepTrace = null, stepsCtx = null, stepsList = [], stepsIdx = 0, stepsTiling = 0, lastRunHints = null;
+  // V1.1.28: the edges the run proved (key -> 'wall' | 'link'), offered as solve marks after a cancelled or non-unique run
+  let partialMarks = null, partialSig = null;
+  function hidePartialMarks(){ partialSig = null; const b = document.getElementById('partialMarksBtn'); if(b) b.style.display = 'none'; }
+  function offerPartialMarks(){
+    if(!partialMarks) return;
+    let n = 0; for(const k of partialMarks.keys()) if(markSpotOk(k) && !solveMarks.has(k)) n++;
+    if(!n) return;
+    partialSig = puzzleSig();
+    const b = document.getElementById('partialMarksBtn'); if(b){ b.style.display = 'inline-block'; b.disabled = false; }
+  }
+  function applyPartialMarks(){
+    if(!partialMarks || partialSig !== puzzleSig()){ hidePartialMarks(); return; }
+    let n = 0;
+    for(const [k, t] of partialMarks) if(markSpotOk(k) && !solveMarks.has(k)){ solveMarks.set(k, t); n++; }
+    hidePartialMarks(); renderPuzzle(); scheduleSave();
+    setSolverStatus(document.getElementById('solverStatus').textContent + (n === 1 ? ' Added 1 solve mark from this solve.' : ` Added ${n} solve marks from this solve.`));
+  }
 
   function puzzleSig(){
     return JSON.stringify([puzzle.w, puzzle.h, puzzle.active, [...puzzle.walls], [...puzzle.roses], [...puzzle.polyominoes], [...puzzle.areaNumbers],
@@ -16407,6 +16429,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     };
     document.getElementById('solveModeBtn').addEventListener('click', () => setSolveMode(!solveMode));
     document.getElementById('clearSolveMarksBtn').addEventListener('click', () => { solveMarks = new Map(); renderPuzzle(); scheduleSave(); });
+    document.getElementById('partialMarksBtn').addEventListener('click', applyPartialMarks);     // V1.1.28
     document.getElementById('clearWallsBtn').addEventListener('click', () => {
       puzzle.walls = new Map();
       renderPuzzle(); scheduleSave();

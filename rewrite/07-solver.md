@@ -2,7 +2,7 @@
 
 The Solver panel: buttons, options, progress and the result after a solve.
 
-Left here: 3 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 44.
+Left here: 5 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 44.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -64,6 +64,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1319
 - what: text · #makeUniqueBtn
 - now: Make unique…
+- new: 
+
+### T1374
+- what: tooltip · #partialMarksBtn · Tooltip: shows when you hover over it.
+- now: Add a solve mark on every wall and link the solver proved, so the next solve starts from them
+- new: 
+
+### T1375
+- what: text · #partialMarksBtn
+- now: Partial to solve marks
 - new: 
 
 ### T0506

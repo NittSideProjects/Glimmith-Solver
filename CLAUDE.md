@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page editor and uniqueness solver for puzzles from the game *The Artisan of Glimmith*. The whole app (editor, solver, importer, UI) is one
-self-contained HTML file, `glimmith_solver_V1.1.27.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
+self-contained HTML file, `glimmith_solver_V1.1.28.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
 
 ## This repository is public: keep game and third-party data out
 
@@ -42,7 +42,7 @@ environment: two checks on the live solving animation).
 
 ## Architecture
 
-- **The page is the source of truth.** Inside `glimmith_solver_V1.1.27.html` the main `<script>` contains, in order: the `SOLVER CORE`
+- **The page is the source of truth.** Inside `glimmith_solver_V1.1.28.html` the main `<script>` contains, in order: the `SOLVER CORE`
   block (pure functions; its banner comment is the full core version history), the deduction solver (`deduceSolve`: propagation steps,
   probes, narrow per-edge searches, then an exact final search; for Match that final search is a SAT search since core v123,
   `satNew` / `satMatchCases`, every tiling it finds re-checked by the full rule checker), the import core (puzzle file, zip and workshop folder parsing), then the
@@ -50,7 +50,8 @@ environment: two checks on the live solving animation).
   each event is posted at once), and on the page thread where no worker can be made (jsdom: the page tests run that path;
   `tests/page/browser_test_worker_V1.0.51.js` checks the worker in a real Chromium). Since V1.0.52 the author's solve marks
   (`solveMarks`, walls / links he has checked, not part of the puzzle, never exported) go to the solver through `solverPuzzle()`:
-  anything that hands the puzzle to the solver must use it, not `puzzle`. Since V1.1.4 autosave uses the browser's own storage
+  anything that hands the puzzle to the solver must use it, not `puzzle`. Since V1.1.28 "Partial to solve marks" turns the edges a
+  cancelled or non-unique run proved (its 'deduce' events, `partialMarks`) into solve marks. Since V1.1.4 autosave uses the browser's own storage
   (`browserStorage()`: IndexedDB, else localStorage) when the page finds no `window.storage` (the page tests set their own).
   Since V1.1.23 (core v163) "Make unique" (`makeUnique` in the core, written in `dev/build/make_unique_core163.js` and inserted by
   `patch_core163.py`; the dialog `uniqueDialog` in the UI) runs in the same worker (`job.mode === 'unique'`). It is the one solver

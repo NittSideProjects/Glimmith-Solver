@@ -14,6 +14,17 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.28
+
+- **Partial to solve marks.** After a cancelled run (Cancel or the time limit) or a "Not unique" verdict, a button "Partial to
+  solve marks" adds a solve mark on every wall and link the solver proved during the run (the rule steps, the proofs by
+  contradiction and the "Checked by search" steps: each holds in every solution, given the solve marks already there), and says how
+  many. The next solve starts from them, so it does not prove them again. The tilings the search found are not used (they are
+  examples, not proofs). The button shows only when there is at least one new mark to add, and goes away when the puzzle is edited.
+  Solve marks are still never exported; "Clear solve marks" removes them all.
+- New texts on the rewrite list: the button, its tooltip and the message (4 texts).
+- Test: dev/tests/page/ui_test_partial_V1.1.28.js (Not unique and Cancel).
+
 ## V1.1.27
 
 - **Fix: the same size-limit bug in Mingle Shape** (core v167). After the Mismatch fix of V1.1.26, every rule that compares the

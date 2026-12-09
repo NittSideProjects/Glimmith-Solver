@@ -2,7 +2,7 @@
 
 Messages that are not tied to one place on the page.
 
-Left here: 52 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 3.
+Left here: 54 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 3.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -10,6 +10,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · resizeSide · Built by the page while it runs, so it only shows in some situations.
 - now: Wait for the solver to finish (or cancel it) first
 - new: =
+
+### T1376
+- what: message · applyPartialMarks · Built by the page while it runs, so it only shows in some situations.
+- now: Added 1 solve mark from this solve.
+- new: 
+
+### T1377
+- what: message · applyPartialMarks · Built by the page while it runs, so it only shows in some situations.
+- now: Added {1} solve marks from this solve.
+- new: 
 
 ### T1281
 - what: message · showFileSolution · Built by the page while it runs, so it only shows in some situations.

@@ -14,6 +14,16 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.26
+
+- **Fix: Mismatch now sees two finished pieces of the same shape, whatever their size** (core v166). Without a shape bank the
+  solver lists the possible shapes of a group only up to 6 tiles; a bigger finished piece was never compared with the others, so
+  on a 17x16 Mismatch puzzle a step closed a second 7-tile piece of a shape another finished piece already had, and the step by
+  step went on. Now two finished pieces of one shape make the puzzle impossible at once ("a piece has no shape left that the other
+  pieces do not already use", both pieces ringed). The final search was not affected (it checks every piece it places).
+  Test: dev/tests/solver/test_mismatch166.js.
+- No change to the page's texts.
+
 ## V1.1.25
 
 - **Make unique can add a rose** (core v165). Every piece holds one rose of each type on the board, so an added rose makes one

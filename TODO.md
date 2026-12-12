@@ -61,6 +61,9 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
 - **No example yet:** "Wall budget of a closed in area" (region-budget, core v168, V1.1.29): a closed-in area of two pieces (two
   roses) where two walls already touch its border: every other edge touching the border is a link (the test board of
   dev/tests/solver/test_regionbudget168.js is a start). Its card is on the review page.
+- **No example yet:** "Wall ends on each border of a closed in area" (region-ends, core v170, V1.1.32): a closed-in area of at most
+  two pieces with a hole (a missing tile) where two walls already touch its outside, so every other edge touching the outside is a
+  link (case 1 of dev/tests/solver/test_regionends170.js). Its card is on the review page.
 - **No example yet:** "Two colors in a closed in area" (region-colour, core v169, V1.1.31): a closed-in area of at most two pieces
   (e.g. 4x4 with a Minimum of 7) where a wall turns at an inner corner, so the two other edges there are links (case 1 of
   dev/tests/solver/test_regioncolour169.js). Its card is on the review page.

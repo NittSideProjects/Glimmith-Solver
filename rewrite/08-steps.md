@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 24 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
+Left here: 26 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -254,6 +254,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1380
 - what: message · STEP_INFO › region-budget · Title or explanation of a step in the step-by-step view.
 - now: This area is closed in by walls, and we know the most pieces it can hold. Inside it, the walls touching its border or branching add up to at most 2*(amount of pieces - 1), as in the wall budget of the whole board. Putting a wall here would go over that total, so it must be a link.
+- new: 
+
+### T1386
+- what: message · STEP_INFO › region-ends · Title or explanation of a step in the step-by-step view.
+- now: Wall ends on each border of a closed in area
+- new: 
+
+### T1387
+- what: message · STEP_INFO › region-ends · Title or explanation of a step in the step-by-step view.
+- now: This area is closed in by walls and holds at most two pieces. Going round one of its borders (its outside, or a hole in it), the tiles change piece at each wall touching that border, so an even number of walls touch it. A border that no wall touches lies inside one piece and adds nothing to the wall budget, so each border is touched by no wall or by exactly two. This border is already touched by two walls, so a wall here would be a third: it must be a link.
 - new: 
 
 ### T1383

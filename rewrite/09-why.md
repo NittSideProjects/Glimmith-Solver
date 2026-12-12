@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 10 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
+Left here: 11 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -514,6 +514,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1382
 - what: message · WHY_TEXT › region-colour · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: this closed in area holds at most two pieces, and coloring them with two colors fails: a wall branches or stops inside it, or groups known apart go round in an odd ring
+- new: 
+
+### T1385
+- what: message · WHY_TEXT › region-ends · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: this closed in area holds at most two pieces, so each of its borders (the outside, or a hole) is touched by no wall or by exactly two, and here one has more
 - new: 
 
 ### T0413

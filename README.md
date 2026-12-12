@@ -14,6 +14,19 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.32
+
+- **Areas of two pieces with a hole: each border has no wall end or two** (core v170). An area closed in by walls can have holes
+  (inactive tiles, or a part closed in by walls). The wall budget of V1.1.29 counts each border (the outside and each hole), so
+  one hole lets an area of two pieces have 4 wall ends, and two walls already touching its outside left 2 more: nothing was decided.
+  With at most two pieces, going round a border the tiles change piece at each wall that touches it, so an even number of walls touch
+  each border, and a border that no wall touches lies inside one piece and adds nothing to the budget. So each border has no wall end
+  or exactly two (new step "Wall ends on each border of a closed in area"): with two, every other edge touching that border is a
+  link; more than two is impossible. On the author's 15x15 puzzle (a 5x5 area with a missing tile in it, Minimum 11) the solver
+  found nothing in 60 s before; it now finds the 14 border links at once and solves it in under 2 s.
+- New texts on the rewrite list: the step's title, its explanation and its reason (3 texts). Its card is on the example review page
+  (no example yet).
+
 ## V1.1.31
 
 - **Areas of very few pieces: two colours and no lone corner walls** (core v169). The wall budget of V1.1.29 only counts walls; in

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// V1.1.34: a cancelled "Find all solutions" run shows every solution it found: two large cards, then a "Show more" button that adds
-// the others 12 at a time. Real browser (Playwright + Chromium), synthetic board (12x6, Mismatch and Boxy: many tilings; cancelled 250 ms into the final search).
-//   node tests/page/browser_test_moresols_V1.1.34.js [page.html]
+// V1.1.35: a cancelled "Find all solutions" run shows its solutions as the 200 cap does (small cards, "Solution 1", ...), the
+// only difference a "Show more" button under the first two that shows all the others. Real browser (Playwright + Chromium), synthetic board (12x6, Mismatch and Boxy: many tilings; cancelled 250 ms into the final search).
+//   node tests/page/browser_test_moresols_V1.1.35.js [page.html]
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os');
 const { chromium } = require('playwright');
@@ -26,17 +26,20 @@ fs.writeFileSync(f, JSON.stringify({ format: 'glimmith-puzzle', version: 1, puzz
     const cards = () => p.evaluate(() => document.querySelectorAll('#solverResults .solution-card').length);
     const btn = () => p.evaluate(() => { const x = document.querySelector('#solverResults .more-solutions-btn'); return x ? x.textContent : null; });
     check(n > 2, 'the cancelled run found more than 2 solutions', st);
-    check(await cards() === 2 && (await btn() || '') === `Show ${Math.min(12, n - 2)} more (${n - 2} left)`, 'two cards, then a Show more button', { cards: await cards(), btn: await btn() });
+    const sizes = () => p.evaluate(() => [...document.querySelectorAll('#solverResults .solution-card svg')].map(x => Math.round(Math.max(+x.getAttribute('width'), +x.getAttribute('height')))));
+    check(await cards() === 2 && (await btn() || '') === `Show ${n - 2} more`, 'two cards, then a Show more button', { cards: await cards(), btn: await btn() });
+    const pos = await p.evaluate(() => { const c = document.querySelectorAll('#solverResults .solution-card'), r = document.querySelector('#solverResults .more-solutions-row');
+      return { below: r.getBoundingClientRect().top >= c[1].getBoundingClientRect().bottom - 1, last: document.getElementById('solverResults').lastElementChild === r }; });
+    check(pos.below && pos.last, 'the button is under the first two', pos);
+    const s2 = await sizes();
     await p.click('#solverResults .more-solutions-btn');
-    check(await cards() === Math.min(n, 14), 'one click adds up to 12 cards', await cards());
-    const last = await p.evaluate(() => { const r = document.getElementById('solverResults'); return r.lastElementChild.classList.contains('more-solutions-btn'); });
-    check(n <= 14 ? !await btn() : last, 'the button stays after the cards (gone when none is left)');
-    for(let i = 0; i < 30 && await btn(); i++) await p.click('#solverResults .more-solutions-btn');
-    check(await cards() === n && await btn() === null, 'every solution shown, then no button', { cards: await cards(), n });
+    check(await cards() === n && await btn() === null, 'one click shows every solution, the button goes', { cards: await cards(), n });
     const labels = await p.evaluate(() => [...document.querySelectorAll('#solverResults .solution-label')].map(x => x.textContent));
-    check(labels.every((t, i) => t === `Partial result ${i + 1}`), 'numbered in order');
+    check(labels.every((t, i) => t === `Solution ${i + 1}`), 'labelled Solution 1, 2, ... as the 200 cap view', labels.slice(0, 3));
+    const all = await sizes();
+    check(all.length === n && all.every(v => v === all[0]) && s2[0] === all[0], 'every card the same small size, the first two too', all.slice(0, 4));
     check(!errors.length, 'no page errors', errors);
   } finally { await b.close(); }
-  console.log(`\nmore solutions V1.1.34 browser: ${pass} passed, ${fail} failed`);
+  console.log(`\nmore solutions V1.1.35 browser: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();

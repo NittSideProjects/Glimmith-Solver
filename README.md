@@ -14,6 +14,12 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.35
+
+- **A cancelled run shows its solutions as the 200 cap does**: small cards "Solution 1", "Solution 2", ..., the only difference
+  being a "Show more" button under the first two that shows all the others (instead of V1.1.34's large cards and 12 at a time).
+- The rewrite list: the button's text changed ("Show {1} more"), its tooltip too.
+
 ## V1.1.34
 
 - **A cancelled run shows every solution it found.** The first two stay large as before; a "Show more" button after them adds the

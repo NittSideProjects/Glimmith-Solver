@@ -14164,23 +14164,20 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     document.getElementById('solverResults').appendChild(wrap);
   }
   function setSolverStatus(text){ document.getElementById('solverStatus').textContent = text; }
-  // V1.1.34: a cancelled run's other solutions, on request: each click adds the next 12 as small cards, the button stays after them
-  const MORE_SOLUTIONS_STEP = 12;
+  // V1.1.35: a cancelled run's other solutions, under the first two: one click shows them all, as the 200 cap does
   function addMoreSolutionsButton(solutions, from){
     const box = document.getElementById('solverResults');
+    const row = document.createElement('div');
+    row.className = 'more-solutions-row'; row.style.flexBasis = '100%';               // a line of its own, under the first two
     const b = document.createElement('button');
-    b.classList.add('subtle', 'more-solutions-btn'); b.style.alignSelf = 'center';
-    b.title = 'Show the next solutions this run found before it was cancelled';
-    const label = () => { const left = solutions.length - from; b.textContent = `Show ${Math.min(MORE_SOLUTIONS_STEP, left)} more (${left} left)`; };
-    label();
+    b.classList.add('subtle', 'more-solutions-btn');
+    b.title = 'Show the other solutions this run found before it was cancelled';
+    b.textContent = `Show ${solutions.length - from} more`;
     b.addEventListener('click', () => {
-      const to = Math.min(solutions.length, from + MORE_SOLUTIONS_STEP);
-      for(let i = from; i < to; i++) addSolutionCard(solutions[i], `Partial result ${i+1}`, 220);
-      from = to;
-      if(from >= solutions.length){ b.remove(); return; }
-      box.appendChild(b); label();                                       // after the cards just added
+      row.remove();
+      for(let i = from; i < solutions.length; i++) addSolutionCard(solutions[i], `Solution ${i+1}`, 220);
     });
-    box.appendChild(b);
+    row.appendChild(b); box.appendChild(row);
   }
 
   // ---------------- SOLVER LIMITS + PROGRESS ----------------
@@ -14611,8 +14608,12 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     const underLimits = '', assuming = '';
     if(outcome === 'cancelled'){
       setSolverStatus(`Cancelled after ${lastNodes.toLocaleString()} nodes${pctNote()}. ${solutions.length} solution(s) found so far.`);
-      solutions.slice(0,2).forEach((p,i) => addSolutionCard(p, `Partial result ${i+1}`, 420));
-      if(solutions.length > 2) addMoreSolutionsButton(solutions, 2);        // V1.1.34: the others, 12 at a time
+      if(solutions.length > 2){                                          // V1.1.35: as the 200 cap shows them, the others behind a button
+        solutions.slice(0,2).forEach((p,i) => addSolutionCard(p, `Solution ${i+1}`, 220));
+        addMoreSolutionsButton(solutions, 2);
+        return;
+      }
+      solutions.forEach((p,i) => addSolutionCard(p, `Partial result ${i+1}`, 420));
       return;
     }
     if(solutions.length === 0){

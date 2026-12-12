@@ -13,17 +13,17 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T1388
 - what: tooltip · addMoreSolutionsButton · Tooltip: shows when you hover over it.
-- now: Show the next solutions this run found before it was cancelled
+- now: Show the other solutions this run found before it was cancelled
 - new: 
 
-### T1389
-- what: message · label · Built by the page while it runs, so it only shows in some situations.
-- now: Show {1} more ({2} left)
-- new: 
-
-### T0529
+### T1390
 - what: message · addMoreSolutionsButton · Built by the page while it runs, so it only shows in some situations.
-- now: Partial result {1}
+- now: Show {1} more
+- new: 
+
+### T0548
+- what: message · addMoreSolutionsButton · Built by the page while it runs, so it only shows in some situations.
+- now: Solution {1}
 - new: =
 
 ### T1376

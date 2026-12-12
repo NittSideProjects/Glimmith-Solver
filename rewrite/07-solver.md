@@ -157,6 +157,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - now: Cancelled after {1} nodes{2}. {3} solution(s) found so far.
 - new: =
 
+### T0529
+- what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
+- now: Partial result {1}
+- new: =
+
 ### T0534
 - what: message · note · Built by the page while it runs, so it only shows in some situations.
 - now: (No connected region of the required size exists in the grid, or every one of them contains a banned shape.)
@@ -215,11 +220,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0547
 - what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
 - now: Not unique, {1} distinct tilings found{2}.{3}
-- new: =
-
-### T0548
-- what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
-- now: Solution {1}
 - new: =
 
 ### T1280

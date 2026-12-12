@@ -61,6 +61,9 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
 - **No example yet:** "Wall budget of a closed in area" (region-budget, core v168, V1.1.29): a closed-in area of two pieces (two
   roses) where two walls already touch its border: every other edge touching the border is a link (the test board of
   dev/tests/solver/test_regionbudget168.js is a start). Its card is on the review page.
+- **No example yet:** "Two colors in a closed in area" (region-colour, core v169, V1.1.31): a closed-in area of at most two pieces
+  (e.g. 4x4 with a Minimum of 7) where a wall turns at an inner corner, so the two other edges there are links (case 1 of
+  dev/tests/solver/test_regioncolour169.js). Its card is on the review page.
 - **No example yet:** "Grouping the roses" (rose-join, core v156, V1.1.17): rose groups that are together in every way of
   splitting the roses into pieces with one rose of each type, e.g. a group with all types but one whose only possible partner is a
   lone rose of that type far away (a far link).

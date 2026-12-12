@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 22 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
+Left here: 24 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -254,6 +254,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1380
 - what: message · STEP_INFO › region-budget · Title or explanation of a step in the step-by-step view.
 - now: This area is closed in by walls, and we know the most pieces it can hold. Inside it, the walls touching its border or branching add up to at most 2*(amount of pieces - 1), as in the wall budget of the whole board. Putting a wall here would go over that total, so it must be a link.
+- new: 
+
+### T1383
+- what: message · STEP_INFO › region-colour · Title or explanation of a step in the step-by-step view.
+- now: Two colors in a closed in area
+- new: 
+
+### T1384
+- what: message · STEP_INFO › region-colour · Title or explanation of a step in the step-by-step view.
+- now: This area is closed in by walls and holds at most two pieces (or three). Give each piece a color: tiles known to be in different pieces have different colors. With two colors, two tiles apart from the same tile share a color and are one piece, and tiles of different colors are different pieces; a corner inside the area has no wall or two, as a wall never stops, branches or crosses another one inside it. With three, a tile apart from two tiles that are apart from each other has the third color.
 - new: 
 
 ### T0614

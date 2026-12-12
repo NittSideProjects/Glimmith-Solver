@@ -1,4 +1,4 @@
-// v168: the wall budget of each area closed in by walls (region-budget), against planted tilings.
+// v168: the wall budget of each area closed in by walls (region-budget), against planted tilings; v169: its two colours (region-colour).
 // A random tiling is planted; its pieces are put together in clusters, and plain walls are drawn between the clusters, so the board is
 // cut into areas closed in by walls that hold a few pieces each. Clues read off the tiling: one rose or one empty compass per piece
 // (Solitude), area numbers, or none. So the planted tiling is always a solution, and every deduction (rules and probes) must agree
@@ -7,7 +7,7 @@
 const L = require('../fuzzlib.js'), O = require('../oracle.js'), S = L.S;
 const N = +process.argv[2] || 300, seed0 = +process.argv[3] || 1;
 const PAGE = { testMs: 100, restart: 'continue', order: 'clues', focusMode: 'near', nearShare: 0.4, useWitness: true, exact: 'edge', stopAtTwo: true, nodeBudget: 300000, edgeSteps: true, noScan: true };
-let ran = 0, bad = 0, checked = 0, fired = 0, firedBoards = 0, orc = 0; const dist = [0, 0, 0];
+let ran = 0, bad = 0, checked = 0, fired = 0, firedC = 0, firedBoards = 0, orc = 0; const dist = [0, 0, 0];
 for(let i = 0; i < N; i++){
   const seed = seed0 * 100000 + i, R = L.rng(seed + 11), pick = n => Math.floor(R() * n);
   const small = i % 2 === 1, w = small ? 3 + pick(3) : 4 + pick(4), h = small ? 3 + pick(2) : 4 + pick(4);
@@ -34,6 +34,7 @@ for(let i = 0; i < N; i++){
   });
   if(mode === 1) rules.solitude = true;
   if(mode === 3 && R() < 0.5) rules.max = Math.max(...P0.planted.map(p => p.length));
+  if(mode === 3 && R() < 0.5) rules.min = Math.min(...P0.planted.map(p => p.length));   // v169: a Minimum bounds the pieces of each area
   const Q = { puzzle: Object.assign({}, P0.puzzle, { walls, roses, compasses, areaNumbers: areas, polyominoes: new Map(), palisades: new Map(), watchtowers: new Map() }), bank: [], rules };
   let ctx; try { ctx = S.buildSolverContext(Q.puzzle, Q.bank, Q.rules, { maxRegions: null, maxRegionSize: null }, []); } catch(e){ continue; }
   ran++; let sol = 0, solOk = true, budget = false, early = false, f0 = fired;
@@ -48,6 +49,7 @@ for(let i = 0; i < N; i++){
       }
       if(ev.type !== 'deduce' || ev.via === 'search') continue;
       if(ev.rule === 'region-budget' || ev.why === 'region-budget' || ev.cause === 'region-budget') fired++;
+      if(ev.rule === 'region-colour' || ev.why === 'region-colour') firedC++;
       const m = /^([vh]):(\d+),(\d+)$/.exec(ev.spot.key); const c = +m[2], r = +m[3];
       const a = at(c, r), b = m[1] === 'v' ? at(c + 1, r) : at(c, r + 1); if(a === undefined || b === undefined) continue;
       checked++;
@@ -71,5 +73,5 @@ for(let i = 0; i < N; i++){
   }
   if(sol === 1 && !solOk){ bad++; console.log('UNIQUE BUT NOT THE PLANTED TILING seed', seed, 'mode', mode); }
 }
-console.log(`fuzz_regionbudget168: ${ran} planted boards (solutions 0/1/2+: ${dist.join('/')}), deductions checked ${checked}, region-budget steps ${fired} on ${firedBoards} boards, oracle boards ${orc}, wrong ${bad}`);
+console.log(`fuzz_regionbudget168: ${ran} planted boards (solutions 0/1/2+: ${dist.join('/')}), deductions checked ${checked}, region-budget steps ${fired} on ${firedBoards} boards, region-colour steps ${firedC} (v169), oracle boards ${orc}, wrong ${bad}`);
 process.exit(bad ? 1 : 0);

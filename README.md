@@ -14,6 +14,23 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.31
+
+- **Areas of very few pieces: two colours and no lone corner walls** (core v169). The wall budget of V1.1.29 only counts walls; in
+  an area closed in by walls that holds at most two pieces (e.g. 24 tiles with a Minimum of 11) much more is known, and the solver
+  now uses it (new step "Two colors in a closed in area"):
+  * each tile has one of two colours (its piece): two groups known apart from one same group are one piece, groups of different
+    colours are different pieces (links and walls where they touch), and an odd ring of groups apart is impossible;
+  * every inner corner of the area (four tiles of the area round it) has no wall or two: a wall never stops, branches or crosses
+    another one inside the area. So two walls at an inner corner make its two other edges links.
+  For an area of at most three pieces, the three-colour rule of "Color count" (a group apart from two groups that are apart from
+  each other is the third one). Both were only used before when the whole board had two or three pieces.
+  On 205 base-game puzzles: same verdicts, 43 more steps, time +1%.
+- New texts on the rewrite list: the step's title, its explanation and its reason (3 texts). Its card is on the example review page
+  (no example yet).
+- Tests: dev/tests/solver/test_regioncolour169.js, dev/fuzz/fuzz_regioncolour169.js (oracle, boards of at most 2 or 3 pieces); the
+  region-colour steps are also counted by fuzz_regionbudget168.js.
+
 ## V1.1.30
 
 - **Solve links by dragging over the tiles.** In Solve marks mode, hold the left button on a tile and drag across the tiles: each

@@ -2,7 +2,7 @@
 
 Width and height, the clear buttons, the grid itself and the key of what each key draws.
 
-Left here: 10 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 29.
+Left here: 11 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 29.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -80,6 +80,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: text · #solveHint
 - now: Solve marks: On a wall spot, either click or press L to put a wall/link. This new information WILL BE CONSIDERED TRUE by the solver and its check uniqueness. Use it to either prove obvious wrong path faster, or guide the solver with something you think is true.
 - new: Solve marks: On a wall spot, either click or press L to put a wall/link. This new information WILL BE CONSIDERED TRUE by the solver and it's check uniqueness. Use it to either prove obvious wrong path faster, or guide the solver with something you think is true.
+
+### T1381
+- what: text · #solveHint2
+- now: Hold the left button on a tile and drag across the tiles to put links between them. Hold the right button to take links off the same way.
+- new: 
 
 ### T0053
 - what: text · #puzzlePanel

@@ -5,15 +5,15 @@ rewrite page, https://claude.ai/artifact/8zkhz8jRG1qYJM5ET2k6e2 (private), not h
 Claude refreshes whenever it works on texts (`dev/tools/rewrites/repo.js`, see `dev/tools/rewrites/README.md`): they keep the
 answers in the repository and give the count below. A change made by hand in these files is lost at the next refresh.
 
-**Left before V1.2: 249** (247 to write, 2 to check again, 0 notes for Claude, 0 written but not on the page yet).
-Done: 756 of 1005. The rewrite page lists fewer: it leaves out the notes for Claude.
+**Left before V1.2: 250** (248 to write, 2 to check again, 0 notes for Claude, 0 written but not on the page yet).
+Done: 756 of 1006. The rewrite page lists fewer: it leaves out the notes for Claude.
 
 | Part of the page | To write | To check again | Notes | To put on the page | Done |
 |---|---|---|---|---|---|
 | [Top of the page](01-top.md) | 10 | 0 | 0 | 0 | 13 |
 | [Credits window](02-credits.md) | 0 | 0 | 0 | 0 | 4 |
 | [Puzzle list, import and export](03-library.md) | 0 | 0 | 0 | 0 | 114 |
-| [Grid size, tools and key](04-grid.md) | 10 | 0 | 0 | 0 | 29 |
+| [Grid size, tools and key](04-grid.md) | 11 | 0 | 0 | 0 | 29 |
 | [Shape editor, Shape Bank and Omits](05-shapes.md) | 0 | 0 | 0 | 0 | 19 |
 | [Rules](06-rules.md) | 0 | 0 | 0 | 0 | 42 |
 | [Solver](07-solver.md) | 5 | 1 | 0 | 0 | 44 |

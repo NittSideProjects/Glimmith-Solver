@@ -491,6 +491,7 @@
 
       <div class="stats" id="puzzleStats"></div>
       <div class="stats solve-hint" id="solveHint" hidden>Solve marks: On a wall spot, either click or press L to put a wall/link. This new information WILL BE CONSIDERED TRUE by the solver and its check uniqueness. Use it to either prove obvious wrong path faster, or guide the solver with something you think is true.</div>
+      <div class="stats solve-hint" id="solveHint2" hidden>Hold the left button on a tile and drag across the tiles to put links between them. Hold the right button to take links off the same way.</div>
 <div class="keys">
         <span><span class="swatch swatch-active"></span>active</span>
         <span><span class="swatch swatch-empty"></span>empty</span>
@@ -12998,6 +12999,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
   // V1.0.52: solve marks: walls / links the author has already checked. Not part of the puzzle (never exported); the solver takes them
   // as given (solverPuzzle). key 'v:c,r' / 'h:c,r' -> 'wall' | 'link'
   let solveMarks = new Map(), solveMode = false, paintingMarks = false, markPaintValue = null;
+  let cellLinkPaint = null;                                           // V1.1.30: { value: 'link' | null, c, r } while a tile drag is on
   function markSpotOk(key){                                           // a spot between two active tiles, with no puzzle wall on it
     const m = /^([vh]):(\d+),(\d+)$/.exec(key); if(!m) return false;
     const c = +m[2], r = +m[3], c2 = m[1] === 'v' ? c + 1 : c, r2 = m[1] === 'v' ? r : r + 1;
@@ -16228,7 +16230,11 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       const hit = hitTestPuzzle(x,y);
       if(!hit) return;
       if(solveMode){                                                     // V1.0.52: solve marks only; the puzzle itself is not edited
-        if(hit.type !== 'wall') return;
+        if(hit.type !== 'wall'){                                         // V1.1.30: a drag over the tiles puts links (left button) or takes them off (right)
+          if(e.button !== 0 && e.button !== 2) return;
+          cellLinkPaint = { value: e.button === 2 ? null : 'link', c: puzzle.active[hit.r][hit.c] ? hit.c : null, r: hit.r };
+          return;
+        }
         const key = `${hit.orient}:${hit.c},${hit.r}`;
         if(!markSpotOk(key)){ showToast(puzzle.walls.has(key) ? `This is already a wall/link in the puzzle` : `No solve mark exists in tiles, only on wall spots`); return; }
         markPaintValue = solveMarks.has(key) ? null : 'wall';
@@ -16265,6 +16271,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       updatePuzzleGhost(hit);
       ctrlHeld = e.ctrlKey; updatePocket();
 
+      if(cellLinkPaint){ if(cellLinkStep(x, y)) renderPuzzle(); return; }    // V1.1.30
       if(linkPaint){                                                     // V1.0.66: L held: every wall spot passed gets the same
         if(hit && hit.type === 'wall'){ wallDragOrient = hit.orient; if(applyLinkPaint(`${hit.orient}:${hit.c},${hit.r}`)) renderPuzzle(); }
         return;
@@ -16296,6 +16303,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       }
     });
 
+    puzzleSvg.addEventListener('contextmenu', e => { if(solveMode) e.preventDefault(); });   // V1.1.30: the right button drags links off
     puzzleSvg.addEventListener('pointerleave', () => { puzzleGhost.setAttribute('display','none'); lastPuzzleHit = null; resetNumberEntry(); updatePocket(); });
 
     shapeSvg.addEventListener('pointerdown', e => {
@@ -16328,6 +16336,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       if(paintingPuzzle){ paintingPuzzle = false; scheduleSave(); }
       if(paintingWalls){ paintingWalls = false; wallDragOrient = null; scheduleSave(); }
       if(paintingMarks){ paintingMarks = false; wallDragOrient = null; scheduleSave(); }
+      if(cellLinkPaint){ cellLinkPaint = null; scheduleSave(); }        // V1.1.30
       if(paintingShape){ paintingShape = false; scheduleSave(); }
     });
 
@@ -16474,6 +16483,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       solveMode = !!on;
       const b = document.getElementById('solveModeBtn'); b.setAttribute('aria-pressed', String(solveMode));
       document.getElementById('solveHint').hidden = !solveMode;
+      document.getElementById('solveHint2').hidden = !solveMode;                     // V1.1.30
       document.body.classList.toggle('solve-mode', solveMode);
     };
     document.getElementById('solveModeBtn').addEventListener('click', () => setSolveMode(!solveMode));
@@ -16521,6 +16531,26 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
     window.addEventListener('keyup', e => { if(e.key === 'Control'){ ctrlHeld = false; updatePocket(); }
       if(linkPaint && e.key.toLowerCase() === 'l'){ linkPaint = null; wallDragOrient = null; scheduleSave(); } });   // V1.0.66: the link drag ends
     window.addEventListener('blur', () => { if(linkPaint){ linkPaint = null; wallDragOrient = null; scheduleSave(); } });
+    window.addEventListener('blur', () => { if(cellLinkPaint){ cellLinkPaint = null; scheduleSave(); } });     // V1.1.30
+    // V1.1.30: the pointer is at (x, y) during a tile drag: a link mark (or none) on each wall spot between the last tile and this one,
+    // through the tiles on the way after a fast move; true = something changed
+    function cellLinkStep(x, y){
+      const P = cellLinkPaint, cs = puzzleCellSize, c = Math.floor(x / cs), r = Math.floor(y / cs);
+      if(c < 0 || r < 0 || c >= puzzle.w || r >= puzzle.h) return false;
+      if(!puzzle.active[r][c]){ P.c = null; return false; }                  // an inactive tile breaks the chain
+      if(P.c === null){ P.c = c; P.r = r; return false; }
+      let changed = false;
+      while(P.c !== c || P.r !== r){
+        const dc = c - P.c, dr = r - P.r, alongC = Math.abs(dc) >= Math.abs(dr);
+        const nc = alongC ? P.c + Math.sign(dc) : P.c, nr = alongC ? P.r : P.r + Math.sign(dr);
+        if(!puzzle.active[nr][nc]){ P.c = c; P.r = r; break; }
+        const key = alongC ? `v:${Math.min(nc, P.c)},${nr}` : `h:${nc},${Math.min(nr, P.r)}`;
+        if(P.value === null){ if(solveMarks.get(key) === 'link'){ solveMarks.delete(key); changed = true; } }
+        else if(!solveMarks.has(key) && markSpotOk(key)){ solveMarks.set(key, 'link'); changed = true; }
+        P.c = nc; P.r = nr;
+      }
+      return changed;
+    }
     // V1.0.66: one wall spot of a link drag: add a link where there is nothing yet, or remove a link (never touches walls or marks of
     // another kind, like the wall drag); true = something changed
     function applyLinkPaint(key){

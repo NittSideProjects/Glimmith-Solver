@@ -14,6 +14,15 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.30
+
+- **Solve links by dragging over the tiles.** In Solve marks mode, hold the left button on a tile and drag across the tiles: each
+  wall spot crossed between two tiles gets a link mark. Hold the right button to take link marks off the same way. A fast move
+  marks the tiles on the way; puzzle walls and wall marks are never replaced, and an inactive tile breaks the chain. The context
+  menu is off on the grid in Solve marks mode. Clicking or dragging on wall spots works as before.
+- One new text on the rewrite list (the hint line under the grid).
+- Test: dev/tests/page/browser_test_celldrag_V1.1.30.js (real Chromium).
+
 ## V1.1.29
 
 - **The wall budget of each closed-in area** (core v168). The wall budget ("Wall budget", euler-count) counted the walls of the whole

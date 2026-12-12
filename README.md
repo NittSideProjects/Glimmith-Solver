@@ -14,6 +14,22 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.29
+
+- **The wall budget of each closed-in area** (core v168). The wall budget ("Wall budget", euler-count) counted the walls of the whole
+  board: the walls touching the border plus the branching points add up to at most 2*(pieces - 1). The same count holds for any
+  area closed in by walls, with the most pieces that area can hold (roses or Solitude give it exactly; the sizes, Match, the
+  board's count and the groups inside it bound it). So an area of two pieces has a single wall line across it, from border to
+  border, and a trial wall that branches there fails at once. A wall that would go over an area's budget is a link (new step "Wall
+  budget of a closed in area"); an area over its budget is impossible. The step also runs inside the trials and the search, which
+  is where it saves the most time: a 10x10 test puzzle cut in four closed areas of two pieces each went from 69 s to 11 s.
+  On 205 base-game puzzles (every 6th of the campaign): same verdicts, the step used 303 times on 63 of them, total time about 5%
+  higher (the step's own cost, and a different solving order on a few puzzles).
+- New texts on the rewrite list: the step's title, its explanation and its reason (3 texts). Its card is on the example review page
+  (no example yet).
+- Tests: dev/tests/solver/test_regionbudget168.js, dev/fuzz/fuzz_regionbudget168.js (planted tilings cut into closed areas, and the
+  oracle on small boards).
+
 ## V1.1.28
 
 - **Partial to solve marks.** After a cancelled run (Cancel or the time limit) or a "Not unique" verdict, a button "Partial to

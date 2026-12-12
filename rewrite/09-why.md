@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 8 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
+Left here: 9 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -505,6 +505,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · WHY_TEXT › euler-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: the walls touching the border or branching already go over 2*(amount of pieces - 1), the most the number of pieces allows
 - new: [explain]
+
+### T1378
+- what: message · WHY_TEXT › region-budget · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: in this closed in area, the walls touching its border or branching already go over 2*(amount of pieces it holds - 1), the most its number of pieces allows
+- new: 
 
 ### T0413
 - what: message · WHY_TEXT › colour-count · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.

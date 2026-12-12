@@ -58,6 +58,9 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
   its card stays on the review page, marked off, until the author removes it).
 - **No example yet:** "Piece sizes from the board's area" (piece-sum, core v155, V1.1.16): no step of its own, only a reason;
   roses giving the piece count, known stamp sizes, and the last piece's size forcing growth or a wall.
+- **No example yet:** "Wall budget of a closed in area" (region-budget, core v168, V1.1.29): a closed-in area of two pieces (two
+  roses) where two walls already touch its border: every other edge touching the border is a link (the test board of
+  dev/tests/solver/test_regionbudget168.js is a start). Its card is on the review page.
 - **No example yet:** "Grouping the roses" (rose-join, core v156, V1.1.17): rose groups that are together in every way of
   splitting the roses into pieces with one rose of each type, e.g. a group with all types but one whose only possible partner is a
   lone rose of that type far away (a far link).

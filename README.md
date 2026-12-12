@@ -14,11 +14,17 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.37
+
+- **"Solutions found so far" counts the held-back solution too** (core v172). The final search announces a solution it holds back
+  for the step by step at once (event 'held'); the status line counts it, and a cancelled run keeps it.
+- **Make unique's clock always counts up**: its status line ("Searching: ... · 12.3s") is redrawn every 100 ms, not only when a
+  version gets solved.
+
 ## V1.1.36
 
 - **The final search's status line counts the solutions found so far** ("· 3 solutions found so far ·", after the edges left open).
-  In the normal run (stop at two) the first solution is held back for the steps until the search ends, so the count stays at 0
-  until then; with "Find all solutions" it counts every solution as it is found.
+  With "Find all solutions" it counts every solution as it is found (V1.1.37 counts the held-back one of a normal run too).
 - The rewrite list: that status line changed (you had kept it: it is back to check).
 
 ## V1.1.35

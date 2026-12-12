@@ -14565,7 +14565,7 @@ In the opposite manner, if a tile needs to be part of two compasses, mostly from
       } else {
         const fe = searchNow();
         const line = tracker.line(fe);
-        setSolverStatus(`Solver: final exact solve on the half-solved puzzle (${st.open} edges left open) · ${lim}${line ? line + ' · ' : ''}${lastNodes.toLocaleString()} nodes explored · ${(fe / 1000).toFixed(1)}s`);
+        setSolverStatus(`Solver: final exact solve on the half-solved puzzle (${st.open} edges left open) · ${solutions.length} solution${solutions.length === 1 ? '' : 's'} found so far · ${lim}${line ? line + ' · ' : ''}${lastNodes.toLocaleString()} nodes explored · ${(fe / 1000).toFixed(1)}s`);
         tracker.paintBar();
       }
       if(paintNow){ await nextPaint(); lastPaint = performance.now(); }

@@ -2,7 +2,7 @@
 
 The Solver panel: buttons, options, progress and the result after a solve.
 
-Left here: 5 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 43.
+Left here: 5 to write, 2 to check again, 0 notes, 0 to put on the page. Done: 42.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -119,7 +119,8 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 
 ### T0521
 - what: message · runDeduce · Built by the page while it runs, so it only shows in some situations.
-- now: Solver: final exact solve on the half-solved puzzle ({1} edges left open) · {2}{3}{4} nodes explored · {5}s
+- now: Solver: final exact solve on the half-solved puzzle ({1} edges left open) · {2} solution{3} found so far · {4}{5}{6} nodes explored · {7}s
+- was: Solver: final exact solve on the half-solved puzzle ({1} edges left open) · {2}{3}{4} nodes explored · {5}s
 - new: =
 
 ### T1232

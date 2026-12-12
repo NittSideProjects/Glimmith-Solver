@@ -14,6 +14,13 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.36
+
+- **The final search's status line counts the solutions found so far** ("· 3 solutions found so far ·", after the edges left open).
+  In the normal run (stop at two) the first solution is held back for the steps until the search ends, so the count stays at 0
+  until then; with "Find all solutions" it counts every solution as it is found.
+- The rewrite list: that status line changed (you had kept it: it is back to check).
+
 ## V1.1.35
 
 - **A cancelled run shows its solutions as the 200 cap does**: small cards "Solution 1", "Solution 2", ..., the only difference

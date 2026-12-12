@@ -14,6 +14,12 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.34
+
+- **A cancelled run shows every solution it found.** The first two stay large as before; a "Show more" button after them adds the
+  others, 12 at a time, as small cards, until none is left (scroll down to see them).
+- New texts on the rewrite list: the button and its tooltip (2 texts).
+
 ## V1.1.33
 
 - **"Find all solutions" keeps what it found** (core v171). Since V1.1.20 the tilings of the final search were held back until that

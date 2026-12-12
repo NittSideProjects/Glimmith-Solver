@@ -2,13 +2,28 @@
 
 Messages that are not tied to one place on the page.
 
-Left here: 54 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 3.
+Left here: 56 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 4.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
 ### T0801
 - what: message · resizeSide · Built by the page while it runs, so it only shows in some situations.
 - now: Wait for the solver to finish (or cancel it) first
+- new: =
+
+### T1388
+- what: tooltip · addMoreSolutionsButton · Tooltip: shows when you hover over it.
+- now: Show the next solutions this run found before it was cancelled
+- new: 
+
+### T1389
+- what: message · label · Built by the page while it runs, so it only shows in some situations.
+- now: Show {1} more ({2} left)
+- new: 
+
+### T0529
+- what: message · addMoreSolutionsButton · Built by the page while it runs, so it only shows in some situations.
+- now: Partial result {1}
 - new: =
 
 ### T1376

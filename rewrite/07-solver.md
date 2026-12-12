@@ -2,7 +2,7 @@
 
 The Solver panel: buttons, options, progress and the result after a solve.
 
-Left here: 5 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 44.
+Left here: 5 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 43.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -155,11 +155,6 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T0528
 - what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
 - now: Cancelled after {1} nodes{2}. {3} solution(s) found so far.
-- new: =
-
-### T0529
-- what: message · finishSolver · Built by the page while it runs, so it only shows in some situations.
-- now: Partial result {1}
 - new: =
 
 ### T0534

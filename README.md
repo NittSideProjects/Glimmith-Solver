@@ -14,6 +14,13 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.33
+
+- **"Find all solutions" keeps what it found** (core v171). Since V1.1.20 the tilings of the final search were held back until that
+  search ended (with one tiling, the steps that prove it come first). With "Find all solutions" the search goes on looking for every
+  tiling, so a run cancelled before it ended said "0 solution(s) found" even when it had found many. Each tiling is now given as soon
+  as it is found in that mode; the normal run (stop at two) is unchanged.
+
 ## V1.1.32
 
 - **Areas of two pieces with a hole: each border has no wall end or two** (core v170). An area closed in by walls can have holes

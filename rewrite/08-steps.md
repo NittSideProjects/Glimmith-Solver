@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 26 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
+Left here: 28 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -885,6 +885,16 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - what: message · STEP_INFO › cmp-excl · Title or explanation of a step in the step-by-step view.
 - now: Putting this tile in the compass piece breaks a rule, so it belongs to another piece.
 - new: =
+
+### T1391
+- what: message · STEP_INFO › cmp-full · Title or explanation of a step in the step-by-step view.
+- now: Compass side full
+- new: 
+
+### T1392
+- what: message · STEP_INFO › cmp-full · Title or explanation of a step in the step-by-step view.
+- now: This compass already has as many tiles on this side as its number asks for (none, for a 0). This tile is on that side, so it would be one too many: it is walled off.
+- new: 
 
 ### T0901
 - what: message · Built by the page while it runs, so it only shows in some situations.

@@ -14,6 +14,13 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.38
+
+- **A new step, "Compass side full"** (core v173, tag cmp-full). When a compass's piece already has as many tiles on one side as
+  the compass's number for that side (none, for a 0), every tile on that side next to it is walled off under this name. These walls
+  were made before too, but showed as "Already known" (a compass pair known apart from the start) or "Compass: reach"; only the name
+  changes, the same walls in the same order.
+
 ## V1.1.37
 
 - **"Solutions found so far" counts the held-back solution too** (core v172). The final search announces a solution it holds back

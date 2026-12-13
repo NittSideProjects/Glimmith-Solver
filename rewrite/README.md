@@ -5,8 +5,8 @@ rewrite page, https://claude.ai/artifact/8zkhz8jRG1qYJM5ET2k6e2 (private), not h
 Claude refreshes whenever it works on texts (`dev/tools/rewrites/repo.js`, see `dev/tools/rewrites/README.md`): they keep the
 answers in the repository and give the count below. A change made by hand in these files is lost at the next refresh.
 
-**Left before V1.2: 259** (256 to write, 3 to check again, 0 notes for Claude, 0 written but not on the page yet).
-Done: 755 of 1014. The rewrite page lists fewer: it leaves out the notes for Claude.
+**Left before V1.2: 261** (258 to write, 3 to check again, 0 notes for Claude, 0 written but not on the page yet).
+Done: 755 of 1016. The rewrite page lists fewer: it leaves out the notes for Claude.
 
 | Part of the page | To write | To check again | Notes | To put on the page | Done |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Done: 755 of 1014. The rewrite page lists fewer: it leaves out the notes for Cla
 | [Shape editor, Shape Bank and Omits](05-shapes.md) | 0 | 0 | 0 | 0 | 19 |
 | [Rules](06-rules.md) | 0 | 0 | 0 | 0 | 42 |
 | [Solver](07-solver.md) | 5 | 2 | 0 | 0 | 42 |
-| [Step-by-step reasoning](08-steps.md) | 26 | 1 | 0 | 0 | 264 |
+| [Step-by-step reasoning](08-steps.md) | 28 | 1 | 0 | 0 | 264 |
 | [Why something is impossible](09-why.md) | 11 | 0 | 0 | 0 | 107 |
 | [Rule explanations (bottom of the page)](10-footer.md) | 0 | 0 | 0 | 0 | 112 |
 | [Custom rules button](11-custom.md) | 0 | 0 | 0 | 0 | 3 |

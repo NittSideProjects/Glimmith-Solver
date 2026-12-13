@@ -202,7 +202,7 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 - new: 
 
 ### T1353
-- what: message · muRun · Built by the page while it runs, so it only shows in some situations.
+- what: message · muPaint · Built by the page while it runs, so it only shows in some situations.
 - now: Searching: {1} versions solved, {2} unique found{3} · {4}s
 - new: 
 

@@ -14,6 +14,17 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.40
+
+- **A new step, "Pieces on both sides of a size wall"** (core v175, tag rel-shape): the step of V1.1.39 without Boxy. For the two
+  groups beside a wall that compares sizes, the solver lists every piece each group can grow into (whole groups joined by open edges,
+  a size the walls and the rules allow, no wall inside, an allowed shape: the shape bank, banned shapes, stamps, Non-Boxy) and keeps
+  the pairs that fit together, as in V1.1.39, also with gemini (same shape) and delta (different shapes) walls between them. It only
+  lists what stays small (pieces of at most 12 tiles, at most 200 per group, 6000 pairs per wall, a work budget per call), so it
+  costs little where it does not help. On the 136 base game puzzles with such walls: same verdicts, the same total time (61.6 s
+  against 60.8 s), it decides edges in 72 of them, and 6 that needed the final search are now solved by the rules alone.
+  Test: `dev/fuzz/fuzz_relshape175.js` (planted boards).
+
 ## V1.1.39
 
 - **A new step, "Rectangles on both sides of a size wall"** (core v174, tag rel-place), for Boxy with walls that compare sizes

@@ -2,7 +2,7 @@
 
 Short reasons the solver gives. They show in the solver result ("Impossible: …") and inside step-by-step explanations ("this breaks: …").
 
-Left here: 12 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
+Left here: 13 to write, 0 to check again, 0 notes, 0 to put on the page. Done: 107.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -74,6 +74,11 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1393
 - what: message · WHY_TEXT › rel-place · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
 - now: no two rectangles fit on both sides of this wall that compares sizes, with the walls around them
+- new: 
+
+### T1397
+- what: message · WHY_TEXT › rel-shape · Reason shown after "Impossible:" in the solver result and inside step-by-step explanations.
+- now: no two pieces fit on both sides of this wall that compares sizes, with the walls around them
 - new: 
 
 ### T0336

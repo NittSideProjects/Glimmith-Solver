@@ -64,6 +64,8 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
 - **No example yet:** "Rectangles on both sides of a size wall" (rel-place, core v174, V1.1.39): Boxy with a Maximum and a
   difference wall whose sizes leave one rectangle pair (e.g. a diff 7 with a Maximum of 9 and a second size wall that rules out the
   other pairs). Its card is on the review page.
+- **No example yet:** "Pieces on both sides of a size wall" (rel-shape, core v175, V1.1.40): no Boxy, a wall that compares sizes
+  between two small closed-in spots (or a shape bank) where only one pair of shapes fits. Its card is on the review page.
 - **No example yet:** "Compass side full" (cmp-full, core v173, V1.1.38): a compass with n 1 whose piece already has the tile
   above it, so the tile above that one is walled off (case 1 of dev/tests/solver/test_cmpfull173.js). Its card is on the review page.
 - **No example yet:** "Wall ends on each border of a closed in area" (region-ends, core v170, V1.1.32): a closed-in area of at most

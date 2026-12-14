@@ -256,7 +256,7 @@
   "kind": "message",
   "where": "setSavedIndicator",
   "lines": [
-   15797
+   15983
   ],
   "text": "Saving…",
   "slots": [],
@@ -269,7 +269,7 @@
   "kind": "message",
   "where": "setSavedIndicator",
   "lines": [
-   15798
+   15984
   ],
   "text": "All changes saved",
   "slots": [],
@@ -282,7 +282,7 @@
   "kind": "message",
   "where": "setSavedIndicator",
   "lines": [
-   15799
+   15985
   ],
   "text": "Autosave unavailable",
   "slots": [],
@@ -295,7 +295,7 @@
   "kind": "message",
   "where": "paintThemeBtn",
   "lines": [
-   16860
+   17046
   ],
   "text": "Light mode",
   "slots": [],
@@ -308,7 +308,7 @@
   "kind": "message",
   "where": "paintThemeBtn",
   "lines": [
-   16860
+   17046
   ],
   "text": "Dark mode",
   "slots": [],
@@ -750,7 +750,7 @@
   "kind": "error message",
   "where": "importCellTokens",
   "lines": [
-   12806
+   12991
   ],
   "text": "row {1}: unreadable compass at column {2}",
   "slots": [
@@ -766,7 +766,7 @@
   "kind": "error message",
   "where": "importCellTokens",
   "lines": [
-   12812
+   12997
   ],
   "text": "row {1}: unreadable polyomino at column {2}",
   "slots": [
@@ -782,7 +782,7 @@
   "kind": "error message",
   "where": "importCellTokens",
   "lines": [
-   12820
+   13005
   ],
   "text": "row {1}: unreadable area number \"{2}\"",
   "slots": [
@@ -798,7 +798,7 @@
   "kind": "error message",
   "where": "importCellTokens",
   "lines": [
-   12830
+   13015
   ],
   "text": "row {1}: unknown cell code \"{2}\"",
   "slots": [
@@ -814,7 +814,7 @@
   "kind": "error message",
   "where": "importCellTokens",
   "lines": [
-   12833
+   13018
   ],
   "text": "row {1}: unexpected text after the last cell (\"{2}\")",
   "slots": [
@@ -830,7 +830,7 @@
   "kind": "error message",
   "where": "parsePuzzleFile",
   "lines": [
-   12839
+   13024
   ],
   "text": "not a puzzle file (first line is not \"VERSION 1\")",
   "slots": [],
@@ -843,7 +843,7 @@
   "kind": "message",
   "where": "parsePuzzleFile",
   "lines": [
-   12859
+   13044
   ],
   "text": "shape {1} is empty",
   "slots": [
@@ -858,7 +858,7 @@
   "kind": "message",
   "where": "parsePuzzleFile",
   "lines": [
-   12861
+   13046
   ],
   "text": "unknown header line \"{1}\" ignored",
   "slots": [
@@ -873,7 +873,7 @@
   "kind": "error message",
   "where": "parsePuzzleFile",
   "lines": [
-   12863
+   13048
   ],
   "text": "no PUZZLE section",
   "slots": [],
@@ -886,7 +886,7 @@
   "kind": "error message",
   "where": "parsePuzzleFile",
   "lines": [
-   12864
+   13049
   ],
   "text": "no DIMENSIONS line",
   "slots": [],
@@ -899,7 +899,7 @@
   "kind": "message",
   "where": "parsePuzzleFile",
   "lines": [
-   12865
+   13050
   ],
   "text": "the file has AREA_EQUALS together with AT_LEAST / AT_MOST",
   "slots": [],
@@ -912,7 +912,7 @@
   "kind": "error message",
   "where": "parsePuzzleFile",
   "lines": [
-   12868
+   13053
   ],
   "text": "the board has {1} lines, {2} expected",
   "slots": [
@@ -928,7 +928,7 @@
   "kind": "error message",
   "where": "parsePuzzleFile",
   "lines": [
-   12885
+   13070
   ],
   "text": "row {1}: unknown corner mark \"{2}\"",
   "slots": [
@@ -944,7 +944,7 @@
   "kind": "error message",
   "where": "parsePuzzleFile",
   "lines": [
-   12892
+   13077
   ],
   "text": "row {1}: unknown horizontal edge \"{2}\"",
   "slots": [
@@ -960,7 +960,7 @@
   "kind": "error message",
   "where": "parsePuzzleFile",
   "lines": [
-   12904
+   13089
   ],
   "text": "row {1}: unknown vertical edge \"{2}\"",
   "slots": [
@@ -976,7 +976,7 @@
   "kind": "error message",
   "where": "parsePuzzleFile",
   "lines": [
-   12919
+   13104
   ],
   "text": "row {1}: polyomino S{2} is not defined by a SHAPE line",
   "slots": [
@@ -992,7 +992,7 @@
   "kind": "message",
   "where": "parsePuzzleFile",
   "lines": [
-   12930
+   13115
   ],
   "text": "{1} edge mark(s) next to an empty tile ignored",
   "slots": [
@@ -1007,7 +1007,7 @@
   "kind": "message",
   "where": "parsePuzzleFile",
   "lines": [
-   12933
+   13118
   ],
   "text": "watchtower at corner {1} touches no tile, ignored",
   "slots": [
@@ -1022,7 +1022,7 @@
   "kind": "message",
   "where": "parsePuzzleFile",
   "lines": [
-   12938
+   13123
   ],
   "text": "SHAPE_BANK lists shape {1}, which is not defined",
   "slots": [
@@ -1037,7 +1037,7 @@
   "kind": "message",
   "where": "parsePuzzleFile",
   "lines": [
-   12962
+   13147
   ],
   "text": "SOLUTION section is cut short, ignored",
   "slots": [],
@@ -1050,8 +1050,8 @@
   "kind": "error message",
   "where": "str",
   "lines": [
-   12986,
-   12989
+   13171,
+   13174
   ],
   "text": "bad metadata",
   "slots": [],
@@ -1064,7 +1064,7 @@
   "kind": "error message",
   "where": "bits",
   "lines": [
-   13014
+   13199
   ],
   "text": "unexpected end of compressed data",
   "slots": [],
@@ -1077,7 +1077,7 @@
   "kind": "error message",
   "where": "decode",
   "lines": [
-   13032
+   13217
   ],
   "text": "bad Huffman code",
   "slots": [],
@@ -1090,8 +1090,8 @@
   "kind": "error message",
   "where": "inflateRawJS",
   "lines": [
-   13045,
-   13047
+   13230,
+   13232
   ],
   "text": "bad stored block",
   "slots": [],
@@ -1104,7 +1104,7 @@
   "kind": "error message",
   "where": "inflateRawJS",
   "lines": [
-   13068
+   13253
   ],
   "text": "bad lengths",
   "slots": [],
@@ -1117,7 +1117,7 @@
   "kind": "error message",
   "where": "inflateRawJS",
   "lines": [
-   13074
+   13259
   ],
   "text": "bad block type",
   "slots": [],
@@ -1130,7 +1130,7 @@
   "kind": "error message",
   "where": "inflateRawJS",
   "lines": [
-   13080
+   13265
   ],
   "text": "bad length symbol",
   "slots": [],
@@ -1143,7 +1143,7 @@
   "kind": "error message",
   "where": "inflateRawJS",
   "lines": [
-   13082
+   13267
   ],
   "text": "bad distance symbol",
   "slots": [],
@@ -1156,7 +1156,7 @@
   "kind": "error message",
   "where": "inflateRawJS",
   "lines": [
-   13084
+   13269
   ],
   "text": "distance too far back",
   "slots": [],
@@ -1169,7 +1169,7 @@
   "kind": "error message",
   "where": "readZip",
   "lines": [
-   13115
+   13300
   ],
   "text": "not a valid zip file (no end-of-archive record)",
   "slots": [],
@@ -1182,7 +1182,7 @@
   "kind": "error message",
   "where": "readZip",
   "lines": [
-   13118
+   13303
   ],
   "text": "zip64 archives are not supported",
   "slots": [],
@@ -1195,7 +1195,7 @@
   "kind": "error message",
   "where": "readZip",
   "lines": [
-   13121
+   13306
   ],
   "text": "damaged zip directory",
   "slots": [],
@@ -1208,7 +1208,7 @@
   "kind": "error message",
   "where": "readZip › getData",
   "lines": [
-   13130
+   13315
   ],
   "text": "{1} is encrypted",
   "slots": [
@@ -1223,7 +1223,7 @@
   "kind": "error message",
   "where": "readZip › getData",
   "lines": [
-   13131
+   13316
   ],
   "text": "damaged zip entry {1}",
   "slots": [
@@ -1238,7 +1238,7 @@
   "kind": "error message",
   "where": "readZip › getData",
   "lines": [
-   13136
+   13321
   ],
   "text": "{1}: unsupported zip compression method {2}",
   "slots": [
@@ -1254,7 +1254,7 @@
   "kind": "message",
   "where": "importExpand › message",
   "lines": [
-   13156
+   13341
   ],
   "text": "zip files nested too deeply, skipped",
   "slots": [],
@@ -1267,7 +1267,7 @@
   "kind": "message",
   "where": "collectPuzzles › message",
   "lines": [
-   13220
+   13405
   ],
   "text": "Duplicate puzzle got skipped",
   "slots": [],
@@ -1280,8 +1280,8 @@
   "kind": "message",
   "where": "fallback",
   "lines": [
-   13226,
-   16448
+   13411,
+   16634
   ],
   "text": "Imported puzzle",
   "slots": [],
@@ -1294,7 +1294,7 @@
   "kind": "message",
   "where": "collectPuzzles › message",
   "lines": [
-   13235
+   13420
   ],
   "text": "no readable puzzle found",
   "slots": [],
@@ -1307,7 +1307,7 @@
   "kind": "message",
   "where": "collectPuzzles › message",
   "lines": [
-   13235
+   13420
   ],
   "text": "no puzzle files found (expected text files starting with \"VERSION 1\")",
   "slots": [],
@@ -1320,7 +1320,7 @@
   "kind": "message",
   "where": "FILE_SOLUTION_LABEL",
   "lines": [
-   15934
+   16120
   ],
   "text": "The file's known solution",
   "slots": [],
@@ -1333,7 +1333,7 @@
   "kind": "message",
   "where": "library › items.name",
   "lines": [
-   15937
+   16123
   ],
   "text": "My puzzle",
   "slots": [],
@@ -1346,7 +1346,7 @@
   "kind": "message",
   "where": "STARTER_PUZZLES › name",
   "lines": [
-   16015
+   16201
   ],
   "text": "Example Puzzle Unique",
   "slots": [],
@@ -1359,7 +1359,7 @@
   "kind": "message",
   "where": "STARTER_PUZZLES › name",
   "lines": [
-   16015
+   16201
   ],
   "text": "Example Puzzle Non Unique",
   "slots": [],
@@ -1372,7 +1372,7 @@
   "kind": "message",
   "where": "item › name",
   "lines": [
-   16100
+   16286
   ],
   "text": "Puzzle {1}",
   "slots": [
@@ -1387,7 +1387,7 @@
   "kind": "message",
   "where": "newPuzzle",
   "lines": [
-   16106
+   16292
   ],
   "text": "New empty puzzle: {1}",
   "slots": [
@@ -1402,7 +1402,7 @@
   "kind": "message",
   "where": "renderLibrary",
   "lines": [
-   16123
+   16309
   ],
   "text": "by {1}",
   "slots": [
@@ -1417,7 +1417,7 @@
   "kind": "message",
   "where": "renderLibrary",
   "lines": [
-   16125
+   16311
   ],
   "text": "id {1}",
   "slots": [
@@ -1432,7 +1432,7 @@
   "kind": "message",
   "where": "renderLibrary",
   "lines": [
-   16126
+   16312
   ],
   "text": "the file's solution is stored",
   "slots": [],
@@ -1445,7 +1445,7 @@
   "kind": "message",
   "where": "renderLibrary",
   "lines": [
-   16126
+   16312
   ],
   "text": "no solution in the file",
   "slots": [],
@@ -1458,7 +1458,7 @@
   "kind": "message",
   "where": "renderLibrary",
   "lines": [
-   16127
+   16313
   ],
   "text": "{1} import note{2}: {3}",
   "slots": [
@@ -1475,8 +1475,8 @@
   "kind": "message",
   "where": "renderLibrary",
   "lines": [
-   16133,
-   16460
+   16319,
+   16646
   ],
   "text": "Delete",
   "slots": [],
@@ -1489,7 +1489,7 @@
   "kind": "message",
   "where": "join",
   "lines": [
-   16202
+   16388
   ],
   "text": "{1} and {2}",
   "slots": [
@@ -1505,7 +1505,7 @@
   "kind": "message",
   "where": "showAssumedRules",
   "lines": [
-   16205
+   16391
   ],
   "text": "those custom rules",
   "slots": [],
@@ -1518,7 +1518,7 @@
   "kind": "message",
   "where": "showAssumedRules",
   "lines": [
-   16205
+   16391
   ],
   "text": "that custom rule",
   "slots": [],
@@ -1531,7 +1531,7 @@
   "kind": "message",
   "where": "showAssumedRules",
   "lines": [
-   16205
+   16391
   ],
   "text": "“{1}” says {2} in its description, so we assumed it uses {3} and turned {4} on.",
   "slots": [
@@ -1549,7 +1549,7 @@
   "kind": "message",
   "where": "showAssumedRules",
   "lines": [
-   16208
+   16394
   ],
   "text": "{1} puzzles say a custom rule in their description, so we assumed they use it and turned it on:",
   "slots": [
@@ -1564,7 +1564,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16228
+   16414
   ],
   "text": "Reading…",
   "slots": [],
@@ -1577,7 +1577,7 @@
   "kind": "message",
   "where": "bits",
   "lines": [
-   16257
+   16443
   ],
   "text": "{1} puzzle{2} imported",
   "slots": [
@@ -1593,7 +1593,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16258
+   16444
   ],
   "text": "{1} already in the list",
   "slots": [
@@ -1608,7 +1608,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16260
+   16446
   ],
   "text": "{1} problem{2}",
   "slots": [
@@ -1624,7 +1624,7 @@
   "kind": "message",
   "where": "importFiles › text",
   "lines": [
-   16262
+   16448
   ],
   "text": "{1}: {2} switched on (named in its description)",
   "slots": [
@@ -1640,7 +1640,7 @@
   "kind": "message",
   "where": "importFiles › text",
   "lines": [
-   16263
+   16449
   ],
   "text": "No problems.",
   "slots": [],
@@ -1653,7 +1653,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16264
+   16450
   ],
   "text": "Import report: {1}",
   "slots": [
@@ -1668,7 +1668,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16266
+   16452
   ],
   "text": "Imported {1} puzzles",
   "slots": [
@@ -1683,7 +1683,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16266
+   16452
   ],
   "text": "Imported “{1}”",
   "slots": [
@@ -1698,7 +1698,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16266
+   16452
   ],
   "text": "Nothing new to import",
   "slots": [],
@@ -1711,7 +1711,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16268
+   16454
   ],
   "text": "Import failed",
   "slots": [],
@@ -1724,7 +1724,7 @@
   "kind": "message",
   "where": "importFiles",
   "lines": [
-   16270
+   16456
   ],
   "text": "Import puzzles…",
   "slots": [],
@@ -1737,7 +1737,7 @@
   "kind": "message",
   "where": "fastRender",
   "lines": [
-   16314
+   16500
   ],
   "text": "This fast import option exists to get all of the puzzles you made/downloaded in your game with a small setup.",
   "slots": [],
@@ -1750,7 +1750,7 @@
   "kind": "message",
   "where": "fastRun",
   "lines": [
-   16328
+   16514
   ],
   "text": "{1}: reading was not allowed",
   "slots": [
@@ -1765,8 +1765,8 @@
   "kind": "message",
   "where": "fastRun",
   "lines": [
-   16332,
-   16378
+   16518,
+   16564
   ],
   "text": "Fast import: nothing read",
   "slots": [],
@@ -1779,8 +1779,8 @@
   "kind": "message",
   "where": "fastRun",
   "lines": [
-   16332,
-   16378
+   16518,
+   16564
   ],
   "text": "The folders hold no puzzle files.",
   "slots": [],
@@ -1793,7 +1793,7 @@
   "kind": "message",
   "where": "attachFastImport",
   "lines": [
-   16372
+   16558
   ],
   "text": "glimmith-setup.bat",
   "slots": [],
@@ -1806,7 +1806,7 @@
   "kind": "message",
   "where": "attachFastImport",
   "lines": [
-   16373
+   16559
   ],
   "text": "glimmith-setup.sh",
   "slots": [],
@@ -1819,7 +1819,7 @@
   "kind": "message",
   "where": "normalizeState › error",
   "lines": [
-   16387
+   16573
   ],
   "text": "no puzzle in it",
   "slots": [],
@@ -1832,7 +1832,7 @@
   "kind": "message",
   "where": "normalizeState › error",
   "lines": [
-   16389
+   16575
   ],
   "text": "the grid size is not valid",
   "slots": [],
@@ -1845,7 +1845,7 @@
   "kind": "message",
   "where": "normalizeState › error",
   "lines": [
-   16390
+   16576
   ],
   "text": "the grid does not match its size",
   "slots": [],
@@ -1858,7 +1858,7 @@
   "kind": "message",
   "where": "normalizeState › error",
   "lines": [
-   16409
+   16595
   ],
   "text": "a clue in the puzzle isn't valid",
   "slots": [],
@@ -1871,7 +1871,7 @@
   "kind": "message",
   "where": "exportPuzzles",
   "lines": [
-   16430
+   16616
   ],
   "text": "Nothing to export",
   "slots": [],
@@ -1884,7 +1884,7 @@
   "kind": "message",
   "where": "exportPuzzles",
   "lines": [
-   16433
+   16619
   ],
   "text": "Exported “{1}”",
   "slots": [
@@ -1899,7 +1899,7 @@
   "kind": "message",
   "where": "exportPuzzles",
   "lines": [
-   16433
+   16619
   ],
   "text": "Exported {1} puzzles",
   "slots": [
@@ -1914,7 +1914,7 @@
   "kind": "message",
   "where": "exportPuzzles",
   "lines": [
-   16434
+   16620
   ],
   "text": "Export failed: {1}",
   "slots": [
@@ -1929,7 +1929,7 @@
   "kind": "message",
   "where": "readOwnExport › message",
   "lines": [
-   16442
+   16628
   ],
   "text": "this file was saved by a version of the editor not supported yet. Please verify the import went well",
   "slots": [],
@@ -1942,7 +1942,7 @@
   "kind": "message",
   "where": "readOwnExport › message",
   "lines": [
-   16443
+   16629
   ],
   "text": "the file holds no puzzles",
   "slots": [],
@@ -1955,7 +1955,7 @@
   "kind": "message",
   "where": "deleteActivePuzzle",
   "lines": [
-   16458
+   16644
   ],
   "text": "Click again to delete",
   "slots": [],
@@ -2410,8 +2410,8 @@
   "kind": "message",
   "where": "attachEvents",
   "lines": [
-   16515,
-   16660
+   16701,
+   16846
   ],
   "text": "This is already a wall/link in the puzzle",
   "slots": [],
@@ -2424,8 +2424,8 @@
   "kind": "message",
   "where": "attachEvents",
   "lines": [
-   16515,
-   16660
+   16701,
+   16846
   ],
   "text": "No solve mark exists in tiles, only on wall spots",
   "slots": [],
@@ -2438,7 +2438,7 @@
   "kind": "message",
   "where": "attachEvents",
   "lines": [
-   16669
+   16855
   ],
   "text": "Links are a custom rule: show custom rules first (bottom of the page)",
   "slots": [],
@@ -2451,7 +2451,7 @@
   "kind": "message",
   "where": "attachEvents",
   "lines": [
-   16685
+   16871
   ],
   "text": "← or → works on vertical walls only",
   "slots": [],
@@ -2464,7 +2464,7 @@
   "kind": "message",
   "where": "attachEvents",
   "lines": [
-   16685
+   16871
   ],
   "text": "↑ or ↓ works on horizontal walls only",
   "slots": [],
@@ -2477,7 +2477,7 @@
   "kind": "message",
   "where": "attachEvents",
   "lines": [
-   16865
+   17051
   ],
   "text": "Untitled puzzle",
   "slots": [],
@@ -2649,9 +2649,9 @@
   "kind": "message",
   "where": "addShapeToBank",
   "lines": [
-   13826,
-   13877,
-   13970
+   14011,
+   14062,
+   14155
   ],
   "text": "Draw a shape first",
   "slots": [],
@@ -2664,7 +2664,7 @@
   "kind": "message",
   "where": "addShapeToBank",
   "lines": [
-   13833
+   14018
   ],
   "text": "Added Shape {1} ({2} tile{3})",
   "slots": [
@@ -2681,7 +2681,7 @@
   "kind": "message",
   "where": "addShapeToBan",
   "lines": [
-   13972
+   14157
   ],
   "text": "That shape is already inside the pool",
   "slots": [],
@@ -2694,7 +2694,7 @@
   "kind": "message",
   "where": "addShapeToBan",
   "lines": [
-   13978
+   14163
   ],
   "text": "Added Shape {1} ({2} tile{3})",
   "slots": [
@@ -2711,7 +2711,7 @@
   "kind": "message",
   "where": "renderBan",
   "lines": [
-   13988
+   14173
   ],
   "text": "Omits ({1})",
   "slots": [
@@ -2726,8 +2726,8 @@
   "kind": "message",
   "where": "renderBan",
   "lines": [
-   13993,
-   14035
+   14178,
+   14220
   ],
   "text": "No shapes added yet",
   "slots": [],
@@ -2740,8 +2740,8 @@
   "kind": "tooltip",
   "where": "renderBan",
   "lines": [
-   14003,
-   14045
+   14188,
+   14230
   ],
   "text": "Remove shape from the pool",
   "slots": [],
@@ -2754,8 +2754,8 @@
   "kind": "message",
   "where": "renderBan",
   "lines": [
-   14023,
-   14062
+   14208,
+   14247
   ],
   "text": "#{1} · {2} tile{3}",
   "slots": [
@@ -2772,7 +2772,7 @@
   "kind": "message",
   "where": "renderBank",
   "lines": [
-   14030
+   14215
   ],
   "text": "Shape Bank ({1})",
   "slots": [
@@ -3021,7 +3021,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › mismatch",
   "lines": [
-   14072
+   14257
   ],
   "text": "Mismatch",
   "slots": [],
@@ -3034,7 +3034,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › match",
   "lines": [
-   14072
+   14257
   ],
   "text": "Match",
   "slots": [],
@@ -3047,7 +3047,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › mingleShape",
   "lines": [
-   14072
+   14257
   ],
   "text": "Mingle Shape",
   "slots": [],
@@ -3060,7 +3060,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › mingleArea",
   "lines": [
-   14072
+   14257
   ],
   "text": "Size Separation",
   "slots": [],
@@ -3073,7 +3073,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › solitude",
   "lines": [
-   14072
+   14257
   ],
   "text": "Solitude",
   "slots": [],
@@ -3086,7 +3086,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › boxy",
   "lines": [
-   14072
+   14257
   ],
   "text": "Boxy",
   "slots": [],
@@ -3099,7 +3099,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › bricky",
   "lines": [
-   14072
+   14257
   ],
   "text": "Bricky",
   "slots": [],
@@ -3112,7 +3112,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › loopy",
   "lines": [
-   14072
+   14257
   ],
   "text": "Loopy",
   "slots": [],
@@ -3125,7 +3125,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › wally",
   "lines": [
-   14072
+   14257
   ],
   "text": "Wally",
   "slots": [],
@@ -3138,7 +3138,7 @@
   "kind": "message",
   "where": "BOOLEAN_RULE_LABELS › heterogeneous",
   "lines": [
-   14072
+   14257
   ],
   "text": "Heterogeneous",
   "slots": [],
@@ -3151,7 +3151,7 @@
   "kind": "message",
   "where": "addSizeRule",
   "lines": [
-   14095
+   14280
   ],
   "text": "Enter a valid size",
   "slots": [],
@@ -3164,7 +3164,7 @@
   "kind": "message",
   "where": "addSizeRule",
   "lines": [
-   14099
+   14284
   ],
   "text": "Precision can't be combined with Minimum/Maximum, remove them first",
   "slots": [],
@@ -3177,7 +3177,7 @@
   "kind": "message",
   "where": "addSizeRule",
   "lines": [
-   14104
+   14289
   ],
   "text": "Minimum can't be combined with Precision, remove it first",
   "slots": [],
@@ -3190,7 +3190,7 @@
   "kind": "message",
   "where": "addSizeRule",
   "lines": [
-   14107
+   14292
   ],
   "text": "Maximum can't be combined with Precision, remove it first",
   "slots": [],
@@ -3203,7 +3203,7 @@
   "kind": "message",
   "where": "addSizeRule",
   "lines": [
-   14111
+   14296
   ],
   "text": "Minimum is greater than maximum, no shape can satisfy both",
   "slots": [],
@@ -3216,7 +3216,7 @@
   "kind": "message",
   "where": "addSizeRule",
   "lines": [
-   14113
+   14298
   ],
   "text": "Range {1}–{2}: pieces have {3} to {4} tiles",
   "slots": [
@@ -3234,7 +3234,7 @@
   "kind": "message",
   "where": "renderRuleChips",
   "lines": [
-   14131
+   14316
   ],
   "text": "Precision = {1}",
   "slots": [
@@ -3249,7 +3249,7 @@
   "kind": "message",
   "where": "renderRuleChips",
   "lines": [
-   14134
+   14319
   ],
   "text": "Range {1}–{2}",
   "slots": [
@@ -3265,7 +3265,7 @@
   "kind": "message",
   "where": "renderRuleChips",
   "lines": [
-   14134
+   14319
   ],
   "text": "(empty: the minimum is above the maximum)",
   "slots": [],
@@ -3278,7 +3278,7 @@
   "kind": "message",
   "where": "renderRuleChips",
   "lines": [
-   14134
+   14319
   ],
   "text": "Range {1} - {2} {3}",
   "slots": [
@@ -3295,7 +3295,7 @@
   "kind": "message",
   "where": "renderRuleChips",
   "lines": [
-   14136
+   14321
   ],
   "text": "Minimum = {1}",
   "slots": [
@@ -3310,7 +3310,7 @@
   "kind": "message",
   "where": "renderRuleChips",
   "lines": [
-   14137
+   14322
   ],
   "text": "Maximum = {1}",
   "slots": [
@@ -3325,7 +3325,7 @@
   "kind": "message",
   "where": "renderRuleChips",
   "lines": [
-   14154
+   14339
   ],
   "text": "No rules yet",
   "slots": [],
@@ -3338,7 +3338,7 @@
   "kind": "tooltip",
   "where": "renderRuleChips",
   "lines": [
-   14167
+   14352
   ],
   "text": "Remove rule",
   "slots": [],
@@ -3625,7 +3625,7 @@
   "kind": "message",
   "where": "fmtDuration",
   "lines": [
-   14343
+   14528
   ],
   "text": "{1} min",
   "slots": [
@@ -3640,7 +3640,7 @@
   "kind": "message",
   "where": "fmtDuration",
   "lines": [
-   14343
+   14528
   ],
   "text": "over an hour",
   "slots": [],
@@ -3653,7 +3653,7 @@
   "kind": "message",
   "where": "createProgressTracker › line",
   "lines": [
-   14354
+   14539
   ],
   "text": "no percentage: the first piece alone has too many possibilities to count",
   "slots": [],
@@ -3666,7 +3666,7 @@
   "kind": "message",
   "where": "s › line",
   "lines": [
-   14356
+   14541
   ],
   "text": "~{1}% (estimate)",
   "slots": [
@@ -3681,7 +3681,7 @@
   "kind": "message",
   "where": "createProgressTracker › line",
   "lines": [
-   14360
+   14545
   ],
   "text": "· about {1} left (rough)",
   "slots": [
@@ -3696,7 +3696,7 @@
   "kind": "message",
   "where": "updateSlowNote",
   "lines": [
-   14376
+   14561
   ],
   "text": "It's been {1} s. This might take longer than expected. The search keeps going until it is finished; you may stop it early with Cancel. Please contact nittneuk on discord to tell him about this puzzle",
   "slots": [
@@ -3711,7 +3711,7 @@
   "kind": "message",
   "where": "pctNote",
   "lines": [
-   14385
+   14570
   ],
   "text": "at about {1}% of the estimated search",
   "slots": [
@@ -3726,7 +3726,7 @@
   "kind": "message",
   "where": "runDeduce",
   "lines": [
-   14698
+   14883
   ],
   "text": "Solver: rules and probes · {1}{2} of {3} edges decided ({4} walls, {5} same-piece) · {6} piece{7} complete · {8}s",
   "slots": [
@@ -3748,7 +3748,7 @@
   "kind": "message",
   "where": "runDeduce",
   "lines": [
-   14705
+   14890
   ],
   "text": "Solver: final exact solve on the half-solved puzzle ({1} edges left open) · {2} solution{3} found so far · {4}{5}{6} nodes explored · {7}s",
   "slots": [
@@ -3769,7 +3769,7 @@
   "kind": "message",
   "where": "runDeduce",
   "lines": [
-   14732
+   14917
   ],
   "text": "The solver considered your solve mark as true, if you were correct then this holds properly.",
   "slots": [],
@@ -3782,7 +3782,7 @@
   "kind": "message",
   "where": "runDeduce",
   "lines": [
-   14732
+   14917
   ],
   "text": "The solver considered your {1} solve marks as true, if you were correct then this holds properly.",
   "slots": [
@@ -3797,7 +3797,7 @@
   "kind": "message",
   "where": "runDeduce",
   "lines": [
-   14739
+   14924
   ],
   "text": "{1} being the final search",
   "slots": [
@@ -3812,7 +3812,7 @@
   "kind": "message",
   "where": "runDeduce",
   "lines": [
-   14739
+   14924
   ],
   "text": "no exhaustive search needed",
   "slots": [],
@@ -3825,7 +3825,7 @@
   "kind": "message",
   "where": "runDeduce",
   "lines": [
-   14739
+   14924
   ],
   "text": "It took {1} with {2}.",
   "slots": [
@@ -3841,7 +3841,7 @@
   "kind": "message",
   "where": "runDeduce",
   "lines": [
-   14740
+   14925
   ],
   "text": "It ran {1}.",
   "slots": [
@@ -3856,7 +3856,7 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14748
+   14933
   ],
   "text": "Cancelled after {1} nodes{2}. {3} solution(s) found so far.",
   "slots": [
@@ -3873,7 +3873,7 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14754
+   14939
   ],
   "text": "Partial result {1}",
   "slots": [
@@ -3888,7 +3888,7 @@
   "kind": "message",
   "where": "note",
   "lines": [
-   14760
+   14945
   ],
   "text": "(No connected region of the required size exists in the grid, or every one of them contains a banned shape.)",
   "slots": [],
@@ -3901,7 +3901,7 @@
   "kind": "message",
   "where": "note",
   "lines": [
-   14760
+   14945
   ],
   "text": "(No connected region of the required size exists in the grid.)",
   "slots": [],
@@ -3914,7 +3914,7 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14761
+   14946
   ],
   "text": "Impossible, no tiling satisfies every rule.{1}{2}",
   "slots": [
@@ -3930,7 +3930,7 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14765
+   14950
   ],
   "text": "Unique, exactly one tiling satisfies every rule.{1}{2}",
   "slots": [
@@ -3946,7 +3946,7 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14766
+   14951
   ],
   "text": "Solution",
   "slots": [],
@@ -3959,7 +3959,7 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14772
+   14957
   ],
   "text": "Not unique, found at least two different tilings. Differences are ringed below.{1}",
   "slots": [
@@ -3974,8 +3974,8 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14773,
-   14779
+   14958,
+   14964
   ],
   "text": "Solution A",
   "slots": [],
@@ -3988,8 +3988,8 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14774,
-   14780
+   14959,
+   14965
   ],
   "text": "Solution B",
   "slots": [],
@@ -4002,7 +4002,7 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14778
+   14963
   ],
   "text": "Not unique, exactly 2 different tilings, and these are all of them (the search finished). Differences are ringed below.{1}",
   "slots": [
@@ -4017,7 +4017,7 @@
   "kind": "message",
   "where": "capNote",
   "lines": [
-   14782
+   14967
   ],
   "text": "(stopped at {1}, there may be more)",
   "slots": [
@@ -4032,7 +4032,7 @@
   "kind": "message",
   "where": "capNote",
   "lines": [
-   14782
+   14967
   ],
   "text": ", all of them (the search finished)",
   "slots": [],
@@ -4045,7 +4045,7 @@
   "kind": "message",
   "where": "finishSolver",
   "lines": [
-   14783
+   14968
   ],
   "text": "Not unique, {1} distinct tilings found{2}.{3}",
   "slots": [
@@ -4062,7 +4062,7 @@
   "kind": "message",
   "where": "fileSolutionNote",
   "lines": [
-   16167
+   16353
   ],
   "text": "The puzzle has been modified since it was imported, so it is not compared with the solution stored in the file.",
   "slots": [],
@@ -4075,7 +4075,7 @@
   "kind": "message",
   "where": "fileSolutionNote",
   "lines": [
-   16170
+   16356
   ],
   "text": "✓ It is the solution stored in the imported file.",
   "slots": [],
@@ -4088,7 +4088,7 @@
   "kind": "message",
   "where": "fileSolutionNote",
   "lines": [
-   16171
+   16357
   ],
   "text": "⚠ It is NOT the solution stored in the imported file: the solver and the file disagree, so one of them is wrong. Please contact nittneuk (nittneuk on discord) about this if you think the mistake is on the solver",
   "slots": [],
@@ -4101,7 +4101,7 @@
   "kind": "message",
   "where": "fileSolutionNote",
   "lines": [
-   16172
+   16358
   ],
   "text": "The solution stored in the imported file is not among the tilings shown.",
   "slots": [],
@@ -4114,7 +4114,7 @@
   "kind": "message",
   "where": "fileSolutionNote",
   "lines": [
-   16173
+   16359
   ],
   "text": "The solution stored in the imported file is Solution {1}.",
   "slots": [
@@ -4129,7 +4129,7 @@
   "kind": "message",
   "where": "fileSolutionNote",
   "lines": [
-   16173
+   16359
   ],
   "text": "The solution stored in the imported file is solution {1} of these.",
   "slots": [
@@ -4210,7 +4210,7 @@
   "where": "#stepsPrev",
   "lines": [
    627,
-   15635
+   15821
   ],
   "text": "Previous step",
   "slots": [],
@@ -4237,7 +4237,7 @@
   "where": "#stepsNext",
   "lines": [
    629,
-   15636
+   15822
   ],
   "text": "Next step",
   "slots": [],
@@ -4328,8 +4328,8 @@
   "kind": "message",
   "where": "STEP_INFO › basic",
   "lines": [
-   14838,
-   14948
+   15023,
+   15134
   ],
   "text": "Already known",
   "slots": [],
@@ -4342,8 +4342,8 @@
   "kind": "message",
   "where": "STEP_INFO › basic",
   "lines": [
-   14838,
-   14948
+   15023,
+   15134
   ],
   "text": "These two shapes are known to be different pieces, so every edge between the both of them must be a wall.",
   "slots": [],
@@ -4356,8 +4356,8 @@
   "kind": "message",
   "where": "STEP_INFO › basic",
   "lines": [
-   14838,
-   14948
+   15023,
+   15134
   ],
   "text": "These two shapes are known to be the same, so this edge between them must link them together.",
   "slots": [],
@@ -4370,7 +4370,7 @@
   "kind": "message",
   "where": "STEP_INFO › size",
   "lines": [
-   14839
+   15024
   ],
   "text": "Too big!",
   "slots": [],
@@ -4383,7 +4383,7 @@
   "kind": "message",
   "where": "STEP_INFO › size",
   "lines": [
-   14839
+   15024
   ],
   "text": "If those two shapes were to be joined they would break the size rule, so they need to be walled off.",
   "slots": [],
@@ -4396,7 +4396,7 @@
   "kind": "message",
   "where": "STEP_INFO › grow",
   "lines": [
-   14840
+   15025
   ],
   "text": "Too small!",
   "slots": [],
@@ -4409,7 +4409,7 @@
   "kind": "message",
   "where": "STEP_INFO › grow",
   "lines": [
-   14840
+   15025
   ],
   "text": "This shape is too small currently, since it has only one way out it expands through there.",
   "slots": [],
@@ -4422,8 +4422,8 @@
   "kind": "message",
   "where": "STEP_INFO › reach",
   "lines": [
-   14841,
-   14921
+   15026,
+   15106
   ],
   "text": "Reach",
   "slots": [],
@@ -4436,7 +4436,7 @@
   "kind": "message",
   "where": "STEP_INFO › reach",
   "lines": [
-   14841
+   15026
   ],
   "text": "This piece isn't big enough for now and no matter what it will need to go this way to have enough space, the other paths are dead ends too soon to have the size requirement.",
   "slots": [],
@@ -4449,7 +4449,7 @@
   "kind": "message",
   "where": "STEP_INFO › rose-grow",
   "lines": [
-   14842
+   15027
   ],
   "text": "Missing a rose",
   "slots": [],
@@ -4462,7 +4462,7 @@
   "kind": "message",
   "where": "STEP_INFO › rose-grow",
   "lines": [
-   14842
+   15027
   ],
   "text": "This shape doesn't have a rose type it needs, this is the only path it can take to get it, so it can't be walled off and is a link.",
   "slots": [],
@@ -4475,7 +4475,7 @@
   "kind": "message",
   "where": "STEP_INFO › rose-pair",
   "lines": [
-   14843
+   15028
   ],
   "text": "Can't have two roses",
   "slots": [],
@@ -4488,7 +4488,7 @@
   "kind": "message",
   "where": "STEP_INFO › rose-pair",
   "lines": [
-   14843
+   15028
   ],
   "text": "Those two shapes both hold the same rose type, so they must be walled off.",
   "slots": [],
@@ -4501,10 +4501,10 @@
   "kind": "message",
   "where": "STEP_INFO › rose-cut",
   "lines": [
-   14844,
-   14854,
-   14920,
-   14951
+   15029,
+   15039,
+   15105,
+   15137
   ],
   "text": "Choke point",
   "slots": [],
@@ -4517,7 +4517,7 @@
   "kind": "message",
   "where": "STEP_INFO › rose-cut",
   "lines": [
-   14844
+   15029
   ],
   "text": "There are as many roses that need to go outward as tiles that allow them to. So each of them must belong to one rose and extend to allow the passage.",
   "slots": [],
@@ -4530,8 +4530,8 @@
   "kind": "message",
   "where": "STEP_INFO › rose-region",
   "lines": [
-   14845,
-   14877
+   15030,
+   15062
   ],
   "text": "Finished piece",
   "slots": [],
@@ -4544,7 +4544,7 @@
   "kind": "message",
   "where": "STEP_INFO › rose-region",
   "lines": [
-   14845
+   15030
   ],
   "text": "There is one of each rose needed in this area closed in by walls, it must be a single piece.",
   "slots": [],
@@ -4557,22 +4557,22 @@
   "kind": "message",
   "where": "STEP_INFO › stamp-place",
   "lines": [
-   14846,
-   14850,
-   14864,
-   14867,
-   14878,
-   14917,
-   14918,
-   14922,
-   14941,
-   14942,
-   14949,
-   14950,
-   14952,
-   14953,
-   14954,
-   14955
+   15031,
+   15035,
+   15049,
+   15052,
+   15063,
+   15102,
+   15103,
+   15107,
+   15127,
+   15128,
+   15135,
+   15136,
+   15138,
+   15139,
+   15140,
+   15141
   ],
   "text": "Tried every placement",
   "slots": [],
@@ -4585,8 +4585,8 @@
   "kind": "message",
   "where": "STEP_INFO › stamp-place",
   "lines": [
-   14846,
-   14949
+   15031,
+   15135
   ],
   "text": "The solver just blindly checked every way to place this polyomino. Every single one that worked had this wall in common so it must be in a solution.",
   "slots": [],
@@ -4599,8 +4599,8 @@
   "kind": "message",
   "where": "STEP_INFO › stamp-place",
   "lines": [
-   14846,
-   14949
+   15031,
+   15135
   ],
   "text": "The solver just blindly checked every way to place this polyomino. Every single one that worked had those two tiles linked, so they must be in the solution.",
   "slots": [],
@@ -4613,7 +4613,7 @@
   "kind": "message",
   "where": "STEP_INFO › stamp-size",
   "lines": [
-   14847
+   15032
   ],
   "text": "If those two groups are joined they would be too big for the polyomino, they must be different and walled off.",
   "slots": [],
@@ -4626,7 +4626,7 @@
   "kind": "message",
   "where": "STEP_INFO › stamp-shape",
   "lines": [
-   14848
+   15033
   ],
   "text": "If those two groups are joined they would form a shape that would never work for the polyomino, so they are walled off.",
   "slots": [],
@@ -4639,7 +4639,7 @@
   "kind": "message",
   "where": "STEP_INFO › bank-fit",
   "lines": [
-   14849
+   15034
   ],
   "text": "Not in bank",
   "slots": [],
@@ -4652,7 +4652,7 @@
   "kind": "message",
   "where": "STEP_INFO › bank-fit",
   "lines": [
-   14849
+   15034
   ],
   "text": "If those two shapes are together they make a shape that fits in none of the bank shapes, so they are different.",
   "slots": [],
@@ -4665,8 +4665,8 @@
   "kind": "message",
   "where": "STEP_INFO › bank-place",
   "lines": [
-   14850,
-   14950
+   15035,
+   15136
   ],
   "text": "The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be a wall.",
   "slots": [],
@@ -4679,8 +4679,8 @@
   "kind": "message",
   "where": "STEP_INFO › bank-place",
   "lines": [
-   14850,
-   14950
+   15035,
+   15136
   ],
   "text": "The solver just blindly tried every placement of the bank shape for this group. In every one this needs to be together.",
   "slots": [],
@@ -4693,8 +4693,8 @@
   "kind": "message",
   "where": "STEP_INFO › bank-region",
   "lines": [
-   14851,
-   14856
+   15036,
+   15041
   ],
   "text": "Closed in",
   "slots": [],
@@ -4707,7 +4707,7 @@
   "kind": "message",
   "where": "STEP_INFO › bank-region",
   "lines": [
-   14851
+   15036
   ],
   "text": "This area is closed in by walls, it must be covered by pieces with sizes available in the shape bank. Luckily there is only one way to do that left.",
   "slots": [],
@@ -4720,7 +4720,7 @@
   "kind": "message",
   "where": "STEP_INFO › bank-bend",
   "lines": [
-   14852
+   15037
   ],
   "text": "Oops all bends!",
   "slots": [],
@@ -4733,7 +4733,7 @@
   "kind": "message",
   "where": "STEP_INFO › bank-bend",
   "lines": [
-   14852
+   15037
   ],
   "text": "Every piece in the shape bank has a bend, this shape is no exception.",
   "slots": [],
@@ -4746,7 +4746,7 @@
   "kind": "message",
   "where": "STEP_INFO › bank-block",
   "lines": [
-   14853
+   15038
   ],
   "text": "Oops all 2x2!",
   "slots": [],
@@ -4759,7 +4759,7 @@
   "kind": "message",
   "where": "STEP_INFO › bank-block",
   "lines": [
-   14853
+   15038
   ],
   "text": "Every piece in the shape bank has 2x2 block, this shape is no exception.",
   "slots": [],
@@ -4772,8 +4772,8 @@
   "kind": "message",
   "where": "STEP_INFO › bridge-count",
   "lines": [
-   14854,
-   14951
+   15039,
+   15137
   ],
   "text": "The board has a choke point here, if it wasn't a wall it would make the remaining area impossible with the size of the pieces.",
   "slots": [],
@@ -4786,8 +4786,8 @@
   "kind": "message",
   "where": "STEP_INFO › bridge-count",
   "lines": [
-   14854,
-   14951
+   15039,
+   15137
   ],
   "text": "The board has a choke point here, it can't be walled off or the remaining area would be impossible knowing the size of the pieces.",
   "slots": [],
@@ -4800,7 +4800,7 @@
   "kind": "message",
   "where": "STEP_INFO › area-sum",
   "lines": [
-   14855
+   15040
   ],
   "text": "Sum just fits",
   "slots": [],
@@ -4813,7 +4813,7 @@
   "kind": "message",
   "where": "STEP_INFO › area-sum",
   "lines": [
-   14855
+   15040
   ],
   "text": "The area numbers in this region are exactly the size of the region. This means every tile must belong to an area number.",
   "slots": [],
@@ -4826,7 +4826,7 @@
   "kind": "message",
   "where": "STEP_INFO › area-region",
   "lines": [
-   14856
+   15041
   ],
   "text": "This space is closed in and there is only one way to fit the pieces inside.",
   "slots": [],
@@ -4839,7 +4839,7 @@
   "kind": "message",
   "where": "STEP_INFO › area-rel",
   "lines": [
-   14857
+   15042
   ],
   "text": "Size from walls",
   "slots": [],
@@ -4852,7 +4852,7 @@
   "kind": "message",
   "where": "STEP_INFO › area-rel",
   "lines": [
-   14857
+   15042
   ],
   "text": "There is a wall that compares sizes, it allows us to know information on the size of the piece here.",
   "slots": [],
@@ -4865,7 +4865,7 @@
   "kind": "message",
   "where": "STEP_INFO › euler-count",
   "lines": [
-   14858
+   15043
   ],
   "text": "Wall budget",
   "slots": [],
@@ -4878,7 +4878,7 @@
   "kind": "message",
   "where": "STEP_INFO › euler-count",
   "lines": [
-   14858
+   15043
   ],
   "text": "This puzzle has few pieces, we can know the total amount of walls near border is exactly 2*(amount of pieces - 1). Putting a wall here would go over that total so it must be a link. This logic is a bit math heavy but it is similar to maze generation, where N cells need N-1 passages.",
   "slots": [],
@@ -4891,7 +4891,7 @@
   "kind": "message",
   "where": "STEP_INFO › region-budget",
   "lines": [
-   14859
+   15044
   ],
   "text": "Wall budget of a closed in area",
   "slots": [],
@@ -4904,7 +4904,7 @@
   "kind": "message",
   "where": "STEP_INFO › region-budget",
   "lines": [
-   14859
+   15044
   ],
   "text": "This area is closed in by walls, and we know the most pieces it can hold. Inside it, the walls touching its border or branching add up to at most 2*(amount of pieces - 1), as in the wall budget of the whole board. Putting a wall here would go over that total, so it must be a link.",
   "slots": [],
@@ -4917,7 +4917,7 @@
   "kind": "message",
   "where": "STEP_INFO › region-ends",
   "lines": [
-   14860
+   15045
   ],
   "text": "Wall ends on each border of a closed in area",
   "slots": [],
@@ -4930,7 +4930,7 @@
   "kind": "message",
   "where": "STEP_INFO › region-ends",
   "lines": [
-   14860
+   15045
   ],
   "text": "This area is closed in by walls and holds at most two pieces. Going round one of its borders (its outside, or a hole in it), the tiles change piece at each wall touching that border, so an even number of walls touch it. A border that no wall touches lies inside one piece and adds nothing to the wall budget, so each border is touched by no wall or by exactly two. This border is already touched by two walls, so a wall here would be a third: it must be a link.",
   "slots": [],
@@ -4943,7 +4943,7 @@
   "kind": "message",
   "where": "STEP_INFO › region-colour",
   "lines": [
-   14861
+   15046
   ],
   "text": "Two colors in a closed in area",
   "slots": [],
@@ -4956,7 +4956,7 @@
   "kind": "message",
   "where": "STEP_INFO › region-colour",
   "lines": [
-   14861
+   15046
   ],
   "text": "This area is closed in by walls and holds at most two pieces (or three). Give each piece a color: tiles known to be in different pieces have different colors. With two colors, two tiles apart from the same tile share a color and are one piece, and tiles of different colors are different pieces; a corner inside the area has no wall or two, as a wall never stops, branches or crosses another one inside it. With three, a tile apart from two tiles that are apart from each other has the third color.",
   "slots": [],
@@ -4969,7 +4969,7 @@
   "kind": "message",
   "where": "STEP_INFO › colour-count",
   "lines": [
-   14862
+   15047
   ],
   "text": "Color count",
   "slots": [],
@@ -4982,7 +4982,7 @@
   "kind": "message",
   "where": "STEP_INFO › colour-count",
   "lines": [
-   14862
+   15047
   ],
   "text": "We know the total amount of piece, and it’s very low. We can use this by assigning colors to each tile, where one color = one piece. If two pieces are the same color they are the same piece, and vice versa.",
   "slots": [],
@@ -4995,9 +4995,9 @@
   "kind": "message",
   "where": "STEP_INFO › match-iso",
   "lines": [
-   14863,
-   14885,
-   14892
+   15048,
+   15070,
+   15077
   ],
   "text": "Exactly two pieces",
   "slots": [],
@@ -5010,7 +5010,7 @@
   "kind": "message",
   "where": "STEP_INFO › match-iso",
   "lines": [
-   14863
+   15048
   ],
   "text": "There are two pieces left, with one being the other turned or flipped. Trying both we can know this edge state is forced.",
   "slots": [],
@@ -5023,8 +5023,8 @@
   "kind": "message",
   "where": "STEP_INFO › match-place",
   "lines": [
-   14864,
-   14952
+   15049,
+   15138
   ],
   "text": "We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.",
   "slots": [],
@@ -5037,8 +5037,8 @@
   "kind": "message",
   "where": "STEP_INFO › match-place",
   "lines": [
-   14864,
-   14952
+   15049,
+   15138
   ],
   "text": "We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.",
   "slots": [],
@@ -5051,7 +5051,7 @@
   "kind": "message",
   "where": "STEP_INFO › match-fit",
   "lines": [
-   14865
+   15050
   ],
   "text": "Can't merge",
   "slots": [],
@@ -5064,7 +5064,7 @@
   "kind": "message",
   "where": "STEP_INFO › match-fit",
   "lines": [
-   14865
+   15050
   ],
   "text": "If those two groups are joined they would form a shape that would never work for the match, so they are walled off.",
   "slots": [],
@@ -5077,7 +5077,7 @@
   "kind": "message",
   "where": "STEP_INFO › match-mismatch",
   "lines": [
-   14866
+   15051
   ],
   "text": "Trivial Match+Mismatch",
   "slots": [],
@@ -5090,7 +5090,7 @@
   "kind": "message",
   "where": "STEP_INFO › match-mismatch",
   "lines": [
-   14866
+   15051
   ],
   "text": "You thought you were clever by making a puzzle with match and mismatch weren't you...",
   "slots": [],
@@ -5103,8 +5103,8 @@
   "kind": "message",
   "where": "STEP_INFO › mismatch-place",
   "lines": [
-   14867,
-   14953
+   15052,
+   15139
   ],
   "text": "This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.",
   "slots": [],
@@ -5117,8 +5117,8 @@
   "kind": "message",
   "where": "STEP_INFO › mismatch-place",
   "lines": [
-   14867,
-   14953
+   15052,
+   15139
   ],
   "text": "This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.",
   "slots": [],
@@ -5131,7 +5131,7 @@
   "kind": "message",
   "where": "STEP_INFO › mismatch-stamp",
   "lines": [
-   14868
+   15053
   ],
   "text": "Never different",
   "slots": [],
@@ -5144,7 +5144,7 @@
   "kind": "message",
   "where": "STEP_INFO › mismatch-stamp",
   "lines": [
-   14868
+   15053
   ],
   "text": "Those two tiles can only be the exact same shape as each other. Since mismatch prevents duplicate they must be one piece.",
   "slots": [],
@@ -5157,7 +5157,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-area-link",
   "lines": [
-   14869
+   15054
   ],
   "text": "Same size",
   "slots": [],
@@ -5170,7 +5170,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-area-link",
   "lines": [
-   14869
+   15054
   ],
   "text": "Those two groups have the same size and they are touching, since we have size separation they must be together.",
   "slots": [],
@@ -5183,7 +5183,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-shape-link",
   "lines": [
-   14870
+   15055
   ],
   "text": "Same shape",
   "slots": [],
@@ -5196,7 +5196,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-shape-link",
   "lines": [
-   14870
+   15055
   ],
   "text": "Those two groups have the same shape and they are touching, since we have mingle shape they must be together.",
   "slots": [],
@@ -5209,8 +5209,8 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-area-merge",
   "lines": [
-   14871,
-   14936
+   15056,
+   15122
   ],
   "text": "Different sizes",
   "slots": [],
@@ -5223,7 +5223,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-area-merge",
   "lines": [
-   14871
+   15056
   ],
   "text": "Those two groups will end with different sizes, they are different pieces, so we can wall them off.",
   "slots": [],
@@ -5236,7 +5236,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-shape-merge",
   "lines": [
-   14872
+   15057
   ],
   "text": "Different shapes",
   "slots": [],
@@ -5249,7 +5249,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-shape-merge",
   "lines": [
-   14872
+   15057
   ],
   "text": "Those two groups will end with different shapes, they are different pieces, so we can wall them off.",
   "slots": [],
@@ -5262,7 +5262,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-area-parity",
   "lines": [
-   14873
+   15058
   ],
   "text": "Exactly two sizes",
   "slots": [],
@@ -5275,7 +5275,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-area-parity",
   "lines": [
-   14873
+   15058
   ],
   "text": "Only two sizes are possible, and touching pieces have different sizes, so the sizes alternate across every wall like a chessboard.",
   "slots": [],
@@ -5288,7 +5288,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-shape-parity",
   "lines": [
-   14874
+   15059
   ],
   "text": "Exactly two shapes",
   "slots": [],
@@ -5301,7 +5301,7 @@
   "kind": "message",
   "where": "STEP_INFO › mingle-shape-parity",
   "lines": [
-   14874
+   15059
   ],
   "text": "Only two shapes are possible, and touching pieces have different shapes, so the shapes alternate across every wall like a chessboard.",
   "slots": [],
@@ -5314,7 +5314,7 @@
   "kind": "message",
   "where": "STEP_INFO › solitude-grow",
   "lines": [
-   14875
+   15060
   ],
   "text": "Missing a symbol",
   "slots": [],
@@ -5327,7 +5327,7 @@
   "kind": "message",
   "where": "STEP_INFO › solitude-grow",
   "lines": [
-   14875
+   15060
   ],
   "text": "This shape doesn't have a symbol, this is the only path it can take to get one, so it can't be walled off and is a link.",
   "slots": [],
@@ -5340,7 +5340,7 @@
   "kind": "message",
   "where": "STEP_INFO › solitude-pair",
   "lines": [
-   14876
+   15061
   ],
   "text": "Can't have two symbols",
   "slots": [],
@@ -5353,7 +5353,7 @@
   "kind": "message",
   "where": "STEP_INFO › solitude-pair",
   "lines": [
-   14876
+   15061
   ],
   "text": "Those two shapes both already contain a symbol, so they must be walled off.",
   "slots": [],
@@ -5366,7 +5366,7 @@
   "kind": "message",
   "where": "STEP_INFO › solitude-region",
   "lines": [
-   14877
+   15062
   ],
   "text": "There is one symbol in this area closed in by walls, it must be a single piece.",
   "slots": [],
@@ -5379,8 +5379,8 @@
   "kind": "message",
   "where": "STEP_INFO › boxy-place",
   "lines": [
-   14878,
-   14954
+   15063,
+   15140
   ],
   "text": "The solver just blindly checked every way to place this piece. Every single one that worked had this wall in common so it must be in a solution.",
   "slots": [],
@@ -5393,8 +5393,8 @@
   "kind": "message",
   "where": "STEP_INFO › boxy-place",
   "lines": [
-   14878,
-   14954
+   15063,
+   15140
   ],
   "text": "The solver just blindly checked every way to place this piece. Every single one that worked had this link in common so it must be in a solution.",
   "slots": [],
@@ -5407,7 +5407,7 @@
   "kind": "message",
   "where": "STEP_INFO › boxy-line",
   "lines": [
-   14879
+   15064
   ],
   "text": "Prime size",
   "slots": [],
@@ -5420,7 +5420,7 @@
   "kind": "message",
   "where": "STEP_INFO › boxy-line",
   "lines": [
-   14879
+   15064
   ],
   "text": "Since every piece is a rectangle from boxy, an area of size a prime number must be a strip (1xn). We already know which way the strip goes so it must continue along that row.",
   "slots": [],
@@ -5433,7 +5433,7 @@
   "kind": "message",
   "where": "STEP_INFO › boxy-corner",
   "lines": [
-   14880
+   15065
   ],
   "text": "Can't bend outwards",
   "slots": [],
@@ -5446,7 +5446,7 @@
   "kind": "message",
   "where": "STEP_INFO › boxy-corner",
   "lines": [
-   14880
+   15065
   ],
   "text": "A shape can't bend outward around a wall with boxy. It would break its rectangle shape.",
   "slots": [],
@@ -5459,7 +5459,7 @@
   "kind": "message",
   "where": "STEP_INFO › boxy-fill",
   "lines": [
-   14881
+   15066
   ],
   "text": "Filling",
   "slots": [],
@@ -5472,7 +5472,7 @@
   "kind": "message",
   "where": "STEP_INFO › boxy-fill",
   "lines": [
-   14881
+   15066
   ],
   "text": "We know this piece is a rectangle, we can already fill places that it must have (filling the smallest rectangle that fit those pieces).",
   "slots": [],
@@ -5485,7 +5485,7 @@
   "kind": "message",
   "where": "STEP_INFO › nonbox-grow",
   "lines": [
-   14882
+   15067
   ],
   "text": "Need to bend",
   "slots": [],
@@ -5498,7 +5498,7 @@
   "kind": "message",
   "where": "STEP_INFO › nonbox-grow",
   "lines": [
-   14882
+   15067
   ],
   "text": "This shape is currently a rectangle, this is the only path it can take to get a bend, so it can't be walled off and is a link.",
   "slots": [],
@@ -5511,9 +5511,9 @@
   "kind": "message",
   "where": "STEP_INFO › pal-wall",
   "lines": [
-   14883,
-   14884,
-   16871
+   15068,
+   15069,
+   17057
   ],
   "text": "Palisade",
   "slots": [],
@@ -5526,7 +5526,7 @@
   "kind": "message",
   "where": "STEP_INFO › pal-wall",
   "lines": [
-   14883
+   15068
   ],
   "text": "The solver tried to satisfy this palisade and it always needs this wall.",
   "slots": [],
@@ -5539,7 +5539,7 @@
   "kind": "message",
   "where": "STEP_INFO › pal-link",
   "lines": [
-   14884
+   15069
   ],
   "text": "The solver tried to satisfy this palisade and it always needs this link.",
   "slots": [],
@@ -5552,7 +5552,7 @@
   "kind": "message",
   "where": "STEP_INFO › pal-two",
   "lines": [
-   14885
+   15070
   ],
   "text": "There are exactly two pieces, this allows the palisade to have way more impact since now the other side of walls must be the other piece. With that in mind we only have one choice for this edge.",
   "slots": [],
@@ -5565,8 +5565,8 @@
   "kind": "message",
   "where": "STEP_INFO › wally-wall",
   "lines": [
-   14886,
-   14887
+   15071,
+   15072
   ],
   "text": "No T",
   "slots": [],
@@ -5579,7 +5579,7 @@
   "kind": "message",
   "where": "STEP_INFO › wally-wall",
   "lines": [
-   14886
+   15071
   ],
   "text": "Wally is exactly like forbidding T shapes, making this link would create one so it's a wall.",
   "slots": [],
@@ -5592,7 +5592,7 @@
   "kind": "message",
   "where": "STEP_INFO › wally-link",
   "lines": [
-   14887
+   15072
   ],
   "text": "Wally is exactly like forbidding T shapes, making this wall would force it to create one down the line, so it's a link.",
   "slots": [],
@@ -5605,7 +5605,7 @@
   "kind": "message",
   "where": "STEP_INFO › wally-ends",
   "lines": [
-   14888
+   15073
   ],
   "text": "Two dead ends per piece",
   "slots": [],
@@ -5618,7 +5618,7 @@
   "kind": "message",
   "where": "STEP_INFO › wally-ends",
   "lines": [
-   14888
+   15073
   ],
   "text": "When wally is active, every piece has at MOST 2 dead ends. If we know two dead ends are part of the same piece or the total amount of dead ends is exactly twice the amount of pieces, we know they must run straight everywhere else.",
   "slots": [],
@@ -5631,9 +5631,9 @@
   "kind": "message",
   "where": "STEP_INFO › apart-cover",
   "lines": [
-   14889,
-   15256,
-   15491
+   15074,
+   15442,
+   15677
   ],
   "text": "Not enough room outside",
   "slots": [],
@@ -5646,7 +5646,7 @@
   "kind": "message",
   "where": "STEP_INFO › apart-cover",
   "lines": [
-   14889
+   15074
   ],
   "text": "Two tiles known to be in different pieces can’t both be in this piece, so one tile of every such pair is outside it. This piece needs so much of the board that the tiles left outside are only just enough for that. With that, this edge has only one possible state.",
   "slots": [],
@@ -5659,9 +5659,9 @@
   "kind": "message",
   "where": "STEP_INFO › two-sizes",
   "lines": [
-   14890,
-   15254,
-   15491
+   15075,
+   15440,
+   15677
   ],
   "text": "The bigger and the smaller piece",
   "slots": [],
@@ -5674,7 +5674,7 @@
   "kind": "message",
   "where": "STEP_INFO › two-sizes",
   "lines": [
-   14890
+   15075
   ],
   "text": "There are only two pieces, and the inequality walls say which one is bigger: every tile on the bigger side of an inequality is in the bigger piece, every tile on the smaller side is in the smaller one. With that, this edge has only one possible state.",
   "slots": [],
@@ -5687,7 +5687,7 @@
   "kind": "message",
   "where": "STEP_INFO › half-turn",
   "lines": [
-   14891
+   15076
   ],
   "text": "Turned copies",
   "slots": [],
@@ -5700,7 +5700,7 @@
   "kind": "message",
   "where": "STEP_INFO › half-turn",
   "lines": [
-   14891
+   15076
   ],
   "text": "The two pieces have the same shape and fill a rectangle, so one is the other turned half a turn around the centre. A tile and its turned copy are always in different pieces: an edge is a wall exactly when its turned copy is one. With that, this edge has only one possible state.",
   "slots": [],
@@ -5713,7 +5713,7 @@
   "kind": "message",
   "where": "STEP_INFO › wally-two",
   "lines": [
-   14892
+   15077
   ],
   "text": "We know there is exactly two pieces, this means any wall has the other shape on the other side. This severely reduces possibilities and forces this edge state.",
   "slots": [],
@@ -5726,7 +5726,7 @@
   "kind": "message",
   "where": "STEP_INFO › pal-size",
   "lines": [
-   14893
+   15078
   ],
   "text": "Palisade size minimum",
   "slots": [],
@@ -5739,7 +5739,7 @@
   "kind": "message",
   "where": "STEP_INFO › pal-size",
   "lines": [
-   14893
+   15078
   ],
   "text": "Palisades are forced to have a certain amount of link, so a minimum size. Grouping those shapes together would break a size limit so they are walled off.",
   "slots": [],
@@ -5752,7 +5752,7 @@
   "kind": "message",
   "where": "STEP_INFO › bri-three",
   "lines": [
-   14894
+   15079
   ],
   "text": "Can't have 4 walls",
   "slots": [],
@@ -5765,7 +5765,7 @@
   "kind": "message",
   "where": "STEP_INFO › bri-three",
   "lines": [
-   14894
+   15079
   ],
   "text": "We have bricky, and putting a wall here would make the 4th wall, so it's a link.",
   "slots": [],
@@ -5778,7 +5778,7 @@
   "kind": "message",
   "where": "STEP_INFO › bri-pinch",
   "lines": [
-   14895
+   15080
   ],
   "text": "Corner only is not allowed",
   "slots": [],
@@ -5791,7 +5791,7 @@
   "kind": "message",
   "where": "STEP_INFO › bri-pinch",
   "lines": [
-   14895
+   15080
   ],
   "text": "When a shape is known to share two tiles that are diagonally touching, we know it must also have one of the other 2 of that corner (otherwise bricky).",
   "slots": [],
@@ -5804,7 +5804,7 @@
   "kind": "message",
   "where": "STEP_INFO › bri-vertex",
   "lines": [
-   14896
+   15081
   ],
   "text": "Corner case",
   "slots": [],
@@ -5817,7 +5817,7 @@
   "kind": "message",
   "where": "STEP_INFO › bri-vertex",
   "lines": [
-   14896
+   15081
   ],
   "text": "When an inward corner is decided, we know the tile diagonal of that must link one way or the other near that corner. And in this case this edge is needed.",
   "slots": [],
@@ -5830,7 +5830,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-outline",
   "lines": [
-   14897
+   15082
   ],
   "text": "Outline is linked",
   "slots": [],
@@ -5843,7 +5843,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-outline",
   "lines": [
-   14897
+   15082
   ],
   "text": "Loopy always forces the outline to be fully connected.",
   "slots": [],
@@ -5856,7 +5856,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-three",
   "lines": [
-   14898
+   15083
   ],
   "text": "Can't have 3 walls",
   "slots": [],
@@ -5869,7 +5869,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-three",
   "lines": [
-   14898
+   15083
   ],
   "text": "If a link or a wall would make the corner have exactly 3 walls, then we must do the opposite.",
   "slots": [],
@@ -5882,7 +5882,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-color",
   "lines": [
-   14899
+   15084
   ],
   "text": "Loopy puzzle are always 2 colorable, we can use this to always wall off different colors, and merge similar ones.",
   "slots": [],
@@ -5895,7 +5895,7 @@
   "kind": "message",
   "where": "STEP_INFO › gemini-iso",
   "lines": [
-   14900
+   15085
   ],
   "text": "Only some orientations",
   "slots": [],
@@ -5908,7 +5908,7 @@
   "kind": "message",
   "where": "STEP_INFO › gemini-iso",
   "lines": [
-   14900
+   15085
   ],
   "text": "The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work these edges are the same. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other.",
   "slots": [],
@@ -5921,7 +5921,7 @@
   "kind": "message",
   "where": "STEP_INFO › gemini-iso",
   "lines": [
-   14900
+   15085
   ],
   "text": "The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work this edge is a wall. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other.",
   "slots": [],
@@ -5934,7 +5934,7 @@
   "kind": "message",
   "where": "STEP_INFO › gemini-iso",
   "lines": [
-   14900
+   15085
   ],
   "text": "The two pieces of a Gemini wall have the same shape: one is a copy of the other, turned, flipped or moved. The solver tried every way to lay that copy on the board that still fits, and in all of the ways that work this edge is a link. Once only one way is left, the two pieces copy each other: a tile added to one adds its twin to the other.",
   "slots": [],
@@ -5947,7 +5947,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-bri",
   "lines": [
-   14901
+   15086
   ],
   "text": "No wall or two",
   "slots": [],
@@ -5960,7 +5960,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-bri",
   "lines": [
-   14901
+   15086
   ],
   "text": "With Loopy and Bricky, every corner has either no wall or exactly two walls (Loopy forbids one or three, Bricky forbids four). So the two colors of Loopy can never alternate around a corner, and with that this edge has only one possible state.",
   "slots": [],
@@ -5973,7 +5973,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-pal",
   "lines": [
-   14902
+   15087
   ],
   "text": "Two colors in group",
   "slots": [],
@@ -5986,7 +5986,7 @@
   "kind": "message",
   "where": "STEP_INFO › loo-pal",
   "lines": [
-   14902
+   15087
   ],
   "text": "There are exactly two colors, this allows the palisade to have way more impact since now the other side of walls must be the other color. With that in mind we only have one choice for this edge.",
   "slots": [],
@@ -5999,9 +5999,9 @@
   "kind": "message",
   "where": "STEP_INFO › tower-wall",
   "lines": [
-   14903,
-   14904,
-   16871
+   15088,
+   15089,
+   17057
   ],
   "text": "Watchtower",
   "slots": [],
@@ -6014,7 +6014,7 @@
   "kind": "message",
   "where": "STEP_INFO › tower-wall",
   "lines": [
-   14903
+   15088
   ],
   "text": "This edge is next to a watchtower, and we know from the watchtower digit that it must be a wall.",
   "slots": [],
@@ -6027,7 +6027,7 @@
   "kind": "message",
   "where": "STEP_INFO › tower-link",
   "lines": [
-   14904
+   15089
   ],
   "text": "This edge is next to a watchtower, and we know from the watchtower digit that it must be a link.",
   "slots": [],
@@ -6040,7 +6040,7 @@
   "kind": "message",
   "where": "STEP_INFO › tower-wrap",
   "lines": [
-   14905
+   15090
   ],
   "text": "Too small for wrapping",
   "slots": [],
@@ -6053,7 +6053,7 @@
   "kind": "message",
   "where": "STEP_INFO › tower-wrap",
   "lines": [
-   14905
+   15090
   ],
   "text": "In this puzzle there is no way for a piece to wrap around a watchtower to hit two opposite tiles. This can come from size limitation, shape bank, area number… since we can’t wrap around the count of the watchtower decides this edge.",
   "slots": [],
@@ -6066,7 +6066,7 @@
   "kind": "message",
   "where": "STEP_INFO › compass",
   "lines": [
-   14906
+   15091
   ],
   "text": "If those two tiles were to join, they would make it impossible for the compass to satisfy a number, so they are walled.",
   "slots": [],
@@ -6079,7 +6079,7 @@
   "kind": "message",
   "where": "STEP_INFO › compass",
   "lines": [
-   14906
+   15091
   ],
   "text": "If those two tiles were walled off, they would make it impossible for the compass to satisfy a number, so they are linked together.",
   "slots": [],
@@ -6092,7 +6092,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-block",
   "lines": [
-   14907
+   15092
   ],
   "text": "Can't reach",
   "slots": [],
@@ -6105,7 +6105,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-block",
   "lines": [
-   14907
+   15092
   ],
   "text": "This tile will never be reached by a certain compass since it doesn't have enough reach, that means it must be walled off.",
   "slots": [],
@@ -6118,7 +6118,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-budget",
   "lines": [
-   14908
+   15093
   ],
   "text": "Which is grabable",
   "slots": [],
@@ -6131,7 +6131,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-budget",
   "lines": [
-   14908
+   15093
   ],
   "text": "This compass needs a rose it's missing, and the path to grab that rose has to go through there or else the number on the compass would need to be broken.",
   "slots": [],
@@ -6144,7 +6144,7 @@
   "kind": "message",
   "where": "STEP_INFO › diff-clash",
   "lines": [
-   14909
+   15094
   ],
   "text": "x+1 is not x",
   "slots": [],
@@ -6157,7 +6157,7 @@
   "kind": "message",
   "where": "STEP_INFO › diff-clash",
   "lines": [
-   14909
+   15094
   ],
   "text": "A piece here touches two difference walls with different numbers. No matter the size, the two tiles on the other side of those wall must be different. You can never have the difference between a and b be two different number at the same time.",
   "slots": [],
@@ -6170,7 +6170,7 @@
   "kind": "message",
   "where": "STEP_INFO › diff-small",
   "lines": [
-   14910
+   15095
   ],
   "text": "Not much allowed",
   "slots": [],
@@ -6183,7 +6183,7 @@
   "kind": "message",
   "where": "STEP_INFO › diff-small",
   "lines": [
-   14910
+   15095
   ],
   "text": "Every Difference wall of N has a piece of at most (Maximum − N) tiles on one side. With Mismatch every shape is used once, so there are only a few such small pieces. The solver tried every way to place them so that each of those walls has one on a side, and in all of them this edge is the same.",
   "slots": [],
@@ -6196,9 +6196,9 @@
   "kind": "message",
   "where": "STEP_INFO › rose-join",
   "lines": [
-   14911,
-   14912,
-   15258
+   15096,
+   15097,
+   15444
   ],
   "text": "Grouping the roses",
   "slots": [],
@@ -6211,7 +6211,7 @@
   "kind": "message",
   "where": "STEP_INFO › rose-join",
   "lines": [
-   14911
+   15096
   ],
   "text": "There are multiple types of roses here, and we tried every grouping. In all of those, these roses are in the same piece.",
   "slots": [],
@@ -6224,7 +6224,7 @@
   "kind": "message",
   "where": "STEP_INFO › rose-cover",
   "lines": [
-   14912
+   15097
   ],
   "text": "There are multiple type of roses here, and we tried every grouping. In all of those the two roses here are different pieces.",
   "slots": [],
@@ -6237,7 +6237,7 @@
   "kind": "message",
   "where": "STEP_INFO › label",
   "lines": [
-   14913
+   15098
   ],
   "text": "Which piece each tile belongs to",
   "slots": [],
@@ -6250,7 +6250,7 @@
   "kind": "message",
   "where": "STEP_INFO › label",
   "lines": [
-   14913
+   15098
   ],
   "text": "Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. No matter the arrangement, these two tiles can never hold the same symbol, so they are separate.",
   "slots": [],
@@ -6263,7 +6263,7 @@
   "kind": "message",
   "where": "STEP_INFO › label",
   "lines": [
-   14913
+   15098
   ],
   "text": "Every piece holds exactly one of each symbol here, that means we can assign each tile to one of these symbols, similarly to saying each symbol is a color and a certain tile must be one of them. These two tiles are known to be part of the same symbol, so they must be linked.",
   "slots": [],
@@ -6276,7 +6276,7 @@
   "kind": "message",
   "where": "STEP_INFO › box-hall",
   "lines": [
-   14914
+   15099
   ],
   "text": "Reserved elsewhere",
   "slots": [],
@@ -6289,7 +6289,7 @@
   "kind": "message",
   "where": "STEP_INFO › box-hall",
   "lines": [
-   14914
+   15099
   ],
   "text": "When two places must hold exactly two pieces (for example the 1x1 and 1x2), even if we don’t know which one is where, we know the rest of the puzzle can’t use those. This is true for n tiles holding n pieces, since all of those are reserved for those spots, rest of the puzzle must use other shapes",
   "slots": [],
@@ -6302,9 +6302,9 @@
   "kind": "message",
   "where": "STEP_INFO › mismatch-hall",
   "lines": [
-   14915,
-   14938,
-   14957
+   15100,
+   15124,
+   15143
   ],
   "text": "All shapes are taken",
   "slots": [],
@@ -6317,7 +6317,7 @@
   "kind": "message",
   "where": "STEP_INFO › mismatch-hall",
   "lines": [
-   14915
+   15100
   ],
   "text": "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was linked, one of those shapes will have no other place left, so the puzzle would be impossible.",
   "slots": [],
@@ -6330,7 +6330,7 @@
   "kind": "message",
   "where": "STEP_INFO › mismatch-hall",
   "lines": [
-   14915
+   15100
   ],
   "text": "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle. If this edge was walled, one of those shapes will have no other place left, so the puzzle would be impossible.",
   "slots": [],
@@ -6343,7 +6343,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-box",
   "lines": [
-   14916
+   15101
   ],
   "text": "Rectangles for compasses",
   "slots": [],
@@ -6356,7 +6356,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-box",
   "lines": [
-   14916
+   15101
   ],
   "text": "When every piece is a rectangle, compasses are way more restricted since wrapping around is irrelevant. Knowing this, this edge is forced.",
   "slots": [],
@@ -6369,7 +6369,7 @@
   "kind": "message",
   "where": "STEP_INFO › gemini-place",
   "lines": [
-   14917
+   15102
   ],
   "text": "The solver just blindly tried all placements for the piece across that Gemini wall, all of them need this wall.",
   "slots": [],
@@ -6382,7 +6382,7 @@
   "kind": "message",
   "where": "STEP_INFO › gemini-place",
   "lines": [
-   14917
+   15102
   ],
   "text": "The solver just blindly tried all placements for the piece across that Gemini wall, all of them need this link.",
   "slots": [],
@@ -6395,7 +6395,7 @@
   "kind": "message",
   "where": "STEP_INFO › delta-place",
   "lines": [
-   14918
+   15103
   ],
   "text": "The solver just blindly tried all placements for the piece across that Delta wall, all of them need this wall.",
   "slots": [],
@@ -6408,7 +6408,7 @@
   "kind": "message",
   "where": "STEP_INFO › delta-place",
   "lines": [
-   14918
+   15103
   ],
   "text": "The solver just blindly tried all placements for the piece across that Delta wall, all of them need this link.",
   "slots": [],
@@ -6421,7 +6421,7 @@
   "kind": "message",
   "where": "STEP_INFO › region-merge",
   "lines": [
-   14919
+   15104
   ],
   "text": "Too big to be separate",
   "slots": [],
@@ -6434,7 +6434,7 @@
   "kind": "message",
   "where": "STEP_INFO › region-merge",
   "lines": [
-   14919
+   15104
   ],
   "text": "These two pieces must be the same, even if they don’t touch yet, since their size would be too big for the puzzle if they weren’t.",
   "slots": [],
@@ -6447,7 +6447,7 @@
   "kind": "message",
   "where": "STEP_INFO › size-cut",
   "lines": [
-   14920
+   15105
   ],
   "text": "Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a wall.",
   "slots": [],
@@ -6460,7 +6460,7 @@
   "kind": "message",
   "where": "STEP_INFO › size-cut",
   "lines": [
-   14920
+   15105
   ],
   "text": "Every piece here has the same size, and this place is a choke point, to satisfy the size requirement it has to be a link.",
   "slots": [],
@@ -6473,7 +6473,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-wrap",
   "lines": [
-   14921
+   15106
   ],
   "text": "This compass must have this tile to have enough for one of its numbers, so it’s a link",
   "slots": [],
@@ -6486,8 +6486,8 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-place",
   "lines": [
-   14922,
-   14955
+   15107,
+   15141
   ],
   "text": "The solver just blindly tried every way to place this piece. In all of them this needs to be a wall.",
   "slots": [],
@@ -6500,8 +6500,8 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-place",
   "lines": [
-   14922,
-   14955
+   15107,
+   15141
   ],
   "text": "The solver just blindly tried every way to place this piece. In all of them this needs to be a link.",
   "slots": [],
@@ -6514,7 +6514,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-crowd",
   "lines": [
-   14923
+   15108
   ],
   "text": "Size of compasses",
   "slots": [],
@@ -6527,7 +6527,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-crowd",
   "lines": [
-   14923
+   15108
   ],
   "text": "Every compass also has a minimum size, and we are getting size limited. Making this edge a link would force the total size to overflow, it must be a wall.",
   "slots": [],
@@ -6540,7 +6540,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-crowd",
   "lines": [
-   14923
+   15108
   ],
   "text": "Every compass also has a minimum size, and we are getting size limited. Making this edge a wall would force the total size to overflow, it must be a link.",
   "slots": [],
@@ -6553,7 +6553,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-excl",
   "lines": [
-   14924
+   15109
   ],
   "text": "This tile stays out",
   "slots": [],
@@ -6566,7 +6566,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-excl",
   "lines": [
-   14924
+   15109
   ],
   "text": "Putting this tile in the compass piece breaks a rule, so it belongs to another piece.",
   "slots": [],
@@ -6579,7 +6579,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-full",
   "lines": [
-   14925
+   15110
   ],
   "text": "Compass side full",
   "slots": [],
@@ -6592,7 +6592,7 @@
   "kind": "message",
   "where": "STEP_INFO › cmp-full",
   "lines": [
-   14925
+   15110
   ],
   "text": "This compass already has as many tiles on this side as its number asks for (none, for a 0). This tile is on that side, so it would be one too many: it is walled off.",
   "slots": [],
@@ -6605,13 +6605,12 @@
   "kind": "message",
   "where": "STEP_INFO › rel-place",
   "lines": [
-   14926
+   15111
   ],
   "text": "Rectangles on both sides of a size wall",
   "slots": [],
   "note": "Title or explanation of a step in the step-by-step view.",
-  "id": "T1394",
-  "isNew": true
+  "id": "T1394"
  },
  {
   "sec": "steps",
@@ -6619,13 +6618,12 @@
   "kind": "message",
   "where": "STEP_INFO › rel-place",
   "lines": [
-   14926
+   15111
   ],
   "text": "This edge is a wall. Every piece is a rectangle, and this wall in the board says how the sizes of the two pieces beside it compare. The solver tried every pair of rectangles that could stand on its two sides, each with a size that fits it and each leaving room across its other size walls for pieces that fit them too. In every pair that works, this edge is on the edge of a rectangle.",
   "slots": [],
   "note": "Title or explanation of a step in the step-by-step view.",
-  "id": "T1395",
-  "isNew": true
+  "id": "T1395"
  },
  {
   "sec": "steps",
@@ -6633,12 +6631,53 @@
   "kind": "message",
   "where": "STEP_INFO › rel-place",
   "lines": [
-   14926
+   15111
   ],
   "text": "This edge is a link. Every piece is a rectangle, and this wall in the board says how the sizes of the two pieces beside it compare. The solver tried every pair of rectangles that could stand on its two sides, each with a size that fits it and each leaving room across its other size walls for pieces that fit them too. In every pair that works, this edge is inside a rectangle.",
   "slots": [],
   "note": "Title or explanation of a step in the step-by-step view.",
-  "id": "T1396",
+  "id": "T1396"
+ },
+ {
+  "sec": "steps",
+  "area": "Step-by-step reasoning",
+  "kind": "message",
+  "where": "STEP_INFO › rel-shape",
+  "lines": [
+   15112
+  ],
+  "text": "Pieces on both sides of a size wall",
+  "slots": [],
+  "note": "Title or explanation of a step in the step-by-step view.",
+  "id": "T1398",
+  "isNew": true
+ },
+ {
+  "sec": "steps",
+  "area": "Step-by-step reasoning",
+  "kind": "message",
+  "where": "STEP_INFO › rel-shape",
+  "lines": [
+   15112
+  ],
+  "text": "This edge is a wall. This wall in the board says how the sizes of the two pieces beside it compare, and few shapes can stand on its two sides. The solver tried every pair of pieces that could stand there, each with a size and a shape that fit it and each leaving room across its other size walls for pieces that fit them too. In every pair that works, this edge is on the edge of a piece.",
+  "slots": [],
+  "note": "Title or explanation of a step in the step-by-step view.",
+  "id": "T1399",
+  "isNew": true
+ },
+ {
+  "sec": "steps",
+  "area": "Step-by-step reasoning",
+  "kind": "message",
+  "where": "STEP_INFO › rel-shape",
+  "lines": [
+   15112
+  ],
+  "text": "This edge is a link. This wall in the board says how the sizes of the two pieces beside it compare, and few shapes can stand on its two sides. The solver tried every pair of pieces that could stand there, each with a size and a shape that fit it and each leaving room across its other size walls for pieces that fit them too. In every pair that works, this edge is inside a piece.",
+  "slots": [],
+  "note": "Title or explanation of a step in the step-by-step view.",
+  "id": "T1400",
   "isNew": true
  },
  {
@@ -6647,7 +6686,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14929
+   15115
   ],
   "text": "Two clues, two pieces",
   "slots": [],
@@ -6660,7 +6699,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14929
+   15115
   ],
   "text": "The solver tried these two clues in one piece, and the rules could not all be met that way. So they are in different pieces, and are walled off.",
   "slots": [],
@@ -6673,7 +6712,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14934
+   15120
   ],
   "text": "Can’t merge",
   "slots": [],
@@ -6686,7 +6725,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14934
+   15120
   ],
   "text": "Those two groups when merged would form a shape we know isn’t allowed. They need to be walled off.",
   "slots": [],
@@ -6699,7 +6738,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14935
+   15121
   ],
   "text": "Closed in area",
   "slots": [],
@@ -6712,8 +6751,8 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14935,
-   14937
+   15121,
+   15123
   ],
   "text": "This area is closed in and known to have exactly as many pieces as we currently have. This means the pieces we currently have are all on their own, with walls between them.",
   "slots": [],
@@ -6726,7 +6765,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14936
+   15122
   ],
   "text": "The solver reduced the possible size of those two pieces, and none of those match. Since we know they have different size they are different pieces.",
   "slots": [],
@@ -6739,7 +6778,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14937
+   15123
   ],
   "text": "Closed in areas",
   "slots": [],
@@ -6752,7 +6791,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14937
+   15123
   ],
   "text": "The solver knows the minimum and maximum amount of total pieces in this puzzle. This closed in spot must be one piece to satisfy that.",
   "slots": [],
@@ -6765,7 +6804,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14938
+   15124
   ],
   "text": "We have few pieces possible in this puzzle, and with mismatch we can find what are all of the pieces that must be placed in the puzzle.",
   "slots": [],
@@ -6778,7 +6817,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14939
+   15125
   ],
   "text": "Gemini != delta",
   "slots": [],
@@ -6791,7 +6830,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14939
+   15125
   ],
   "text": "If a piece touches both a Gemini and a delta wall, we know the tiles on the other side of those are different pieces. So they must be walled off.",
   "slots": [],
@@ -6804,7 +6843,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14940
+   15126
   ],
   "text": "Where to put this size",
   "slots": [],
@@ -6817,7 +6856,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14940
+   15126
   ],
   "text": "Touching pieces always have different sizes. This piece has a known size, and the solver listed every place it can take where it touches no other piece of that size. They all agree on this edge.",
   "slots": [],
@@ -6830,8 +6869,8 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14941,
-   14954
+   15127,
+   15140
   ],
   "text": "The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.",
   "slots": [],
@@ -6844,7 +6883,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14942
+   15128
   ],
   "text": "The solver just blindly tried every way to place this area number. In every possibility this needs to be a wall.",
   "slots": [],
@@ -6857,7 +6896,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14942
+   15128
   ],
   "text": "The solver just blindly tried every way to place this area number. In every possibility this needs to be a link.",
   "slots": [],
@@ -6870,9 +6909,9 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14943,
-   14944,
-   14945
+   15129,
+   15130,
+   15131
   ],
   "text": "Trivial case",
   "slots": [],
@@ -6885,7 +6924,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14943
+   15129
   ],
   "text": "There is only one size possible with size separation, the whole puzzle is the piece.",
   "slots": [],
@@ -6898,7 +6937,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14944
+   15130
   ],
   "text": "There is only one shape possible with mingle shape, the whole puzzle is the piece.",
   "slots": [],
@@ -6911,7 +6950,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14945
+   15131
   ],
   "text": "There is only one size possible with heterogeneous, the whole puzzle is the piece.",
   "slots": [],
@@ -6924,7 +6963,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14946
+   15132
   ],
   "text": "Two possible sizes",
   "slots": [],
@@ -6937,7 +6976,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14946
+   15132
   ],
   "text": "There are exactly two sizes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.",
   "slots": [],
@@ -6950,7 +6989,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14947
+   15133
   ],
   "text": "Two shapes possible",
   "slots": [],
@@ -6963,7 +7002,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14947
+   15133
   ],
   "text": "There are exactly two shapes possible, this forces the result to be a checkerboard pattern. This means any corner must hold 0 2 or 4 walls, and for this corner there is only one choice.",
   "slots": [],
@@ -6976,7 +7015,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14948
+   15134
   ],
   "text": "Some of these shapes are known to be the same piece and some are known to be different pieces, so these edges must follow.",
   "slots": [],
@@ -6989,7 +7028,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14949
+   15135
   ],
   "text": "The solver just blindly checked every way to place this polyomino. Every single one that worked had these edges in common so they must be in a solution.",
   "slots": [],
@@ -7002,7 +7041,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14950
+   15136
   ],
   "text": "The solver just blindly tried every placement for this group that is in the bank shape. In every one these edges need to be the same.",
   "slots": [],
@@ -7015,7 +7054,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14951
+   15137
   ],
   "text": "The board has a choke point here, and only one choice for it keeps the remaining area possible with the size of the pieces.",
   "slots": [],
@@ -7028,7 +7067,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14952
+   15138
   ],
   "text": "We already know the match shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.",
   "slots": [],
@@ -7041,7 +7080,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14953
+   15139
   ],
   "text": "This group can only be one shape. The solver just blindly checked every way to place this piece. Every single one that worked had these edges in common so they must be in a solution.",
   "slots": [],
@@ -7054,7 +7093,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14955
+   15141
   ],
   "text": "The solver just blindly tried every way to place this piece. In all of them these edges are the same.",
   "slots": [],
@@ -7067,7 +7106,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14956
+   15142
   ],
   "text": "Same shape means same size",
   "slots": [],
@@ -7080,7 +7119,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14956
+   15142
   ],
   "text": "Since Match forces each shape to be the same, that means each size is the same. Only some of those work with the whole board, and joining those would force it to break, so it’s a wall",
   "slots": [],
@@ -7093,8 +7132,8 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14957,
-   14959
+   15143,
+   15145
   ],
   "text": "Only some piece sizes can still cover the whole board. These two groups can’t merge otherwise they would have a size that isn’t allowed.",
   "slots": [],
@@ -7107,7 +7146,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14958
+   15144
   ],
   "text": "Can’t join",
   "slots": [],
@@ -7120,7 +7159,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14958
+   15144
   ],
   "text": "Joined, these two groups would hold a shape of the Omits, so there is a wall between them.",
   "slots": [],
@@ -7133,7 +7172,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   14959
+   15145
   ],
   "text": "Sizes allowed",
   "slots": [],
@@ -7146,7 +7185,7 @@
   "kind": "message",
   "where": "STEP_WHY_EXTRA › size",
   "lines": [
-   14969
+   15155
   ],
   "text": "a piece would get a size the size rules do not allow",
   "slots": [],
@@ -7159,7 +7198,7 @@
   "kind": "message",
   "where": "STEP_WHY_EXTRA › wall-inside",
   "lines": [
-   14970
+   15156
   ],
   "text": "a wall would lie inside one piece",
   "slots": [],
@@ -7172,7 +7211,7 @@
   "kind": "message",
   "where": "STEP_WHY_EXTRA › forbidden",
   "lines": [
-   14971
+   15157
   ],
   "text": "two tiles that cannot share a piece would be joined",
   "slots": [],
@@ -7185,7 +7224,7 @@
   "kind": "message",
   "where": "STEP_WHY_EXTRA › no-exit",
   "lines": [
-   14972
+   15158
   ],
   "text": "a group that still has to grow would have no way out",
   "slots": [],
@@ -7198,8 +7237,8 @@
   "kind": "message",
   "where": "STEP_WHY_EXTRA › reach",
   "lines": [
-   14973,
-   14974
+   15159,
+   15160
   ],
   "text": "a group could not reach enough tiles to be big enough",
   "slots": [],
@@ -7212,7 +7251,7 @@
   "kind": "message",
   "where": "STEP_WHY_EXTRA › compass",
   "lines": [
-   14975
+   15161
   ],
   "text": "a compass piece could not get all its numbers",
   "slots": [],
@@ -7225,7 +7264,7 @@
   "kind": "message",
   "where": "out › title",
   "lines": [
-   15220
+   15406
   ],
   "text": "{1} (part {2} / {3})",
   "slots": [
@@ -7242,7 +7281,7 @@
   "kind": "message",
   "where": "stepTexts",
   "lines": [
-   15222
+   15408
   ],
   "text": "Same thing as before",
   "slots": [],
@@ -7255,9 +7294,9 @@
   "kind": "message",
   "where": "stepTexts",
   "lines": [
-   15223,
-   15224,
-   15225
+   15409,
+   15410,
+   15411
   ],
   "text": "We use the exact same logic here.",
   "slots": [],
@@ -7270,7 +7309,7 @@
   "kind": "message",
   "where": "stepTextsBase › kicker",
   "lines": [
-   15233
+   15419
   ],
   "text": "Start",
   "slots": [],
@@ -7283,7 +7322,7 @@
   "kind": "message",
   "where": "stepTextsBase › title",
   "lines": [
-   15233
+   15419
   ],
   "text": "The puzzle as given",
   "slots": [],
@@ -7296,9 +7335,9 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15234,
-   15235,
-   15236
+   15420,
+   15421,
+   15422
   ],
   "text": "Go step by step to see what the solver proves one deduction at a time. Everything proven holds in every tiling.",
   "slots": [],
@@ -7311,7 +7350,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15237
+   15423
   ],
   "text": "Sadly this puzzle stumped the solver so everything is done by an exhaustive search. Or it’s small enough it assumed it would be the fastest.",
   "slots": [],
@@ -7324,8 +7363,8 @@
   "kind": "message",
   "where": "meta",
   "lines": [
-   15243,
-   15243
+   15429,
+   15429
   ],
   "text": "already same piece",
   "slots": [],
@@ -7338,7 +7377,7 @@
   "kind": "message",
   "where": "what",
   "lines": [
-   15248
+   15434
   ],
   "text": "one symbol",
   "slots": [],
@@ -7351,7 +7390,7 @@
   "kind": "message",
   "where": "what",
   "lines": [
-   15248
+   15434
   ],
   "text": "one rose of each type",
   "slots": [],
@@ -7364,7 +7403,7 @@
   "kind": "message",
   "where": "what",
   "lines": [
-   15248
+   15434
   ],
   "text": "one of the area numbers",
   "slots": [],
@@ -7377,14 +7416,14 @@
   "kind": "message",
   "where": "stepTextsBase › kicker",
   "lines": [
-   15249,
-   15252,
-   15254,
-   15256,
-   15258,
-   15260,
-   15262,
-   15303
+   15435,
+   15438,
+   15440,
+   15442,
+   15444,
+   15446,
+   15448,
+   15489
   ],
   "text": "Rule",
   "slots": [],
@@ -7397,12 +7436,12 @@
   "kind": "message",
   "where": "stepTextsBase › title",
   "lines": [
-   15249,
-   15252,
-   15262,
-   15264,
-   15264,
-   15491
+   15435,
+   15438,
+   15448,
+   15450,
+   15450,
+   15677
   ],
   "text": "Far link",
   "slots": [],
@@ -7415,7 +7454,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15250
+   15436
   ],
   "text": "Every piece holds exactly {1}. Even if they don’t touch yet, those tiles are the same piece, so they will be marked with the same color.",
   "slots": [
@@ -7430,7 +7469,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15253
+   15439
   ],
   "text": "Those two area numbers even if far away must be together, otherwise they would not have enough space for them in this closed space. We’ll mark them with the same color.",
   "slots": [],
@@ -7443,7 +7482,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15255
+   15441
   ],
   "text": "these tiles are",
   "slots": [],
@@ -7456,7 +7495,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15255
+   15441
   ],
   "text": "this tile is",
   "slots": [],
@@ -7469,7 +7508,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15255
+   15441
   ],
   "text": "There are only two pieces, and the inequality walls say which one is bigger: every tile on the bigger side of an inequality is in the bigger piece, every tile on the smaller side is in the smaller one. So {1} in the same piece.",
   "slots": [
@@ -7484,7 +7523,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15257
+   15443
   ],
   "text": "these tiles belong",
   "slots": [],
@@ -7497,7 +7536,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15257
+   15443
   ],
   "text": "this tile belongs",
   "slots": [],
@@ -7510,7 +7549,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15257
+   15443
   ],
   "text": "Two tiles known to be in different pieces can’t both be in this piece, so one tile of every such pair is outside it. This piece needs so much of the board that the tiles left outside are only just enough for that, so {1} to the piece as well.",
   "slots": [
@@ -7525,7 +7564,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15259
+   15445
   ],
   "text": "There are multiple types of roses here, and we tried every grouping. In all of those, these roses are in the same piece, even if they don’t touch yet. We’ll mark them with the same color.",
   "slots": [],
@@ -7538,8 +7577,8 @@
   "kind": "message",
   "where": "stepTextsBase › title",
   "lines": [
-   15260,
-   15491
+   15446,
+   15677
   ],
   "text": "The only path",
   "slots": [],
@@ -7552,7 +7591,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15261
+   15447
   ],
   "text": "they belong",
   "slots": [],
@@ -7565,7 +7604,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15261
+   15447
   ],
   "text": "it belongs",
   "slots": [],
@@ -7578,7 +7617,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15261
+   15447
   ],
   "text": "Tiles of one piece that do not touch still have to connect at the end of the day. And every way to link them goes through those tiles, so {1} to that piece as well.",
   "slots": [
@@ -7593,7 +7632,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15263
+   15449
   ],
   "text": "Even if far away, those two tiles must be the same piece, we’ll mark them the same color.",
   "slots": [],
@@ -7606,7 +7645,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15265
+   15451
   ],
   "text": "The solver tried to make those two tiles different pieces and it breaks some rules on the way. They have to be the same piece and so will be the same color.",
   "slots": [],
@@ -7619,7 +7658,7 @@
   "kind": "message",
   "where": "title",
   "lines": [
-   15269
+   15455
   ],
   "text": "These tiles are linked",
   "slots": [],
@@ -7632,7 +7671,7 @@
   "kind": "message",
   "where": "title",
   "lines": [
-   15269
+   15455
   ],
   "text": "These tiles aren’t linked",
   "slots": [],
@@ -7645,7 +7684,7 @@
   "kind": "message",
   "where": "concl",
   "lines": [
-   15270
+   15456
   ],
   "text": "There is a link at this edge.",
   "slots": [],
@@ -7658,7 +7697,7 @@
   "kind": "message",
   "where": "concl",
   "lines": [
-   15270
+   15456
   ],
   "text": "There is a wall at this edge.",
   "slots": [],
@@ -7671,7 +7710,7 @@
   "kind": "message",
   "where": "other",
   "lines": [
-   15271
+   15457
   ],
   "text": "a wall there",
   "slots": [],
@@ -7684,7 +7723,7 @@
   "kind": "message",
   "where": "other",
   "lines": [
-   15271
+   15457
   ],
   "text": "a link there",
   "slots": [],
@@ -7697,7 +7736,7 @@
   "kind": "message",
   "where": "stepTextsBase › kicker",
   "lines": [
-   15275
+   15461
   ],
   "text": "Checked by contradiction of the other way",
   "slots": [],
@@ -7710,7 +7749,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15276
+   15462
   ],
   "text": "it broke by contradiction from other rules",
   "slots": [],
@@ -7723,7 +7762,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15276
+   15462
   ],
   "text": "{1} The solver tried {2} instead and found that {3}.",
   "slots": [
@@ -7740,7 +7779,7 @@
   "kind": "message",
   "where": "stepTextsBase › kicker",
   "lines": [
-   15278
+   15464
   ],
   "text": "Checked by search",
   "slots": [],
@@ -7753,7 +7792,7 @@
   "kind": "message",
   "where": "stepTextsBase › text",
   "lines": [
-   15279
+   15465
   ],
   "text": "{1} The solver tried every way to go on with {2} instead, and none of them works out. This is a brute-force check, not pretty, but it works.",
   "slots": [
@@ -7769,7 +7808,7 @@
   "kind": "message",
   "where": "stepTextsBase",
   "lines": [
-   15293
+   15479
   ],
   "text": "These tiles are linked, otherwise it would break a rule ({1}).",
   "slots": [
@@ -7784,7 +7823,7 @@
   "kind": "message",
   "where": "stepTextsBase",
   "lines": [
-   15293
+   15479
   ],
   "text": "These tiles are linked.",
   "slots": [],
@@ -7797,7 +7836,7 @@
   "kind": "message",
   "where": "stepTextsBase",
   "lines": [
-   15294
+   15480
   ],
   "text": "These tiles are walled off, otherwise it would break a rule ({1}).",
   "slots": [
@@ -7812,7 +7851,7 @@
   "kind": "message",
   "where": "stepTextsBase",
   "lines": [
-   15294
+   15480
   ],
   "text": "This also works with the rules already used before.",
   "slots": [],
@@ -7825,7 +7864,7 @@
   "kind": "message",
   "where": "res",
   "lines": [
-   15298
+   15484
   ],
   "text": "open edge",
   "slots": [],
@@ -7838,7 +7877,7 @@
   "kind": "message",
   "where": "res",
   "lines": [
-   15298
+   15484
   ],
   "text": "open edges",
   "slots": [],
@@ -7851,7 +7890,7 @@
   "kind": "message",
   "where": "res",
   "lines": [
-   15298
+   15484
   ],
   "text": "This decides the outlined edges: {1} and {2}.",
   "slots": [
@@ -7867,7 +7906,7 @@
   "kind": "message",
   "where": "res",
   "lines": [
-   15299
+   15485
   ],
   "text": "So the outlined edge is a wall.",
   "slots": [],
@@ -7880,7 +7919,7 @@
   "kind": "message",
   "where": "res",
   "lines": [
-   15299
+   15485
   ],
   "text": "So the {1} outlined edges are walls.",
   "slots": [
@@ -7895,7 +7934,7 @@
   "kind": "message",
   "where": "res",
   "lines": [
-   15300
+   15486
   ],
   "text": "So the outlined edge is a link.",
   "slots": [],
@@ -7908,7 +7947,7 @@
   "kind": "message",
   "where": "res",
   "lines": [
-   15300
+   15486
   ],
   "text": "So the {1} outlined edges are links.",
   "slots": [
@@ -7923,7 +7962,7 @@
   "kind": "message",
   "where": "stepTextsBase › kicker",
   "lines": [
-   15303
+   15489
   ],
   "text": "Follows from the proof above",
   "slots": [],
@@ -7936,7 +7975,7 @@
   "kind": "message",
   "where": "makeFinalStep › kicker",
   "lines": [
-   15313
+   15499
   ],
   "text": "Solved",
   "slots": [],
@@ -7949,7 +7988,7 @@
   "kind": "message",
   "where": "makeFinalStep › title",
   "lines": [
-   15313
+   15499
   ],
   "text": "Every edge is decided",
   "slots": [],
@@ -7962,7 +8001,7 @@
   "kind": "message",
   "where": "makeFinalStep › text",
   "lines": [
-   15313
+   15499
   ],
   "text": "The rules above settled every edge, and the exact solver confirmed that this puzzle is indeed unique !",
   "slots": [],
@@ -7975,7 +8014,7 @@
   "kind": "message",
   "where": "makeFinalStep › kicker",
   "lines": [
-   15314
+   15500
   ],
   "text": "Exhaustive search",
   "slots": [],
@@ -7988,7 +8027,7 @@
   "kind": "message",
   "where": "makeFinalStep › title",
   "lines": [
-   15314
+   15500
   ],
   "text": "The rest is found by search",
   "slots": [],
@@ -8001,7 +8040,7 @@
   "kind": "message",
   "where": "makeFinalStep › text",
   "lines": [
-   15315
+   15501
   ],
   "text": "The rules before settled {1} out of {2} edges. The solver was stopped before it could decide the other {3} one by one, so they come from its exhaustive search, drawn in purple.",
   "slots": [
@@ -8018,7 +8057,7 @@
   "kind": "message",
   "where": "makeFinalStep › kicker",
   "lines": [
-   15317
+   15503
   ],
   "text": "Not unique",
   "slots": [],
@@ -8031,7 +8070,7 @@
   "kind": "message",
   "where": "makeFinalStep › title",
   "lines": [
-   15317
+   15503
   ],
   "text": "More than one tiling remains",
   "slots": [],
@@ -8044,7 +8083,7 @@
   "kind": "message",
   "where": "makeFinalStep › text",
   "lines": [
-   15318
+   15504
   ],
   "text": "at least",
   "slots": [],
@@ -8057,7 +8096,7 @@
   "kind": "message",
   "where": "makeFinalStep › text",
   "lines": [
-   15318
+   15504
   ],
   "text": "Everything above holds in every tiling. For the other {1} of {2} edges the rules could not decide and the solver found {3}two different tilings. Edges found by search are drawn in purple.",
   "slots": [
@@ -8074,8 +8113,8 @@
   "kind": "message",
   "where": "view › label",
   "lines": [
-   15406,
-   15428
+   15592,
+   15614
   ],
   "text": "Step {1} out of {2}",
   "slots": [
@@ -8091,7 +8130,7 @@
   "kind": "message",
   "where": "renderStepsView",
   "lines": [
-   15417
+   15603
   ],
   "text": "Final tiling{1}",
   "slots": [
@@ -8106,7 +8145,7 @@
   "kind": "message",
   "where": "renderStepsView",
   "lines": [
-   15428
+   15614
   ],
   "text": "Start, {1} step{2}",
   "slots": [
@@ -8122,7 +8161,7 @@
   "kind": "message",
   "where": "renderStepsView",
   "lines": [
-   15428
+   15614
   ],
   "text": "Result, step {1} of {2}",
   "slots": [
@@ -8138,7 +8177,7 @@
   "kind": "message",
   "where": "renderStepsView",
   "lines": [
-   15435
+   15621
   ],
   "text": "Tiling A",
   "slots": [],
@@ -8151,7 +8190,7 @@
   "kind": "message",
   "where": "renderStepsView",
   "lines": [
-   15435
+   15621
   ],
   "text": "Tiling B",
   "slots": [],
@@ -8164,7 +8203,7 @@
   "kind": "message",
   "where": "replayDeductionTrace",
   "lines": [
-   15704
+   15890
   ],
   "text": "Replaying the solver’s reasoning…",
   "slots": [],
@@ -8177,7 +8216,7 @@
   "kind": "message",
   "where": "replayDeductionTrace",
   "lines": [
-   15728
+   15914
   ],
   "text": "Replaying the solver’s reasoning… {1} of {2} edges decided",
   "slots": [
@@ -8193,7 +8232,7 @@
   "kind": "message",
   "where": "replayDeductionTrace",
   "lines": [
-   15735
+   15921
   ],
   "text": "Cancelled.",
   "slots": [],
@@ -8206,7 +8245,7 @@
   "kind": "message",
   "where": "replayDeductionTrace",
   "lines": [
-   15736
+   15922
   ],
   "text": "The replay stopped early: {1}",
   "slots": [
@@ -8396,7 +8435,20 @@
   "text": "no two rectangles fit on both sides of this wall that compares sizes, with the walls around them",
   "slots": [],
   "note": "Reason shown after \"Impossible:\" in the solver result and inside step-by-step explanations.",
-  "id": "T1393",
+  "id": "T1393"
+ },
+ {
+  "sec": "why",
+  "area": "Why something is impossible",
+  "kind": "message",
+  "where": "WHY_TEXT › rel-shape",
+  "lines": [
+   2669
+  ],
+  "text": "no two pieces fit on both sides of this wall that compares sizes, with the walls around them",
+  "slots": [],
+  "note": "Reason shown after \"Impossible:\" in the solver result and inside step-by-step explanations.",
+  "id": "T1397",
   "isNew": true
  },
  {
@@ -8405,7 +8457,7 @@
   "kind": "message",
   "where": "WHY_TEXT › rose-cover",
   "lines": [
-   2669
+   2670
   ],
   "text": "the rose groups can't be split into pieces with one rose of every type",
   "slots": [],
@@ -8418,7 +8470,7 @@
   "kind": "message",
   "where": "WHY_TEXT › label",
   "lines": [
-   2670
+   2671
   ],
   "text": "some tile can not belong to any piece: every piece holds exactly one symbol, and every symbol is walled off or too far away from it",
   "slots": [],
@@ -8431,7 +8483,7 @@
   "kind": "message",
   "where": "WHY_TEXT › box-hall",
   "lines": [
-   2671
+   2672
   ],
   "text": "There is a group of n tiles that can only hold n-1 possible rectangle shapes, one of them will break",
   "slots": [],
@@ -8444,7 +8496,7 @@
   "kind": "message",
   "where": "WHY_TEXT › box-all",
   "lines": [
-   2672
+   2673
   ],
   "text": "the total puzzle area tells us every rectangle that can be used must be used, but one of them has no placement left",
   "slots": [],
@@ -8457,7 +8509,7 @@
   "kind": "message",
   "where": "WHY_TEXT › place-probe",
   "lines": [
-   2673
+   2674
   ],
   "text": "an area number (or its copy across a gemini) has no possible way to be placed",
   "slots": [],
@@ -8470,7 +8522,7 @@
   "kind": "message",
   "where": "WHY_TEXT › two-piece",
   "lines": [
-   2674
+   2675
   ],
   "text": "knowing the puzzle is exaclty 2 shapes, there isn't a way to group the tiles and fit the clues.",
   "slots": [],
@@ -8483,7 +8535,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mismatch-hall",
   "lines": [
-   2675
+   2676
   ],
   "text": "There is a group of n tiles that can only hold n-1 possible shapes, one of them will break",
   "slots": [],
@@ -8496,7 +8548,7 @@
   "kind": "message",
   "where": "WHY_TEXT › cmp-box",
   "lines": [
-   2676
+   2677
   ],
   "text": "no rectangle fits the numbers of a compass",
   "slots": [],
@@ -8509,8 +8561,8 @@
   "kind": "message",
   "where": "WHY_TEXT › gemini-place",
   "lines": [
-   2677,
-   2678
+   2678,
+   2679
   ],
   "text": "a shape near a gemini is a shape that the other side can't be, or a delta that the other side must be",
   "slots": [],
@@ -8523,7 +8575,7 @@
   "kind": "message",
   "where": "WHY_TEXT › region-merge",
   "lines": [
-   2679
+   2680
   ],
   "text": "two groups that must merge for size reasons can’t merge",
   "slots": [],
@@ -8536,7 +8588,7 @@
   "kind": "message",
   "where": "WHY_TEXT › size-cut",
   "lines": [
-   2680
+   2681
   ],
   "text": "every piece has the same size and a part can’t fit in a way that allows that",
   "slots": [],
@@ -8549,7 +8601,7 @@
   "kind": "message",
   "where": "WHY_TEXT › stamp-size",
   "lines": [
-   2681
+   2682
   ],
   "text": "a polyomino does not fit the size rules or another symbol",
   "slots": [],
@@ -8562,7 +8614,7 @@
   "kind": "message",
   "where": "WHY_TEXT › stamp-shape",
   "lines": [
-   2682
+   2683
   ],
   "text": "two different polyominoes end up in one piece",
   "slots": [],
@@ -8575,7 +8627,7 @@
   "kind": "message",
   "where": "WHY_TEXT › shape-fit",
   "lines": [
-   2683
+   2684
   ],
   "text": "a piece can no longer be the shape of its polyomino",
   "slots": [],
@@ -8588,7 +8640,7 @@
   "kind": "message",
   "where": "WHY_TEXT › bank-fit",
   "lines": [
-   2684
+   2685
   ],
   "text": "a piece can no longer be a shape that is in the shape bank",
   "slots": [],
@@ -8601,7 +8653,7 @@
   "kind": "message",
   "where": "WHY_TEXT › ban-fit",
   "lines": [
-   2685
+   2686
   ],
   "text": "tiles that must share a piece will contain a banned shape",
   "slots": [],
@@ -8614,7 +8666,7 @@
   "kind": "message",
   "where": "WHY_TEXT › solitude-pair",
   "lines": [
-   2686
+   2687
   ],
   "text": "two symbols end up in one piece, but Solitude only allows one symbol per piece",
   "slots": [],
@@ -8627,8 +8679,8 @@
   "kind": "message",
   "where": "WHY_TEXT › solitude-grow",
   "lines": [
-   2687,
-   2688
+   2688,
+   2689
   ],
   "text": "a piece has no symbol yet and will never reach one",
   "slots": [],
@@ -8641,7 +8693,7 @@
   "kind": "message",
   "where": "WHY_TEXT › solitude-region",
   "lines": [
-   2689
+   2690
   ],
   "text": "a region closed in by walls does not hold one symbol per piece",
   "slots": [],
@@ -8654,7 +8706,7 @@
   "kind": "message",
   "where": "WHY_TEXT › area-hall",
   "lines": [
-   2690
+   2691
   ],
   "text": "pieces that must differ in size need more tiles than their region has",
   "slots": [],
@@ -8667,7 +8719,7 @@
   "kind": "message",
   "where": "WHY_TEXT › boxy-fit",
   "lines": [
-   2691
+   2692
   ],
   "text": "we need to fill a shape since boxy is active but there is a wall or hole in the way",
   "slots": [],
@@ -8680,7 +8732,7 @@
   "kind": "message",
   "where": "WHY_TEXT › boxy-corner",
   "lines": [
-   2692
+   2693
   ],
   "text": "the walls at a corner force a bend that will never be filled. And as such breaks boxy",
   "slots": [],
@@ -8693,7 +8745,7 @@
   "kind": "message",
   "where": "WHY_TEXT › boxy-place",
   "lines": [
-   2693
+   2694
   ],
   "text": "a piece that must be a rectangle has no rectangle left, all of them got tested and failed",
   "slots": [],
@@ -8706,7 +8758,7 @@
   "kind": "message",
   "where": "WHY_TEXT › boxy-line",
   "lines": [
-   2694
+   2695
   ],
   "text": "with Boxy a piece of a prime number of tiles can only be a 1 x n strip, and there is no room for one",
   "slots": [],
@@ -8719,9 +8771,9 @@
   "kind": "message",
   "where": "WHY_TEXT › nonbox-grow",
   "lines": [
-   2695,
    2696,
-   2697
+   2697,
+   2698
   ],
   "text": "a group is forced to be a rectangle, and so breaks non-boxy",
   "slots": [],
@@ -8734,7 +8786,7 @@
   "kind": "message",
   "where": "WHY_TEXT › box-both",
   "lines": [
-   2698
+   2699
   ],
   "text": "Trivial boxy and non-boxy together",
   "slots": [],
@@ -8747,7 +8799,7 @@
   "kind": "message",
   "where": "WHY_TEXT › tower-count",
   "lines": [
-   2699
+   2700
   ],
   "text": "a watchtower has no way to satisfy its number",
   "slots": [],
@@ -8760,7 +8812,7 @@
   "kind": "message",
   "where": "WHY_TEXT › tower-wall",
   "lines": [
-   2700
+   2701
   ],
   "text": "the pieces around a watchtower that must all be different were forced to be together",
   "slots": [],
@@ -8773,7 +8825,7 @@
   "kind": "message",
   "where": "WHY_TEXT › tower-link",
   "lines": [
-   2701
+   2702
   ],
   "text": "the tiles around a watchtower that must be one piece were forced to be separated",
   "slots": [],
@@ -8786,7 +8838,7 @@
   "kind": "message",
   "where": "WHY_TEXT › tower-wrap",
   "lines": [
-   2702
+   2703
   ],
   "text": "a watchtower can only reach its number if one piece wraps round the corner, and no piece can be that big or find the way",
   "slots": [],
@@ -8799,7 +8851,7 @@
   "kind": "message",
   "where": "WHY_TEXT › bank-count",
   "lines": [
-   2703
+   2704
   ],
   "text": "the board can not be covered by pieces with the sizes of the shapes in the bank",
   "slots": [],
@@ -8812,7 +8864,7 @@
   "kind": "message",
   "where": "WHY_TEXT › bank-region",
   "lines": [
-   2704
+   2705
   ],
   "text": "a region closed in by walls can not be covered by pieces with the sizes of the shapes in the bank",
   "slots": [],
@@ -8825,9 +8877,9 @@
   "kind": "message",
   "where": "WHY_TEXT › bank-place",
   "lines": [
-   2705,
    2706,
-   2707
+   2707,
+   2708
   ],
   "text": "a piece has no placement that would fit one of the bank shapes",
   "slots": [],
@@ -8840,8 +8892,8 @@
   "kind": "message",
   "where": "WHY_TEXT › pal-count",
   "lines": [
-   2708,
-   2710
+   2709,
+   2711
   ],
   "text": "a palisade is forced to break its wall requirement",
   "slots": [],
@@ -8854,7 +8906,7 @@
   "kind": "message",
   "where": "WHY_TEXT › pal-size",
   "lines": [
-   2709
+   2710
   ],
   "text": "a palisade needs a bigger piece than the size rules allow (or a 4 that is not alone)",
   "slots": [],
@@ -8867,7 +8919,7 @@
   "kind": "message",
   "where": "WHY_TEXT › half-turn",
   "lines": [
-   2711
+   2712
   ],
   "text": "the two pieces are not turned copies of each other",
   "slots": [],
@@ -8880,7 +8932,7 @@
   "kind": "message",
   "where": "WHY_TEXT › two-sizes",
   "lines": [
-   2712
+   2713
   ],
   "text": "a tile would have to be in the bigger piece and in the smaller one",
   "slots": [],
@@ -8893,7 +8945,7 @@
   "kind": "message",
   "where": "WHY_TEXT › two-piece-size",
   "lines": [
-   2713
+   2714
   ],
   "text": "with two pieces, their sizes add up to the whole board, and no size fits here",
   "slots": [],
@@ -8906,7 +8958,7 @@
   "kind": "message",
   "where": "WHY_TEXT › piece-sum",
   "lines": [
-   2714
+   2715
   ],
   "text": "the sizes of all the pieces add up to the whole board, and no size fits here",
   "slots": [],
@@ -8919,7 +8971,7 @@
   "kind": "message",
   "where": "WHY_TEXT › apart-cover",
   "lines": [
-   2715
+   2716
   ],
   "text": "there are not enough tiles left outside this piece to take one of every two tiles known to be in different pieces",
   "slots": [],
@@ -8932,8 +8984,8 @@
   "kind": "message",
   "where": "WHY_TEXT › wally-count",
   "lines": [
-   2716,
-   2717
+   2717,
+   2718
   ],
   "text": "a tile is forced to get 3 neighbors in its own piece, breaking wally",
   "slots": [],
@@ -8946,8 +8998,8 @@
   "kind": "message",
   "where": "WHY_TEXT › gemini-anchor",
   "lines": [
-   2718,
-   2720
+   2719,
+   2721
   ],
   "text": "the piece on a side of the Gemini wall contains something the other side can’t have",
   "slots": [],
@@ -8960,7 +9012,7 @@
   "kind": "message",
   "where": "WHY_TEXT › wally-ends",
   "lines": [
-   2719
+   2720
   ],
   "text": "with Wally, every piece has at most two dead ends, and there are too many of those compared to the piece amount",
   "slots": [],
@@ -8973,7 +9025,7 @@
   "kind": "message",
   "where": "WHY_TEXT › clue-join",
   "lines": [
-   2721
+   2722
   ],
   "text": "two clues that must be together are forced apart",
   "slots": [],
@@ -8986,7 +9038,7 @@
   "kind": "message",
   "where": "WHY_TEXT › clue-apart",
   "lines": [
-   2722
+   2723
   ],
   "text": "two clues that are forced apart must be together",
   "slots": [],
@@ -8999,7 +9051,7 @@
   "kind": "message",
   "where": "WHY_TEXT › hetero-count",
   "lines": [
-   2723
+   2724
   ],
   "text": "the board can not be split into pieces of all different sizes and will break Heterogeneous",
   "slots": [],
@@ -9012,7 +9064,7 @@
   "kind": "message",
   "where": "WHY_TEXT › hetero-size",
   "lines": [
-   2724
+   2725
   ],
   "text": "two pieces must have the same size and break Heterogeneous",
   "slots": [],
@@ -9025,7 +9077,7 @@
   "kind": "message",
   "where": "WHY_TEXT › bri-vertex",
   "lines": [
-   2725
+   2726
   ],
   "text": "four walls are forced into the same corner and break bricky",
   "slots": [],
@@ -9038,7 +9090,7 @@
   "kind": "message",
   "where": "WHY_TEXT › loo-parity",
   "lines": [
-   2726
+   2727
   ],
   "text": "a corner is forced to have 3 walls and break loopy",
   "slots": [],
@@ -9051,7 +9103,7 @@
   "kind": "message",
   "where": "WHY_TEXT › cmp-reach",
   "lines": [
-   2727
+   2728
   ],
   "text": "a compass piece can’t reach enough tiles on one of its sides (or enough tiles at all)",
   "slots": [],
@@ -9064,7 +9116,7 @@
   "kind": "message",
   "where": "WHY_TEXT › cmp-place",
   "lines": [
-   2728
+   2729
   ],
   "text": "no way is left for a compass piece to satisfy all of its numbers",
   "slots": [],
@@ -9077,7 +9129,7 @@
   "kind": "message",
   "where": "WHY_TEXT › cmp-crowd",
   "lines": [
-   2729
+   2730
   ],
   "text": "the compasses want more tiles than the board has for them",
   "slots": [],
@@ -9090,7 +9142,7 @@
   "kind": "message",
   "where": "WHY_TEXT › cmp-excl",
   "lines": [
-   2730
+   2731
   ],
   "text": "a tile can’t be in the piece of a compass even if it must be",
   "slots": [],
@@ -9103,8 +9155,8 @@
   "kind": "message",
   "where": "WHY_TEXT › gemini-shape",
   "lines": [
-   2731,
-   2739
+   2732,
+   2740
   ],
   "text": "two pieces that are different are on both sides of a gemini",
   "slots": [],
@@ -9117,7 +9169,7 @@
   "kind": "message",
   "where": "WHY_TEXT › delta-shape",
   "lines": [
-   2732
+   2733
   ],
   "text": "two pieces that are the same are on both sides of a delta (or difference more than 0) wall",
   "slots": [],
@@ -9130,7 +9182,7 @@
   "kind": "message",
   "where": "WHY_TEXT › ban-size",
   "lines": [
-   2733
+   2734
   ],
   "text": "every shape of a size the rules need contains a banned shape",
   "slots": [],
@@ -9143,7 +9195,7 @@
   "kind": "message",
   "where": "WHY_TEXT › stamp-place",
   "lines": [
-   2734
+   2735
   ],
   "text": "a polyomino has nowhere left to go",
   "slots": [],
@@ -9156,7 +9208,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-area-single",
   "lines": [
-   2735
+   2736
   ],
   "text": "trivial one size allowed with size separation",
   "slots": [],
@@ -9169,9 +9221,9 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-area-clash",
   "lines": [
-   2736,
    2737,
-   2738
+   2738,
+   2739
   ],
   "text": "a piece has no size left that is still allowed from size separation",
   "slots": [],
@@ -9184,7 +9236,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-area-none",
   "lines": [
-   2740
+   2741
   ],
   "text": "no piece can have an allowed size",
   "slots": [],
@@ -9197,7 +9249,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-area-parity",
   "lines": [
-   2741
+   2742
   ],
   "text": "with two sizes only, neighbouring pieces can’t alternate",
   "slots": [],
@@ -9210,7 +9262,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-area-corner",
   "lines": [
-   2742
+   2743
   ],
   "text": "with two sizes only, three pieces cannot meet at a corner",
   "slots": [],
@@ -9223,7 +9275,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-shape-single",
   "lines": [
-   2743
+   2744
   ],
   "text": "trivial case of mingle shape with a single shape allowed",
   "slots": [],
@@ -9236,7 +9288,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-shape-clash",
   "lines": [
-   2744
+   2745
   ],
   "text": "a piece has no shape left that is still allowed from mingle shape",
   "slots": [],
@@ -9249,7 +9301,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-shape-none",
   "lines": [
-   2745
+   2746
   ],
   "text": "no piece can have an allowed shape",
   "slots": [],
@@ -9262,7 +9314,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-shape-parity",
   "lines": [
-   2746
+   2747
   ],
   "text": "with two shapes only, neighbouring pieces can’t alternate",
   "slots": [],
@@ -9275,7 +9327,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mingle-shape-corner",
   "lines": [
-   2747
+   2748
   ],
   "text": "with two shapes only, three pieces cannot meet at a corner",
   "slots": [],
@@ -9288,7 +9340,7 @@
   "kind": "message",
   "where": "WHY_TEXT › match-size",
   "lines": [
-   2748
+   2749
   ],
   "text": "every piece must have the same size, and no size works for the whole board",
   "slots": [],
@@ -9301,7 +9353,7 @@
   "kind": "message",
   "where": "WHY_TEXT › match-fit",
   "lines": [
-   2749
+   2750
   ],
   "text": "there isn’t a single shape that fits every group of tiles known",
   "slots": [],
@@ -9314,7 +9366,7 @@
   "kind": "message",
   "where": "WHY_TEXT › match-region",
   "lines": [
-   2750
+   2751
   ],
   "text": "there isn't a single size that satisfies an area closed in by walls while keeping match",
   "slots": [],
@@ -9327,7 +9379,7 @@
   "kind": "message",
   "where": "WHY_TEXT › match-place",
   "lines": [
-   2751
+   2752
   ],
   "text": "the one shape every piece must have has no place left",
   "slots": [],
@@ -9340,7 +9392,7 @@
   "kind": "message",
   "where": "WHY_TEXT › match-compass",
   "lines": [
-   2752
+   2753
   ],
   "text": "compasses are contradictory with the possible match shapes",
   "slots": [],
@@ -9353,7 +9405,7 @@
   "kind": "message",
   "where": "WHY_TEXT › match-hole",
   "lines": [
-   2753
+   2754
   ],
   "text": "every piece must have a hole inside, and there aren’t enough holes in the puzzle compared to the amount of pieces",
   "slots": [],
@@ -9366,7 +9418,7 @@
   "kind": "message",
   "where": "WHY_TEXT › cross",
   "lines": [
-   2754
+   2755
   ],
   "text": "two pieces can’t contain the tile they need without crossing, which isn’t possible",
   "slots": [],
@@ -9379,7 +9431,7 @@
   "kind": "message",
   "where": "WHY_TEXT › pair-join",
   "lines": [
-   2755
+   2756
   ],
   "text": "the two groups as different pieces lead to a contradiction, so they are one piece",
   "slots": [],
@@ -9392,7 +9444,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mismatch-count",
   "lines": [
-   2756
+   2757
   ],
   "text": "there are not enough different shapes to cover the board",
   "slots": [],
@@ -9405,7 +9457,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mismatch-clash",
   "lines": [
-   2757
+   2758
   ],
   "text": "a piece has no shape left that the other pieces do not already use",
   "slots": [],
@@ -9418,7 +9470,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mismatch-place",
   "lines": [
-   2758
+   2759
   ],
   "text": "the one shape this piece must have can't fit",
   "slots": [],
@@ -9431,7 +9483,7 @@
   "kind": "message",
   "where": "WHY_TEXT › mismatch-pair",
   "lines": [
-   2759
+   2760
   ],
   "text": "pieces that must all differ don't have enough shapes to satisfy them all",
   "slots": [],
@@ -9444,7 +9496,7 @@
   "kind": "message",
   "where": "WHY_TEXT › match-mismatch",
   "lines": [
-   2760
+   2761
   ],
   "text": "trivial case of match and mismatch together",
   "slots": [],
@@ -9457,7 +9509,7 @@
   "kind": "message",
   "where": "WHY_TEXT › range-count",
   "lines": [
-   2761
+   2762
   ],
   "text": "the board can not be covered by pieces of the allowed sizes",
   "slots": [],
@@ -9470,7 +9522,7 @@
   "kind": "message",
   "where": "WHY_TEXT › range-region",
   "lines": [
-   2762
+   2763
   ],
   "text": "a region closed in by walls can not be covered by pieces of the allowed sizes",
   "slots": [],
@@ -9483,7 +9535,7 @@
   "kind": "message",
   "where": "WHY_TEXT › min-reach",
   "lines": [
-   2763
+   2764
   ],
   "text": "a piece can't reach as many tiles as the minimum asks for",
   "slots": [],
@@ -9496,7 +9548,7 @@
   "kind": "message",
   "where": "WHY_TEXT › area-count",
   "lines": [
-   2764
+   2765
   ],
   "text": "the area numbers have no way to fit inside this closed in region",
   "slots": [],
@@ -9509,7 +9561,7 @@
   "kind": "message",
   "where": "WHY_TEXT › area-sum",
   "lines": [
-   2765
+   2766
   ],
   "text": "the sum of all area numbers leave not enough tiles for pieces without numbers",
   "slots": [],
@@ -9522,7 +9574,7 @@
   "kind": "message",
   "where": "WHY_TEXT › bridge-count",
   "lines": [
-   2766
+   2767
   ],
   "text": "the board is held together here by a single connection, and with a wall or a link there the tiles on one side can not be covered by pieces of the allowed sizes",
   "slots": [],
@@ -9535,7 +9587,7 @@
   "kind": "message",
   "where": "WHY_TEXT › euler-count",
   "lines": [
-   2767
+   2768
   ],
   "text": "the walls touching the border or branching already go over 2*(amount of pieces - 1), the most the number of pieces allows",
   "slots": [],
@@ -9548,7 +9600,7 @@
   "kind": "message",
   "where": "WHY_TEXT › region-budget",
   "lines": [
-   2768
+   2769
   ],
   "text": "in this closed in area, the walls touching its border or branching already go over 2*(amount of pieces it holds - 1), the most its number of pieces allows",
   "slots": [],
@@ -9561,7 +9613,7 @@
   "kind": "message",
   "where": "WHY_TEXT › region-colour",
   "lines": [
-   2769
+   2770
   ],
   "text": "this closed in area holds at most two pieces, and coloring them with two colors fails: a wall branches or stops inside it, or groups known apart go round in an odd ring",
   "slots": [],
@@ -9574,7 +9626,7 @@
   "kind": "message",
   "where": "WHY_TEXT › region-ends",
   "lines": [
-   2770
+   2771
   ],
   "text": "this closed in area holds at most two pieces, so each of its borders (the outside, or a hole) is touched by no wall or by exactly two, and here one has more",
   "slots": [],
@@ -9587,7 +9639,7 @@
   "kind": "message",
   "where": "WHY_TEXT › colour-count",
   "lines": [
-   2771
+   2772
   ],
   "text": "there are few pieces allowed and while in the process of assigning colors to each piece some of them have to be one piece even when in different color",
   "slots": [],
@@ -9600,7 +9652,7 @@
   "kind": "message",
   "where": "WHY_TEXT › match-iso",
   "lines": [
-   2772
+   2773
   ],
   "text": "while trying to fit rotation and mirror images of pieces in match, some need to overlap, which makes it impossible",
   "slots": [],
@@ -9613,7 +9665,7 @@
   "kind": "message",
   "where": "WHY_TEXT › area-pair",
   "lines": [
-   2773
+   2774
   ],
   "text": "two area numbers in one area closed in by walls need more tiles than the area has",
   "slots": [],
@@ -9626,7 +9678,7 @@
   "kind": "message",
   "where": "WHY_TEXT › area-region",
   "lines": [
-   2774
+   2775
   ],
   "text": "the numbered pieces of a region closed in by walls leave no other way",
   "slots": [],
@@ -9639,7 +9691,7 @@
   "kind": "message",
   "where": "WHY_TEXT › area-rel",
   "lines": [
-   2775
+   2776
   ],
   "text": "the walls that compare sizes leave a piece no size it can have",
   "slots": [],
@@ -9652,7 +9704,7 @@
   "kind": "message",
   "where": "WHY_TEXT › area-chain",
   "lines": [
-   2776
+   2777
   ],
   "text": "the chain of walls that compare sizes at minimum is already too big for the total region",
   "slots": [],
@@ -9665,7 +9717,7 @@
   "kind": "message",
   "where": "WHY_TEXT › area-parity",
   "lines": [
-   2777
+   2778
   ],
   "text": "the walls that differ by N need an odd and an even number of tiles on the same piece",
   "slots": [],
@@ -9678,7 +9730,7 @@
   "kind": "message",
   "where": "WHY_TEXT › size",
   "lines": [
-   2778
+   2779
   ],
   "text": "a piece can not have a size the size rules allow",
   "slots": [],
@@ -9691,7 +9743,7 @@
   "kind": "message",
   "where": "WHY_TEXT › wall-inside",
   "lines": [
-   2779
+   2780
   ],
   "text": "a wall runs inside one piece",
   "slots": [],
@@ -9704,7 +9756,7 @@
   "kind": "message",
   "where": "",
   "lines": [
-   2781
+   2782
   ],
   "text": "{1} (with Heterogeneous every size is used once, so touching pieces differ in size too)",
   "slots": [
@@ -9719,7 +9771,7 @@
   "kind": "message",
   "where": "deduceSolve › reason",
   "lines": [
-   10663
+   10848
   ],
   "text": "contradictory walls",
   "slots": [],
@@ -9732,7 +9784,7 @@
   "kind": "message",
   "where": "deduceSolve › reason",
   "lines": [
-   12172
+   12357
   ],
   "text": "The solver hit a contradiction with an earlier deduction{1}",
   "slots": [
@@ -9747,7 +9799,7 @@
   "kind": "message",
   "where": "muDescribe",
   "lines": [
-   12490
+   12675
   ],
   "text": "add {1}{2} {3} at {4}",
   "slots": [
@@ -9765,7 +9817,7 @@
   "kind": "message",
   "where": "muDescribe",
   "lines": [
-   12491
+   12676
   ],
   "text": "remove {1} at {2}",
   "slots": [
@@ -9781,7 +9833,7 @@
   "kind": "message",
   "where": "muDescribe",
   "lines": [
-   12492
+   12677
   ],
   "text": "modify {1}{2} at {3}: {4} to {5}",
   "slots": [
@@ -11621,7 +11673,7 @@
   "kind": "message",
   "where": "setCustomRules",
   "lines": [
-   13985
+   14170
   ],
   "text": "Hide custom rules",
   "slots": [],
@@ -11634,7 +11686,7 @@
   "kind": "message",
   "where": "setCustomRules",
   "lines": [
-   13985
+   14170
   ],
   "text": "Show custom rules",
   "slots": [],
@@ -11647,7 +11699,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › basic.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Two tiles already known to be in different pieces have a wall between them.",
   "slots": [],
@@ -11660,7 +11712,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › size.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Two groups that are too big together get a wall between them.",
   "slots": [],
@@ -11673,7 +11725,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › size-range.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Two groups whose possible sizes share no value are different pieces: a wall between them.",
   "slots": [],
@@ -11686,7 +11738,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › shape-range.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Two groups that would make a shape no piece can have get a wall between them.",
   "slots": [],
@@ -11699,7 +11751,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › grow.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A group that is still too small grows through its only way out.",
   "slots": [],
@@ -11712,7 +11764,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › reach.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A group joins the tiles it needs to reach an allowed size.",
   "slots": [],
@@ -11725,7 +11777,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › rose-grow.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A group that still misses a rose type grows through its only way out.",
   "slots": [],
@@ -11738,7 +11790,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › rose-reach.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A group goes the only way that leads to a rose it still misses.",
   "slots": [],
@@ -11751,7 +11803,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › rose-pair.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Two roses of the same type are in different pieces.",
   "slots": [],
@@ -11764,7 +11816,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › rose-cut.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "When roses are behind a narrow passage, each passage tile leads one piece to its roses.",
   "slots": [],
@@ -11777,7 +11829,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › rose-region.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A closed-in area with one rose of each type is one piece.",
   "slots": [],
@@ -11790,7 +11842,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › stamp-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Edges outside every place the polyomino's shape fits are walls, edges inside all of them are open.",
   "slots": [],
@@ -11803,7 +11855,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › stamp-size.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A polyomino's piece is never bigger than its shape.",
   "slots": [],
@@ -11816,7 +11868,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › bank-fit.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A group has to stay inside one of the bank shapes.",
   "slots": [],
@@ -11829,7 +11881,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › ban-fit.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A group never becomes a shape of the Omits.",
   "slots": [],
@@ -11842,7 +11894,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › bank-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Edges outside every place a bank shape fits are walls, edges inside all of them are open.",
   "slots": [],
@@ -11855,7 +11907,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › bank-region.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A closed-in area can be cut into bank shapes in only one way.",
   "slots": [],
@@ -11868,7 +11920,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › bridge-count.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "At a single connection between two sides, only one choice leaves each side a number of tiles that whole pieces can cover.",
   "slots": [],
@@ -11881,7 +11933,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › area-sum.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "When the area numbers add up to every tile, each tile joins a numbered piece.",
   "slots": [],
@@ -11894,7 +11946,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › area-region.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "The area numbers of a closed-in area fit in it in only one way.",
   "slots": [],
@@ -11907,7 +11959,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › area-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Every place the numbered piece can take agrees on this edge.",
   "slots": [],
@@ -11920,7 +11972,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › area-rel.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A wall that compares sizes leaves only some sizes for the pieces on its two sides.",
   "slots": [],
@@ -11933,7 +11985,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › range-count.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Only some sizes can still fill the whole board, and these two groups together would have none of them.",
   "slots": [],
@@ -11946,7 +11998,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › range-region.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A closed-in area is cut into whole pieces of the allowed sizes in only one way.",
   "slots": [],
@@ -11959,7 +12011,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › euler-count.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "When only a few pieces are allowed, there are only so many walls.",
   "slots": [],
@@ -11972,7 +12024,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › colour-count.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "When only a few pieces are allowed, groups that cannot be different pieces are the same piece.",
   "slots": [],
@@ -11985,7 +12037,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › match-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Match, edges outside every place the one shape fits are walls, edges inside all of them are open.",
   "slots": [],
@@ -11998,7 +12050,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › match-region.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Match, a closed-in area with the size of one piece is one piece.",
   "slots": [],
@@ -12011,7 +12063,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › match-fit.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Match, one shape has to fit every group.",
   "slots": [],
@@ -12024,7 +12076,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › match-size.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Match, only some sizes can fill the whole board.",
   "slots": [],
@@ -12037,7 +12089,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › match-mismatch.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Match and Mismatch together leave one single piece.",
   "slots": [],
@@ -12050,7 +12102,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mismatch-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Mismatch, a group that can only become one shape follows the places that shape fits.",
   "slots": [],
@@ -12063,7 +12115,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mismatch-link.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Mismatch, two groups that can only become the same shape are one piece.",
   "slots": [],
@@ -12076,7 +12128,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mismatch-hall.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Mismatch, pieces that can only be a few shapes take them all, and the others lose those shapes.",
   "slots": [],
@@ -12089,7 +12141,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mismatch-count.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Mismatch, each size has only so many shapes, so only some sizes can fill the board.",
   "slots": [],
@@ -12102,7 +12154,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-area-link.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Size Separation, two neighbours that must have the same size are one piece.",
   "slots": [],
@@ -12115,7 +12167,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-shape-link.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Mingle Shape, two neighbours that must have the same shape are one piece.",
   "slots": [],
@@ -12128,7 +12180,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-area-merge.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Size Separation, groups that end with different sizes are different pieces.",
   "slots": [],
@@ -12141,7 +12193,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-shape-merge.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Mingle Shape, groups that end with different shapes are different pieces.",
   "slots": [],
@@ -12154,7 +12206,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-area-parity.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Size Separation and only two sizes, the sizes alternate across every wall.",
   "slots": [],
@@ -12167,7 +12219,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-shape-parity.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Mingle Shape and only two shapes, the shapes alternate across every wall.",
   "slots": [],
@@ -12180,7 +12232,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-area-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Size Separation, a piece of known size only goes where it touches no piece of that size.",
   "slots": [],
@@ -12193,7 +12245,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-area-single.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Size Separation and only one size possible, no two pieces can touch: the board is one piece.",
   "slots": [],
@@ -12206,7 +12258,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › mingle-shape-single.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Mingle Shape and only one shape possible, no two pieces can touch: the board is one piece.",
   "slots": [],
@@ -12219,7 +12271,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › solitude-grow.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Solitude, a group without a symbol grows through its only way out.",
   "slots": [],
@@ -12232,7 +12284,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › solitude-reach.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Solitude, a group goes the only way that leads to a symbol.",
   "slots": [],
@@ -12245,7 +12297,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › solitude-pair.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Solitude, two symbols are in different pieces.",
   "slots": [],
@@ -12258,7 +12310,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › solitude-region.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Solitude, a closed-in area with one symbol is one piece.",
   "slots": [],
@@ -12271,7 +12323,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › boxy-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Boxy, edges outside every rectangle that fits are walls, edges inside all of them are open.",
   "slots": [],
@@ -12284,7 +12336,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › boxy-line.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Boxy, a piece with a prime number of tiles is a straight strip.",
   "slots": [],
@@ -12297,7 +12349,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › boxy-corner.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Boxy, walls never bend at a corner.",
   "slots": [],
@@ -12310,7 +12362,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › nonbox-grow.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Non-boxy, a group that is still a rectangle grows through its only way out.",
   "slots": [],
@@ -12323,7 +12375,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › pal-wall.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A palisade gets exactly its number of walls: this side has to be one.",
   "slots": [],
@@ -12336,7 +12388,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › pal-link.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A palisade gets exactly its number of walls: this side has to stay open.",
   "slots": [],
@@ -12349,7 +12401,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › pal-two.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "When only two pieces can exist, every wall has the same two pieces on its sides.",
   "slots": [],
@@ -12362,7 +12414,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › pal-size.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A palisade's open sides give its piece a smallest size.",
   "slots": [],
@@ -12375,7 +12427,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › wally-wall.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Wally, a tile never has three neighbours in its piece.",
   "slots": [],
@@ -12388,7 +12440,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › wally-link.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Wally, a tile keeps at most two neighbours in its piece, and here only one way is left.",
   "slots": [],
@@ -12401,7 +12453,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › wally-ends.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Wally, a piece is a path with two ends.",
   "slots": [],
@@ -12414,7 +12466,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › gemini-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Across a Gemini wall both sides keep only the shapes they share.",
   "slots": [],
@@ -12427,7 +12479,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › delta-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Across a Delta wall a side left with one shape takes it away from the other side.",
   "slots": [],
@@ -12440,7 +12492,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › bri-three.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Bricky, four walls never meet at a corner: after three, the fourth edge is open.",
   "slots": [],
@@ -12453,7 +12505,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › bri-pinch.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Bricky, two tiles of one piece that touch at a corner are joined through a third tile.",
   "slots": [],
@@ -12466,7 +12518,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › loo-outline.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Loopy, no wall touches the outline.",
   "slots": [],
@@ -12479,7 +12531,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › loo-three.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Loopy, an even number of walls meets at every corner: after three, the fourth edge is a wall.",
   "slots": [],
@@ -12492,7 +12544,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › loo-corner.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Loopy, at a corner where a hole pokes in, the two other edges are both walls or both open.",
   "slots": [],
@@ -12505,7 +12557,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › loo-color.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Loopy, a wall changes the colour of a tile and an open edge keeps it.",
   "slots": [],
@@ -12518,7 +12570,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › loo-pal.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Loopy the tiles take two colours, and a palisade then decides its edges by colour.",
   "slots": [],
@@ -12531,7 +12583,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › tower-wall.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A watchtower counts the pieces around its corner: here the tiles have to be apart.",
   "slots": [],
@@ -12544,7 +12596,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › tower-link.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A watchtower counts the pieces around its corner: here the tiles have to be together.",
   "slots": [],
@@ -12557,7 +12609,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › tower-wrap.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A piece never wraps around a watchtower corner.",
   "slots": [],
@@ -12570,7 +12622,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › compass.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A compass piece goes the only way that gives it enough tiles on that side.",
   "slots": [],
@@ -12583,7 +12635,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › cmp-block.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A tile out of the compass piece's reach is cut off by a wall.",
   "slots": [],
@@ -12596,7 +12648,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › cmp-budget.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A compass number is exact, so the piece has only so many tiles to spend on its way to a rose.",
   "slots": [],
@@ -12609,7 +12661,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › cmp-wrap.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "The compass piece needs this tile to have enough tiles on one side.",
   "slots": [],
@@ -12622,7 +12674,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › cmp-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Tiles in every piece that fits the compass are joined, tiles in none of them are cut off.",
   "slots": [],
@@ -12635,7 +12687,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › cmp-crowd.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Several compasses share the tiles, and only one choice leaves enough for each.",
   "slots": [],
@@ -12648,7 +12700,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › cmp-excl.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A tile that breaks the compass numbers stays out of the piece.",
   "slots": [],
@@ -12661,7 +12713,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › cmp-box.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Boxy, a compass counts whole rows or columns of its rectangle.",
   "slots": [],
@@ -12674,7 +12726,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › diff-clash.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A piece with two Difference walls of different numbers has two different neighbours.",
   "slots": [],
@@ -12687,7 +12739,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › rose-cover.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Every way to share the roses between pieces keeps these two groups apart.",
   "slots": [],
@@ -12700,7 +12752,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › label.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Every tile belongs to the piece of one clue, and here only one clue is left for it.",
   "slots": [],
@@ -12713,7 +12765,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › box-hall.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Boxy and Mismatch, pieces that can only be a few rectangles take them all.",
   "slots": [],
@@ -12726,7 +12778,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › region-merge.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "In a closed-in area, the sizes the walls ask for fit only with these groups as one piece.",
   "slots": [],
@@ -12739,7 +12791,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › region-apart.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "A closed-in area that holds exactly as many pieces as it has groups: walls between those groups.",
   "slots": [],
@@ -12752,7 +12804,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › piece-region.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "The number of pieces the puzzle allows decides how many pieces a closed-in area holds.",
   "slots": [],
@@ -12765,7 +12817,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › size-cut.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "When every piece has the same size, the tiles behind one narrow tile have to make whole pieces.",
   "slots": [],
@@ -12778,7 +12830,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › hetero-link.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Heterogeneous, two neighbours that must have the same size are one piece.",
   "slots": [],
@@ -12791,7 +12843,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › hetero-merge.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Heterogeneous, groups that end with different sizes are different pieces.",
   "slots": [],
@@ -12804,7 +12856,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › hetero-place.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Heterogeneous, a piece of known size only goes where it touches no piece of that size.",
   "slots": [],
@@ -12817,7 +12869,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › hetero-single.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "With Heterogeneous and only one size possible, no two pieces can touch: the board is one piece.",
   "slots": [],
@@ -12830,7 +12882,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › fact:far-join.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Tiles that are far apart can be known to be in one piece before the way between them is known.",
   "slots": [],
@@ -12843,7 +12895,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › fact:label-join.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Tiles that can only belong to the same clue are one piece, even far apart.",
   "slots": [],
@@ -12856,7 +12908,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › fact:area-pair.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "Two area numbers that do not fit apart in a closed-in area are one piece.",
   "slots": [],
@@ -12869,7 +12921,7 @@
   "kind": "message",
   "where": "RULE_EXAMPLES › fact:split-cut.d",
   "lines": [
-   14964
+   15150
   ],
   "text": "When only one way connects two tiles of a piece, that way is part of the piece.",
   "slots": [],
@@ -12882,7 +12934,7 @@
   "kind": "message",
   "where": "renderExampleCase › label",
   "lines": [
-   15464
+   15650
   ],
   "text": "Example",
   "slots": [],
@@ -12895,7 +12947,7 @@
   "kind": "message",
   "where": "miniShapes",
   "lines": [
-   15473
+   15659
   ],
   "text": "shape of {1} tiles",
   "slots": [
@@ -12910,7 +12962,7 @@
   "kind": "message",
   "where": "exampleCard",
   "lines": [
-   15499
+   15685
   ],
   "text": "Here are {1} cases.",
   "slots": [
@@ -12925,8 +12977,8 @@
   "kind": "message",
   "where": "openExamplePop",
   "lines": [
-   15516,
-   15664
+   15702,
+   15850
   ],
   "text": "Close",
   "slots": [],
@@ -12939,7 +12991,7 @@
   "kind": "message",
   "where": "openExamplePop",
   "lines": [
-   15526
+   15712
   ],
   "text": "This example could not be drawn.",
   "slots": [],
@@ -12952,7 +13004,7 @@
   "kind": "message",
   "where": "openExamplePop",
   "lines": [
-   15528
+   15714
   ],
   "text": "A small example of every rule",
   "slots": [],
@@ -12965,7 +13017,7 @@
   "kind": "message",
   "where": "openExamplePop",
   "lines": [
-   15529
+   15715
   ],
   "text": "The outlined edges are the ones the rule decides.",
   "slots": [],
@@ -12978,7 +13030,7 @@
   "kind": "message",
   "where": "first",
   "lines": [
-   15572
+   15758
   ],
   "text": "the ringed tiles in different pieces",
   "slots": [],
@@ -12991,7 +13043,7 @@
   "kind": "message",
   "where": "first",
   "lines": [
-   15572
+   15758
   ],
   "text": "a wall at the edge marked in red",
   "slots": [],
@@ -13004,7 +13056,7 @@
   "kind": "message",
   "where": "first",
   "lines": [
-   15572
+   15758
   ],
   "text": "the two tiles at the red mark in one piece",
   "slots": [],
@@ -13017,7 +13069,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15574
+   15760
   ],
   "text": "Case {1} of {2}.",
   "slots": [
@@ -13033,7 +13085,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15574
+   15760
   ],
   "text": "one more choice",
   "slots": [],
@@ -13046,7 +13098,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15574
+   15760
   ],
   "text": "{1} more choices",
   "slots": [
@@ -13061,7 +13113,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15574
+   15760
   ],
   "text": ", and {1} (marked the same way)",
   "slots": [
@@ -13076,7 +13128,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15574
+   15760
   ],
   "text": "{1}Tried: {2}{3}.",
   "slots": [
@@ -13093,8 +13145,8 @@
   "kind": "message",
   "where": "svg › label",
   "lines": [
-   15580,
-   15648
+   15766,
+   15834
   ],
   "text": "Case",
   "slots": [],
@@ -13107,7 +13159,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15586
+   15772
   ],
   "text": "From that, the rules decide the outlined edges:",
   "slots": [],
@@ -13120,7 +13172,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15590
+   15776
   ],
   "text": "and {1} more",
   "slots": [
@@ -13135,7 +13187,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15594
+   15780
   ],
   "text": "No rule is broken yet after these choices: the solver needed a longer search here.",
   "slots": [],
@@ -13148,7 +13200,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15597
+   15783
   ],
   "text": "This fails at the tiles ringed in red:",
   "slots": [],
@@ -13161,7 +13213,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15597
+   15783
   ],
   "text": "This fails:",
   "slots": [],
@@ -13174,8 +13226,8 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15598,
-   15631
+   15784,
+   15817
   ],
   "text": "the rules can not all be met",
   "slots": [],
@@ -13188,7 +13240,7 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15599
+   15785
   ],
   "text": "This is a count over the whole board, so there is no single place to mark.",
   "slots": [],
@@ -13201,8 +13253,8 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15603,
-   15606
+   15789,
+   15792
   ],
   "text": "Show more",
   "slots": [],
@@ -13215,8 +13267,8 @@
   "kind": "message",
   "where": "caseCard",
   "lines": [
-   15606,
-   15607
+   15792,
+   15793
   ],
   "text": "Show less",
   "slots": [],
@@ -13229,7 +13281,7 @@
   "kind": "message",
   "where": "frames › title",
   "lines": [
-   15616
+   15802
   ],
   "text": "What was tried",
   "slots": [],
@@ -13242,7 +13294,7 @@
   "kind": "message",
   "where": "frames › text",
   "lines": [
-   15616
+   15802
   ],
   "text": ", and the other marked choices",
   "slots": [],
@@ -13255,7 +13307,7 @@
   "kind": "message",
   "where": "frames › text",
   "lines": [
-   15616
+   15802
   ],
   "text": "The solver tries the choice marked in red{1}, then lets the rules work from there.",
   "slots": [
@@ -13270,7 +13322,7 @@
   "kind": "message",
   "where": "caseWalk › title",
   "lines": [
-   15631
+   15817
   ],
   "text": "Impossible here",
   "slots": [],
@@ -13283,7 +13335,7 @@
   "kind": "message",
   "where": "caseWalk › text",
   "lines": [
-   15631
+   15817
   ],
   "text": "At the tiles ringed in red,",
   "slots": [],
@@ -13296,7 +13348,7 @@
   "kind": "message",
   "where": "caseWalk › text",
   "lines": [
-   15631
+   15817
   ],
   "text": "Now",
   "slots": [],
@@ -13309,7 +13361,7 @@
   "kind": "message",
   "where": "caseWalk › text",
   "lines": [
-   15631
+   15817
   ],
   "text": "{1}. So the choice tried first is wrong.",
   "slots": [
@@ -13324,7 +13376,7 @@
   "kind": "message",
   "where": "caseWalk › title",
   "lines": [
-   15632
+   15818
   ],
   "text": "No rule is broken yet",
   "slots": [],
@@ -13337,7 +13389,7 @@
   "kind": "message",
   "where": "caseWalk › text",
   "lines": [
-   15632
+   15818
   ],
   "text": "After these choices the rules still hold: the solver needed a longer search here.",
   "slots": [],
@@ -13350,7 +13402,7 @@
   "kind": "message",
   "where": "caseWalk",
   "lines": [
-   15635
+   15821
   ],
   "text": "Previous step",
   "slots": [],
@@ -13363,7 +13415,7 @@
   "kind": "message",
   "where": "caseWalk",
   "lines": [
-   15636
+   15822
   ],
   "text": "Next step",
   "slots": [],
@@ -13376,7 +13428,7 @@
   "kind": "message",
   "where": "openCasesPop",
   "lines": [
-   15665
+   15851
   ],
   "text": "What the solver tried, and why it fails",
   "slots": [],
@@ -13389,7 +13441,7 @@
   "kind": "message",
   "where": "openCasesPop",
   "lines": [
-   15677
+   15863
   ],
   "text": "The cases could not be rebuilt for this step.",
   "slots": [],
@@ -13402,7 +13454,7 @@
   "kind": "message",
   "where": "openCasesPop",
   "lines": [
-   15679
+   15865
   ],
   "text": "This step was proved by a longer search: trying the other value breaks no rule within a few choices, so there is no short list of cases to show.",
   "slots": [],
@@ -13415,7 +13467,7 @@
   "kind": "message",
   "where": "openCasesPop",
   "lines": [
-   15680
+   15866
   ],
   "text": "One more way",
   "slots": [],
@@ -13428,7 +13480,7 @@
   "kind": "message",
   "where": "openCasesPop",
   "lines": [
-   15680
+   15866
   ],
   "text": "{1} more ways",
   "slots": [
@@ -13443,7 +13495,7 @@
   "kind": "message",
   "where": "openCasesPop",
   "lines": [
-   15680
+   15866
   ],
   "text": "that one",
   "slots": [],
@@ -13456,7 +13508,7 @@
   "kind": "message",
   "where": "openCasesPop",
   "lines": [
-   15680
+   15866
   ],
   "text": "{1} to go on {2} no rule within a few choices: for {3} the solver needed a longer search. The cases below are the ones that fail.",
   "slots": [
@@ -13473,7 +13525,7 @@
   "kind": "message",
   "where": "openCasesPop",
   "lines": [
-   15690
+   15876
   ],
   "text": "This step joins {1} pairs of tiles: the cases of the first three are shown.",
   "slots": [
@@ -13488,14 +13540,14 @@
   "kind": "message",
   "where": "resizeSide",
   "lines": [
-   13739,
-   16072,
-   16096,
-   16225,
-   16323,
-   16356,
-   16741,
-   16926
+   13924,
+   16258,
+   16282,
+   16411,
+   16509,
+   16542,
+   16927,
+   17112
   ],
   "text": "Wait for the solver to finish (or cancel it) first",
   "slots": [],
@@ -13508,7 +13560,7 @@
   "kind": "tooltip",
   "where": "addMoreSolutionsButton",
   "lines": [
-   14309
+   14494
   ],
   "text": "Show the other solutions this run found before it was cancelled",
   "slots": [],
@@ -13521,7 +13573,7 @@
   "kind": "message",
   "where": "addMoreSolutionsButton",
   "lines": [
-   14310
+   14495
   ],
   "text": "Show {1} more",
   "slots": [
@@ -13536,9 +13588,9 @@
   "kind": "message",
   "where": "addMoreSolutionsButton",
   "lines": [
-   14313,
-   14750,
-   14784
+   14498,
+   14935,
+   14969
   ],
   "text": "Solution {1}",
   "slots": [
@@ -13553,7 +13605,7 @@
   "kind": "message",
   "where": "applyPartialMarks",
   "lines": [
-   14814
+   14999
   ],
   "text": "Added 1 solve mark from this solve.",
   "slots": [],
@@ -13566,7 +13618,7 @@
   "kind": "message",
   "where": "applyPartialMarks",
   "lines": [
-   14814
+   14999
   ],
   "text": "Added {1} solve marks from this solve.",
   "slots": [
@@ -13581,7 +13633,7 @@
   "kind": "message",
   "where": "showFileSolution",
   "lines": [
-   16181
+   16367
   ],
   "text": "(the puzzle has been modified since)",
   "slots": [],
@@ -13594,7 +13646,7 @@
   "kind": "message",
   "where": "FAST_SETUP_BAT",
   "lines": [
-   16338
+   16524
   ],
   "text": "@echo off rem Makes the folder \"Glimmith puzzles\" here, with links to the Glimmith puzzles you downloaded and the ones you made. mkdir \"%~dp0Glimmith puzzles\" mklink /J \"%~dp0Glimmith puzzles\\downloaded\" \"C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\4160210\" mklink /J \"%~dp0Glimmith puzzles\\made\" \"%LOCALAPPDATA%\\Geri\\Saved\\workshop\"",
   "slots": [],
@@ -13607,7 +13659,7 @@
   "kind": "message",
   "where": "FAST_SETUP_SH",
   "lines": [
-   16339
+   16525
   ],
   "text": "#!/bin/sh # Makes the folder \"Glimmith puzzles\" here, with links to the Glimmith puzzles you downloaded and the ones you made. S=\"$HOME/.local/share/Steam/steamapps\" mkdir -p \"Glimmith puzzles\" ln -s \"$S/workshop/content/4160210\" \"Glimmith puzzles/downloaded\" ln -s \"$S/compatdata/4160210/pfx/drive_c/users/steamuser/AppData/Local/Geri/Saved/workshop\" \"Glimmith puzzles/made\"",
   "slots": [],
@@ -13620,7 +13672,7 @@
   "kind": "message",
   "where": "MU_LABEL › wall",
   "lines": [
-   16871
+   17057
   ],
   "text": "Wall",
   "slots": [],
@@ -13633,7 +13685,7 @@
   "kind": "message",
   "where": "MU_LABEL › link",
   "lines": [
-   16871
+   17057
   ],
   "text": "Link",
   "slots": [],
@@ -13646,7 +13698,7 @@
   "kind": "message",
   "where": "MU_LABEL › delta",
   "lines": [
-   16871
+   17057
   ],
   "text": "Delta wall",
   "slots": [],
@@ -13659,7 +13711,7 @@
   "kind": "message",
   "where": "MU_LABEL › gemini",
   "lines": [
-   16871
+   17057
   ],
   "text": "Gemini wall",
   "slots": [],
@@ -13672,7 +13724,7 @@
   "kind": "message",
   "where": "MU_LABEL › ineq",
   "lines": [
-   16871
+   17057
   ],
   "text": "Inequality wall",
   "slots": [],
@@ -13685,7 +13737,7 @@
   "kind": "message",
   "where": "MU_LABEL › diff",
   "lines": [
-   16871
+   17057
   ],
   "text": "Difference wall",
   "slots": [],
@@ -13698,7 +13750,7 @@
   "kind": "message",
   "where": "MU_LABEL › rose",
   "lines": [
-   16871
+   17057
   ],
   "text": "Rose",
   "slots": [],
@@ -13711,7 +13763,7 @@
   "kind": "message",
   "where": "MU_LABEL › polyomino",
   "lines": [
-   16871
+   17057
   ],
   "text": "Polyomino",
   "slots": [],
@@ -13724,7 +13776,7 @@
   "kind": "message",
   "where": "MU_LABEL › area",
   "lines": [
-   16871
+   17057
   ],
   "text": "Area number",
   "slots": [],
@@ -13737,7 +13789,7 @@
   "kind": "message",
   "where": "MU_LABEL › compass",
   "lines": [
-   16871
+   17057
   ],
   "text": "Compass",
   "slots": [],
@@ -13750,7 +13802,7 @@
   "kind": "message",
   "where": "MU_LABEL › border",
   "lines": [
-   16871
+   17057
   ],
   "text": "Puzzle borders",
   "slots": [],
@@ -13763,7 +13815,7 @@
   "kind": "message",
   "where": "muWhere",
   "lines": [
-   16882
+   17068
   ],
   "text": "at the corner above left of ({1}, {2})",
   "slots": [
@@ -13779,7 +13831,7 @@
   "kind": "message",
   "where": "muWhere",
   "lines": [
-   16883
+   17069
   ],
   "text": "between ({1}, {2}) and ({3}, {4})",
   "slots": [
@@ -13797,7 +13849,7 @@
   "kind": "message",
   "where": "muWhere",
   "lines": [
-   16884
+   17070
   ],
   "text": "on {1}",
   "slots": [
@@ -13812,7 +13864,7 @@
   "kind": "message",
   "where": "muValue",
   "lines": [
-   16887
+   17073
   ],
   "text": "{1} empty",
   "slots": [
@@ -13827,7 +13879,7 @@
   "kind": "message",
   "where": "muValue",
   "lines": [
-   16889
+   17075
   ],
   "text": "{1}-tile shape",
   "slots": [
@@ -13842,7 +13894,7 @@
   "kind": "message",
   "where": "muValue",
   "lines": [
-   16890
+   17076
   ],
   "text": "2 (corner)",
   "slots": [],
@@ -13855,7 +13907,7 @@
   "kind": "message",
   "where": "muValue",
   "lines": [
-   16890
+   17076
   ],
   "text": "2 (straight)",
   "slots": [],
@@ -13868,7 +13920,7 @@
   "kind": "message",
   "where": "muValue",
   "lines": [
-   16893
+   17079
   ],
   "text": "type {1}",
   "slots": [
@@ -13883,7 +13935,7 @@
   "kind": "message",
   "where": "muChangeText",
   "lines": [
-   16899
+   17085
   ],
   "text": "Tile {1} added to the puzzle",
   "slots": [
@@ -13898,7 +13950,7 @@
   "kind": "message",
   "where": "muChangeText",
   "lines": [
-   16899
+   17085
   ],
   "text": "Tile {1} removed from the puzzle",
   "slots": [
@@ -13913,7 +13965,7 @@
   "kind": "message",
   "where": "muChangeText",
   "lines": [
-   16900
+   17086
   ],
   "text": "Added {1}{2} {3}",
   "slots": [
@@ -13930,7 +13982,7 @@
   "kind": "message",
   "where": "muChangeText",
   "lines": [
-   16901
+   17087
   ],
   "text": "Removed {1} {2}",
   "slots": [
@@ -13946,7 +13998,7 @@
   "kind": "message",
   "where": "muChangeText",
   "lines": [
-   16902
+   17088
   ],
   "text": "Modified {1} {2}: {3} to {4}",
   "slots": [
@@ -13964,7 +14016,7 @@
   "kind": "message",
   "where": "muRender",
   "lines": [
-   16908
+   17094
   ],
   "text": "Add a clue type…",
   "slots": [],
@@ -13977,7 +14029,7 @@
   "kind": "message",
   "where": "muRender",
   "lines": [
-   16915
+   17101
   ],
   "text": "Remove {1}",
   "slots": [
@@ -13992,7 +14044,7 @@
   "kind": "message",
   "where": "muRun",
   "lines": [
-   16927
+   17113
   ],
   "text": "Choose at least one clue type.",
   "slots": [],
@@ -14005,7 +14057,7 @@
   "kind": "message",
   "where": "muRun",
   "lines": [
-   16929
+   17115
   ],
   "text": "Choose at least one of Add, Remove or Modify.",
   "slots": [],
@@ -14018,7 +14070,7 @@
   "kind": "message",
   "where": "muRun",
   "lines": [
-   16942
+   17128
   ],
   "text": "Starting…",
   "slots": [],
@@ -14031,7 +14083,7 @@
   "kind": "message",
   "where": "best",
   "lines": [
-   16947
+   17133
   ],
   "text": "(fewest changes so far: {1})",
   "slots": [
@@ -14046,7 +14098,7 @@
   "kind": "message",
   "where": "muPaint",
   "lines": [
-   16948
+   17134
   ],
   "text": "Searching: {1} versions solved, {2} unique found{3} · {4}s",
   "slots": [
@@ -14056,7 +14108,8 @@
    "((performance.now() - t0) / 1000).toFixed(1)"
   ],
   "note": "Built by the page while it runs, so it only shows in some situations.",
-  "id": "T1353"
+  "id": "T1353",
+  "changedFrom": "Searching: {1} versions solved, {2} unique found{3} · {4}s"
  },
  {
   "sec": "other",
@@ -14064,7 +14117,7 @@
   "kind": "message",
   "where": "muRun",
   "lines": [
-   16969
+   17155
   ],
   "text": "no result",
   "slots": [],
@@ -14077,7 +14130,7 @@
   "kind": "message",
   "where": "muRun",
   "lines": [
-   16969
+   17155
   ],
   "text": "Make unique stopped on an error: {1}",
   "slots": [
@@ -14092,7 +14145,7 @@
   "kind": "message",
   "where": "why › unique",
   "lines": [
-   16972
+   17158
   ],
   "text": "This puzzle already has exactly one solution.",
   "slots": [],
@@ -14105,7 +14158,7 @@
   "kind": "message",
   "where": "why › impossible",
   "lines": [
-   16972
+   17158
   ],
   "text": "This puzzle has no solution, Make unique only works on puzzles with several solutions.",
   "slots": [],
@@ -14118,7 +14171,7 @@
   "kind": "message",
   "where": "why › slow",
   "lines": [
-   16973
+   17159
   ],
   "text": "The solver could not find two solutions of this puzzle in time.",
   "slots": [],
@@ -14131,7 +14184,7 @@
   "kind": "message",
   "where": "why › stopped",
   "lines": [
-   16973
+   17159
   ],
   "text": "Stopped before any unique version was found.",
   "slots": [],
@@ -14144,7 +14197,7 @@
   "kind": "message",
   "where": "why",
   "lines": [
-   16974
+   17160
   ],
   "text": "No unique version found within {1} change{2} with these clue types. Try more clue types or a higher limit.",
   "slots": [
@@ -14160,7 +14213,7 @@
   "kind": "message",
   "where": "roles",
   "lines": [
-   16978
+   17164
   ],
   "text": "fewest changes",
   "slots": [],
@@ -14173,7 +14226,7 @@
   "kind": "message",
   "where": "roles",
   "lines": [
-   16978
+   17164
   ],
   "text": "fastest to solve",
   "slots": [],
@@ -14186,7 +14239,7 @@
   "kind": "message",
   "where": "roles",
   "lines": [
-   16978
+   17164
   ],
   "text": "slowest to solve",
   "slots": [],
@@ -14199,7 +14252,7 @@
   "kind": "message",
   "where": "muRun",
   "lines": [
-   16984
+   17170
   ],
   "text": "{1} ({2}) is {3}, not added twice.",
   "slots": [
@@ -14216,7 +14269,7 @@
   "kind": "message",
   "where": "parts",
   "lines": [
-   16988
+   17174
   ],
   "text": "{1} add{2}",
   "slots": [
@@ -14232,7 +14285,7 @@
   "kind": "message",
   "where": "parts",
   "lines": [
-   16988
+   17174
   ],
   "text": "{1} remove{2}",
   "slots": [
@@ -14248,7 +14301,7 @@
   "kind": "message",
   "where": "parts",
   "lines": [
-   16988
+   17174
   ],
   "text": "{1} modif{2}",
   "slots": [
@@ -14264,7 +14317,7 @@
   "kind": "message",
   "where": "muRun",
   "lines": [
-   16989
+   17175
   ],
   "text": "{1} ({2}): {3} change{4} ({5}), solved in {6}. {7}",
   "slots": [
@@ -14285,7 +14338,7 @@
   "kind": "message",
   "where": "head",
   "lines": [
-   16992
+   17178
   ],
   "text": "Stopped.",
   "slots": [],
@@ -14298,7 +14351,7 @@
   "kind": "message",
   "where": "head",
   "lines": [
-   16992
+   17178
   ],
   "text": "{1}{2} unique version{3} found ({4} versions solved, {5}). Added to the puzzle list:",
   "slots": [
@@ -14317,7 +14370,7 @@
   "kind": "message",
   "where": "muRun",
   "lines": [
-   16994
+   17180
   ],
   "text": "{1} new puzzle{2} in the list",
   "slots": [
@@ -14333,7 +14386,7 @@
   "kind": "message",
   "where": "setupMakeUnique",
   "lines": [
-   17007
+   17193
   ],
   "text": "This puzzle has no clues yet.",
   "slots": [],
@@ -14346,7 +14399,7 @@
   "kind": "message",
   "where": "setupMakeUnique",
   "lines": [
-   17012
+   17198
   ],
   "text": "Stopping, keeping what was found…",
   "slots": [],

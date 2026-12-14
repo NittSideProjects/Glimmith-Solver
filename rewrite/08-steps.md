@@ -2,7 +2,7 @@
 
 The step-by-step view: step titles, explanations and captions.
 
-Left here: 31 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
+Left here: 34 to write, 1 to check again, 0 notes, 0 to put on the page. Done: 264.
 
 A copy of the answers on the rewrite page (see README.md): `- new:` empty = not done yet, `=` = keep the text as it is, `[..]` = a note for Claude.
 
@@ -909,6 +909,21 @@ A copy of the answers on the rewrite page (see README.md): `- new:` empty = not 
 ### T1396
 - what: message · STEP_INFO › rel-place · Title or explanation of a step in the step-by-step view.
 - now: This edge is a link. Every piece is a rectangle, and this wall in the board says how the sizes of the two pieces beside it compare. The solver tried every pair of rectangles that could stand on its two sides, each with a size that fits it and each leaving room across its other size walls for pieces that fit them too. In every pair that works, this edge is inside a rectangle.
+- new: 
+
+### T1398
+- what: message · STEP_INFO › rel-shape · Title or explanation of a step in the step-by-step view.
+- now: Pieces on both sides of a size wall
+- new: 
+
+### T1399
+- what: message · STEP_INFO › rel-shape · Title or explanation of a step in the step-by-step view.
+- now: This edge is a wall. This wall in the board says how the sizes of the two pieces beside it compare, and few shapes can stand on its two sides. The solver tried every pair of pieces that could stand there, each with a size and a shape that fit it and each leaving room across its other size walls for pieces that fit them too. In every pair that works, this edge is on the edge of a piece.
+- new: 
+
+### T1400
+- what: message · STEP_INFO › rel-shape · Title or explanation of a step in the step-by-step view.
+- now: This edge is a link. This wall in the board says how the sizes of the two pieces beside it compare, and few shapes can stand on its two sides. The solver tried every pair of pieces that could stand there, each with a size and a shape that fit it and each leaving room across its other size walls for pieces that fit them too. In every pair that works, this edge is inside a piece.
 - new: 
 
 ### T0901

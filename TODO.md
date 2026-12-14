@@ -61,6 +61,9 @@ The page now saves to the browser's own storage (IndexedDB, else localStorage) w
 - **No example yet:** "Wall budget of a closed in area" (region-budget, core v168, V1.1.29): a closed-in area of two pieces (two
   roses) where two walls already touch its border: every other edge touching the border is a link (the test board of
   dev/tests/solver/test_regionbudget168.js is a start). Its card is on the review page.
+- **No example yet:** "Rectangles on both sides of a size wall" (rel-place, core v174, V1.1.39): Boxy with a Maximum and a
+  difference wall whose sizes leave one rectangle pair (e.g. a diff 7 with a Maximum of 9 and a second size wall that rules out the
+  other pairs). Its card is on the review page.
 - **No example yet:** "Compass side full" (cmp-full, core v173, V1.1.38): a compass with n 1 whose piece already has the tile
   above it, so the tile above that one is walled off (case 1 of dev/tests/solver/test_cmpfull173.js). Its card is on the review page.
 - **No example yet:** "Wall ends on each border of a closed in area" (region-ends, core v170, V1.1.32): a closed-in area of at most

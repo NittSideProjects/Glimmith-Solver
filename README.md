@@ -14,6 +14,16 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.39
+
+- **A new step, "Rectangles on both sides of a size wall"** (core v174, tag rel-place), for Boxy with walls that compare sizes
+  (difference, smaller / bigger). The solver lists every rectangle each side of such a wall could be (a size the wall allows, no
+  wall inside, no link on its outline) and keeps the pairs that fit together: the comparison holds, Size Separation / Mingle Shape /
+  Heterogeneous / Mismatch hold between them, and every other size wall on their outlines leaves room for a rectangle across it
+  (checked one level further). An edge that is the same in every pair left is decided. With a Maximum this narrows a diff wall a lot:
+  diff 7 with a Maximum of 9 leaves sizes 1, 2, 8 or 9, and often a single shape. Pieces that could be bigger than 16 tiles are left
+  alone. Test: `dev/fuzz/fuzz_relplace174.js` (planted boards).
+
 ## V1.1.38
 
 - **A new step, "Compass side full"** (core v173, tag cmp-full). When a compass's piece already has as many tiles on one side as

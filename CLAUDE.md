@@ -18,6 +18,10 @@ Because of this, a fresh clone lacks those files: tests and tools that read them
 `ui_test_wally*.js`, `test_*_user.js`, `tools/run_corpus.js`, `tools/exact_one.js`, `tools/run_export.js` on workshop files, ...) only work
 on the author's machine.
 
+In a cloud session the converted base game puzzles can be got back from a private claude.ai page of the author's,
+https://claude.ai/artifact/Utc8AFMjBNUQuJgM9Joxu2 (its file `game_puzzles_converted.zip.b64.txt`: Artifact `read` with that `path`,
+`base64 -d` it, check the zip's SHA-256 against the one the page shows, unzip into `dev/`). Never commit them or copy them elsewhere.
+
 ## Commands (run from `dev/`)
 
 ```

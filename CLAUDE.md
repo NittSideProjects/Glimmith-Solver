@@ -199,3 +199,7 @@ so a new version needs no test edits. `glimmith_solver_V1.html` (the stable V1) 
 stay: fuzzers and tests pin some of them. Version names went V1.0.1 to V1.0.66, then V1.1 (V1.0.66 renamed when the
 author called it stable); each change now gets V1.1.1, V1.1.2, and so on. Use V1.2 and up only when the author says a version is a big
 step, and never before the rewrite list is done (see above). The core number (`vNN`) increments independently.
+
+**V1.1.41 is frozen as the base of V1.2** (the author, 17 Dec 2026): V1.2 = V1.1.41 + his finished rewrites, nothing else. New work
+(the DLC rules, starting with crossroads: `docs/design/crossroads.md`) does not go into it; if a V1.1.x comes before V1.2 is out,
+V1.2 is still built from V1.1.41.

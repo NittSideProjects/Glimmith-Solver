@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page editor and uniqueness solver for puzzles from the game *The Artisan of Glimmith*. The whole app (editor, solver, importer, UI) is one
-self-contained HTML file, `glimmith_solver_V1.1.40.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
+self-contained HTML file, `glimmith_solver_V1.1.41.html` (the stable V1.1 is on `main`), with no build step and no network use. `dev/` holds the Node test suite and tools.
 
 ## This repository is public: keep game and third-party data out
 
@@ -46,7 +46,7 @@ environment: two checks on the live solving animation).
 
 ## Architecture
 
-- **The page is the source of truth.** Inside `glimmith_solver_V1.1.40.html` the main `<script>` contains, in order: the `SOLVER CORE`
+- **The page is the source of truth.** Inside `glimmith_solver_V1.1.41.html` the main `<script>` contains, in order: the `SOLVER CORE`
   block (pure functions; its banner comment is the full core version history), the deduction solver (`deduceSolve`: propagation steps,
   probes, narrow per-edge searches, then an exact final search; for Match that final search is a SAT search since core v123,
   `satNew` / `satMatchCases`, every tiling it finds re-checked by the full rule checker), the import core (puzzle file, zip and workshop folder parsing), then the
@@ -132,7 +132,11 @@ Step-by-step text states what is true first (a link, a wall, one piece), then wh
 
 ## Rule examples
 
-Out of the page from V1.0.63 to V1.1, back since V1.1.1 (`dev/build/restore_V1.1.1.json` holds the code as it was in V1.0.62).
+Out of the page from V1.0.63 to V1.1, back from V1.1.1 to V1.1.40, **out again since V1.1.41** (the author, 17 Dec 2026: pushed to a
+later update, V1.2 and the DLC rules come first; their texts left the rewrite list, "Show cases" stays). The code is in
+`glimmith_solver_V1.1.40.html` (git history; `dev/build/patch_ui_V1.1.41.py` lists what was cut); `ui_test_examples_V1.0.23.js`
+skips while the page has no `RULE_EXAMPLES`. The rest of this section is how they work when they are on the page. New rules still get
+a card on the example review page.
 
 Rule steps have a "Show example" pop-up (and the rules footer a "Show all examples"), fed by `RULE_EXAMPLES`: per rule a one-line
 explanation and up to four tiny synthetic boards. The author's rules for them: an example uses **only the mechanic its rule needs**

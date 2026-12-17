@@ -10,6 +10,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   const html = fs.readFileSync(file, 'utf8');
   const nEx = (html.match(/const RULE_EXAMPLES = (\{.*\});/) || [])[1];
   const keys = nEx ? Object.keys(JSON.parse(nEx.replace(/<\\\//g, '</'))) : [];
+  if(!nEx){ console.log('examples V1.0.23 UI: skipped, this page has no rule examples (out of the page since V1.1.41, to come back in a later update)'); return; }
   const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true,
     beforeParse(win){ win.TextDecoder = TextDecoder; win.TextEncoder = TextEncoder; win.HTMLCanvasElement.prototype.getContext = () => null; } });
   const { window } = dom; const store = new Map();

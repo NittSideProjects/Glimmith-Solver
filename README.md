@@ -14,6 +14,12 @@ is sent anywhere.
   changes you choose, and adds the best ones to your puzzle list.
 * **Custom rules** (button at the bottom of the page): Omits, Wally, Heterogeneous and Links are not in the base game.
 
+## V1.1.41
+
+- **The rule examples are out for now** ("Show example" in the step view, "Show all examples" under the rules), to come back in a
+  later update: the game's DLC is out and V1.2 comes first. Their texts left the rewrite list. "Show cases" stays. No solver change
+  (core v175).
+
 ## V1.1.40
 
 - **A new step, "Pieces on both sides of a size wall"** (core v175, tag rel-shape): the step of V1.1.39 without Boxy. For the two

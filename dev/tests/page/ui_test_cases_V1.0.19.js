@@ -16,7 +16,7 @@ const check = (n, c, x) => { if(c) pass++; else { fail++; console.log('FAIL:', n
   const errors = []; window.addEventListener('error', e => errors.push(String(e.message)));
   await sleep(300);
   const doc = window.document, $ = id => doc.getElementById(id);
-  check('the button sits beside "Show example"', !!$('stepsCasesBtn') && $('stepsCasesBtn').parentNode === $('stepsExampleBtn').parentNode && $('stepsCasesBtn').textContent === 'Show cases');
+  check('the button sits in the step view\'s button row', !!$('stepsCasesBtn') && $('stepsCasesBtn').parentNode.classList.contains('steps-btns') && $('stepsCasesBtn').textContent === 'Show cases');   // V1.1.41: "Show example" is out
   const inp = $('importFile'); Object.defineProperty(inp, 'files', { value: [new window.File([fs.readFileSync(pz)], 'c.glimmith.json')], configurable: true });
   inp.dispatchEvent(new window.Event('change'));
   let opt = null; for(let i = 0; i < 200 && !opt; i++){ await sleep(25); opt = [...$('puzzleSelect').options].find(o => /Colour test/.test(o.textContent)); }

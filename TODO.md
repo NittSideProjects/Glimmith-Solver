@@ -21,6 +21,14 @@ The author's call (2 Dec 2026): the reordering done so far is enough for V1.1. I
 Out of the page from V1.0.63 to V1.1 (the author's call), back in V1.1.1 as they were in V1.0.62 (`dev/build/restore_V1.1.1.json`),
 the examples rebuilt for core v146, their texts back on the rewrite list.
 
+## Rule examples: out of the page since V1.1.41, for a later update (the author, 17 Dec 2026)
+
+The game's DLC is out and V1.2 comes first, so "Show example" and "Show all examples" left the page in V1.1.41 and their texts left
+the rewrite list (his answers stay in the rewrite page's database). "Show cases" stays. To bring them back: the code is in
+`glimmith_solver_V1.1.40.html` (git history; `dev/build/patch_ui_V1.1.41.py` lists what was cut), the boards are rebuilt with
+`dev/tools/examples/`, the review page and its database are untouched, and `tests/page/ui_test_examples_V1.0.23.js` runs again
+once the page has `RULE_EXAMPLES` (it skips until then). Everything below is for that update.
+
 ## Rule examples to review (the "Show example" / "Show all examples" pop-ups)
 
 Since V1.1.1 the review happens on the example review page (https://claude.ai/artifact/9vbKepLaGPbH38V6zDnTAB): his verdicts, lines and boards are in its database. The list below is the older review state.

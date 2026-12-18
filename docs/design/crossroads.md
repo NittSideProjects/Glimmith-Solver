@@ -50,8 +50,9 @@ the 85 the importer can already read (the other 30 also use other DLC symbols), 
 | Shapes | Compared by their tiles (`canonicalShapeKey` on the cells): Match and Mingle Shape hold that way in every case; Mismatch too, except one Pedantic puzzle (Pedantic is another DLC rule that changes what "the same shape" means). |
 | Shape bank | Bank shapes can be diagonal: 7 of the 12 bank shapes in crossroads puzzles are joined only through a corner. Every piece is a bank shape (76 of 76), 39 of them through a crossroads. |
 
-Still open (ask the author; the game never shows them): Boxy or Bricky with a crossroads (for puzzles made in the editor), and a
-crossroads drawn without its walls in a puzzle made by hand (the page can add them itself).
+The author's answers (18 Dec 2026): **Boxy and Bricky are both impossible with a crossroads** (a crossroads joins two diagonal tiles,
+so its piece is never a rectangle; and its corner has four walls, which Bricky forbids). **A crossroads placed without its walls gets
+them added automatically** (editor and import).
 
 Importer notes: today it stops at `X` ("unknown corner mark"), and it only finds a SOLUTION placed right after the grid, so it misses
 the solution of DLC files that have other sections in between (`CELL_TYPES`, ...). Both are needed for the DLC.
@@ -92,7 +93,7 @@ trusted.
 |---|---|---|
 | Wall budget (`euler-count`, `region-budget`), `colour-count` | Pieces are counted from the faces of the wall drawing; a crossroads joins faces in pairs, so pieces = faces − up to 2 per crossroads | Count with a correction range per crossroads (sound bounds) |
 | `region-colour`, `region-ends`, Loopy's colours (`loo-color`, `loo-pal`), Loopy+Bricky corners | "An area of two pieces is two-coloured; an inner corner has no wall or two": a crossroads corner has four walls with two pieces | Exempt crossroads corners; recheck the two-colour proof when a piece crosses another |
-| Bricky / Loopy corner rules | A crossroads corner has four walls (Loopy allows four; Bricky never meets a crossroads in the game) | Exempt crossroads corners for Bricky until the author says otherwise |
+| Bricky / Loopy corner rules | A crossroads corner has four walls (Loopy allows four; Bricky never meets a crossroads in the game) | Bricky with any crossroads: no solution (the author) |
 | Mismatch counts, `mismatch-hall`, `box-hall`, the Omits levels, piece-count bounds by shapes | Lists of free polyominoes leave out crossroads shapes | Add the crossroads shapes, or skip these bounds where a crossroads could be in the piece |
 | Boxy steps, `rel-place`, half-turn, two-piece DP | Assume orthogonal pieces / rectangles | A piece through a crossroads is never a rectangle; the DP gets the diagonal |
 | Closed-in area steps (`area-region`, `rose-region`, `range-region`, `bank-region`, region-merge/apart) | An area's walls can be crossed at a crossroads | Areas built with `nbrs` |
@@ -107,7 +108,7 @@ today, so V1.2's behaviour does not move.
   step as the step by step requires.
 - Size Separation / Mingle Shape: the two pieces of a crossroads differ in size / shape (they touch).
 - With a bank or polyomino clues: only shapes with a diagonal at the right place can cover a crossroads pair.
-- Boxy: a full or diagonal crossroads makes a piece that is not a rectangle (a contradiction found at once, if the author confirms).
+- Boxy or Bricky with any crossroads: no solution, found at once (the author, 18 Dec 2026). The page can also warn in the editor.
 - A special wall on a crossroads edge compares the two crossing pieces (size or shape), like any wall between two pieces.
 - Later, from the DLC puzzles: whatever logic a human uses there that the rules above do not find.
 
@@ -128,8 +129,8 @@ today, so V1.2's behaviour does not move.
 ## 5. Page work (later, after the solver)
 
 Editor: place / remove a crossroads on a corner (like a watchtower), drawn as a concave diamond (our own drawing: the game's artwork
-is only a reference for the general look, never copied); the four walls drawn as fixed
-walls. Import (`X` corners, and a SOLUTION after other sections), export, autosave, solve marks. Step texts and reasons on the rewrite list; a card on the
+is only a reference for the general look, never copied); its four edges become walls at once
+when they are not walls yet (a special wall already there stays), and the same on import. Import (`X` corners, and a SOLUTION after other sections), export, autosave, solve marks. Step texts and reasons on the rewrite list; a card on the
 example review page per new step tag. Make unique: crossroads as an addable clue only if the author wants it.
 
 ## 6. Order of work

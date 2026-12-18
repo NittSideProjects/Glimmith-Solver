@@ -1,8 +1,7 @@
 # Crossroads (DLC rule): design notes
 
 Status: **design only, nothing in the page.** The page is frozen at V1.1.41 until the author has finished the rewrite and V1.2 is
-out (V1.2 = V1.1.41 + his rewrites). Crossroads come after that. Written 17 Dec 2026, before the DLC puzzle file: every point marked
-**(ask)** is to be checked on those puzzles or with the author before any code.
+out (V1.2 = V1.1.41 + his rewrites). Crossroads come after that. Written 17 Dec 2026; section 2 filled from the DLC puzzles on 18 Dec 2026.
 
 ## 1. The rule as the author gave it
 
@@ -22,28 +21,40 @@ while the piece NE+SW crosses it there. So:
 
 1. **Connected** must mean "through links *or through a crossroads diagonal*", everywhere the solver asks whether tiles can be one
    piece: shapes, placements, growth, reach, the final searches, the oracle.
-2. The two pieces of a full crossroads are separated by its four walls, so they are **different pieces** (assumed, (ask): could one
-   piece hold all four tiles by going round? With "a wall is always between two pieces" it cannot.)
+2. The two pieces of a full crossroads are separated by its four walls, so they are **different pieces** (confirmed by every DLC
+   solution, section 2).
 3. **The board stops being planar for pieces.** A piece can cross another one at a crossroads. Every rule whose proof uses
    "a closed loop of walls / of a piece separates inside from outside", or counts pieces from walls (Euler), can become wrong.
 
 That last point is why this rule is hard: it is not one new step, it changes the proof of many existing ones.
 
-## 2. Questions to settle first (ask)
+## 2. What the DLC puzzles show (checked 18 Dec 2026)
 
-1. A crossroads on the outline or next to a missing tile: is that allowed, and what is left (one pair, or a lone tile walled off)?
-2. Can a piece pass through two or more crossroads? Can the same piece meet itself at a crossroads (a ring)? (Both seem possible.)
-3. **Shapes**: is a piece through a crossroads a shape like any other for Mismatch, Match, Gemini/Delta walls, the shape bank, the
-   Omits, polyomino clues? Are two pieces with the same tiles but different crossroads the same shape? Can bank / clue shapes be
-   diagonal in the DLC?
-4. **Boxy / Non-Boxy**: a piece through a crossroads is never a rectangle. Is Boxy + crossroads impossible, or does Boxy look at
-   something else there?
-5. **Bricky** forbids four walls at a corner, and a crossroads always has four. Is the crossroads corner exempt? **Loopy**
-   (no corner with exactly three walls): any special case?
-6. Can a crossroads edge also be a special wall (difference, smaller/bigger, Gemini, Delta)? Can a corner hold a crossroads and a
-   watchtower? (One clue per spot says no.)
-7. Size Separation / Mingle Shape: the two pieces of a crossroads touch along its walls, so they must differ. Confirm.
-8. The game file format for crossroads (for the importer), and whether they come with new custom rules.
+The DLC puzzle files (801, see CLAUDE.md for where they are kept) hold **570 crossroads in 115 puzzles**, in 12 of the 14 DLC
+categories (not only "Cross"). Each was checked against the puzzle's stored solution. Counts below are over all 115 puzzles, or over
+the 85 the importer can already read (the other 30 also use other DLC symbols), as marked.
+
+| Question | Answer from the solutions |
+|---|---|
+| File format | `X` in the corner position of the grid; its four edges are drawn as walls (`#`) or as special walls. The SOLUTION grid draws the walls as usual. |
+| Four walls always? | Yes: 570 of 570 crossroads have all their edges walls in the solution. In the puzzle grid every one of those edges is drawn (as a wall, or as a special wall, below). |
+| Diagonal tiles one piece? | Yes, by the rule (pieces are only consistent with it). |
+| The two crossing pieces different? | Always: 495 of 495 full crossroads. |
+| Tiles around | 4 tiles: 495. 3 tiles: 20 (one tile alone). 2 tiles: 55, always a diagonal pair. Never 1 tile, never 2 side by side, so never on the outline. |
+| The lone tile of a 3-tile crossroads | Free: its piece has 1 to 11 tiles (2 pieces of 1 tile). |
+| A piece through several crossroads? | Often: up to 13 crossroads for one piece (85 puzzles: 261 pieces through 1, 98 through 2, ... ). |
+| A piece meeting itself (ring)? | Yes, rarely: 3 diagonal pairs are also joined the long way round. |
+| Special walls on a crossroads edge | Yes, 13 times: difference (0 to 4), smaller/bigger, Gemini, Delta. So the two crossing pieces can be compared by size or shape. |
+| Piece sizes through a crossroads | 2 to 72. |
+| Rules seen with crossroads | Precision (18 puzzles), Minimum, Maximum, Mismatch (5), Match (4), Mingle Shape (4), Size Separation (3), Solitude (4), Loopy (3), Non-Boxy (1), shape bank (5), area numbers, roses, and the other DLC rules. **No Boxy, no Bricky.** |
+| Shapes | Compared by their tiles (`canonicalShapeKey` on the cells): Match and Mingle Shape hold that way in every case; Mismatch too, except one Pedantic puzzle (Pedantic is another DLC rule that changes what "the same shape" means). |
+| Shape bank | Bank shapes can be diagonal: 7 of the 12 bank shapes in crossroads puzzles are joined only through a corner. Every piece is a bank shape (76 of 76), 39 of them through a crossroads. |
+
+Still open (ask the author; the game never shows them): Boxy or Bricky with a crossroads (for puzzles made in the editor), and a
+crossroads drawn without its walls in a puzzle made by hand (the page can add them itself).
+
+Importer notes: today it stops at `X` ("unknown corner mark"), and it only finds a SOLUTION placed right after the grid, so it misses
+the solution of DLC files that have other sections in between (`CELL_TYPES`, ...). Both are needed for the DLC.
 
 ## 3. Where it enters the solver
 
@@ -81,9 +92,9 @@ trusted.
 |---|---|---|
 | Wall budget (`euler-count`, `region-budget`), `colour-count` | Pieces are counted from the faces of the wall drawing; a crossroads joins faces in pairs, so pieces = faces − up to 2 per crossroads | Count with a correction range per crossroads (sound bounds) |
 | `region-colour`, `region-ends`, Loopy's colours (`loo-color`, `loo-pal`), Loopy+Bricky corners | "An area of two pieces is two-coloured; an inner corner has no wall or two": a crossroads corner has four walls with two pieces | Exempt crossroads corners; recheck the two-colour proof when a piece crosses another |
-| Bricky / Loopy corner rules | A crossroads corner has four walls | Per the author's answer (2.5) |
+| Bricky / Loopy corner rules | A crossroads corner has four walls (Loopy allows four; Bricky never meets a crossroads in the game) | Exempt crossroads corners for Bricky until the author says otherwise |
 | Mismatch counts, `mismatch-hall`, `box-hall`, the Omits levels, piece-count bounds by shapes | Lists of free polyominoes leave out crossroads shapes | Add the crossroads shapes, or skip these bounds where a crossroads could be in the piece |
-| Boxy steps, `rel-place`, half-turn, two-piece DP | Assume orthogonal pieces / rectangles | Per 2.4; the DP gets the diagonal |
+| Boxy steps, `rel-place`, half-turn, two-piece DP | Assume orthogonal pieces / rectangles | A piece through a crossroads is never a rectangle; the DP gets the diagonal |
 | Closed-in area steps (`area-region`, `rose-region`, `range-region`, `bank-region`, region-merge/apart) | An area's walls can be crossed at a crossroads | Areas built with `nbrs` |
 | Any step that says "this loop of walls separates" | Planarity | Find them in the audit; gate them |
 
@@ -96,7 +107,8 @@ today, so V1.2's behaviour does not move.
   step as the step by step requires.
 - Size Separation / Mingle Shape: the two pieces of a crossroads differ in size / shape (they touch).
 - With a bank or polyomino clues: only shapes with a diagonal at the right place can cover a crossroads pair.
-- Boxy: per 2.4 (maybe a contradiction found at once).
+- Boxy: a full or diagonal crossroads makes a piece that is not a rectangle (a contradiction found at once, if the author confirms).
+- A special wall on a crossroads edge compares the two crossing pieces (size or shape), like any wall between two pieces.
 - Later, from the DLC puzzles: whatever logic a human uses there that the rules above do not find.
 
 ## 4. "The solver is always right": how to keep it so
@@ -115,13 +127,14 @@ today, so V1.2's behaviour does not move.
 
 ## 5. Page work (later, after the solver)
 
-Editor: place / remove a crossroads on a corner (like a watchtower), drawn as a concave diamond; the four walls drawn as fixed
-walls. Import (the DLC file format, 2.8), export, autosave, solve marks. Step texts and reasons on the rewrite list; a card on the
+Editor: place / remove a crossroads on a corner (like a watchtower), drawn as a concave diamond (our own drawing: the game's artwork
+is only a reference for the general look, never copied); the four walls drawn as fixed
+walls. Import (`X` corners, and a SOLUTION after other sections), export, autosave, solve marks. Step texts and reasons on the rewrite list; a card on the
 example review page per new step tag. Make unique: crossroads as an addable clue only if the author wants it.
 
 ## 6. Order of work
 
-1. Answers to section 2 and the DLC puzzle file.
+1. Done: section 2 (the DLC puzzle file). Left: the two open questions.
 2. Oracle + planted generator + rule checker (`muValid` too).
 3. Core: data, `nbrs`, the walks of 3.2, the Group B gate, the final searches. Fuzz.
 4. Group C steps. Then Group B rules back one by one.

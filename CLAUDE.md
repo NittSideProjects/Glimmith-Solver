@@ -21,6 +21,10 @@ on the author's machine.
 In a cloud session the converted base game puzzles can be got back from a private claude.ai page of the author's,
 https://claude.ai/artifact/Utc8AFMjBNUQuJgM9Joxu2 (its file `game_puzzles_converted.zip.b64.txt`: Artifact `read` with that `path`,
 `base64 -d` it, check the zip's SHA-256 against the one the page shows, unzip into `dev/`). Never commit them or copy them elsewhere.
+The DLC puzzles (`DLC1/<category>/*.puz` in the game's `pakchunk100-WindowsNoEditor.pak`; 801 files, 14 categories) follow the
+same rules: kept in `dev/game_puzzles_dlc/` (gitignored), never committed, never pasted. **The game's artwork** (its textures and
+symbols, e.g. the crossroads drawings) may be looked at to know roughly what a clue looks like, **never copied one to one** (the
+author, 18 Dec 2026): the page draws its own.
 
 ## Commands (run from `dev/`)
 

@@ -1,6 +1,8 @@
 # Base game puzzle data: must never be published
 dev/game_puzzles/
 dev/game_puzzles_converted/
+dev/game_puzzles_dlc/
+dev/game_puzzles_dlc_converted/
 
 # Private working notes
 docs/handoffs/
